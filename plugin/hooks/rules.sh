@@ -24,21 +24,28 @@ root=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || exit 0
 [ -f "$root/$INDEX" ] || exit 0
 base=$(dirname -- "$root/$INDEX")
 
+# The index, with each "@<path>" line replaced by that file under .level/ and level's mark lines dropped. A path that
+# leaves .level/ or names no readable file is not loaded, and a line says so. Carriage returns and control characters
+# other than tab and newline are dropped, so the text is always valid JSON once escaped.
+body() {
+  sed '1{/wrote this file (level repo setup)/d;}' "$1"
+  echo
+}
+
 expand() {
-  awk -v base="$base" '
-    function body(path,   line, n) {
-      n = 0
-      while ((getline line < path) > 0) {
-        n++
-        if (n == 1 && line ~ /wrote this file/) continue
-        print line
-      }
-      close(path)
-    }
-    FNR == 1 && /wrote this file/ { next }
-    /^@[^ ]+$/ { body(base "/" substr($0, 2)); next }
-    { print }
-  ' "$root/$INDEX"
+  body "$root/$INDEX" | while IFS= read -r line || [ -n "$line" ]; do
+    line=$(printf '%s' "$line" | tr -d '\r')
+    case $line in
+      @*)
+        path=$(printf '%s' "${line#@}" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
+        case /$path/ in
+          */../*) echo "(level: $path, named in $INDEX, leaves .level/ and was not loaded.)" ;;
+          *) if [ -f "$base/$path" ] && [ -r "$base/$path" ]; then body "$base/$path"
+             else echo "(level: $path, named in $INDEX, could not be read and was not loaded.)"; fi ;;
+        esac ;;
+      *) printf '%s\n' "$line" ;;
+    esac
+  done | tr -d '\000-\010\013-\037'
 }
 
 expand | awk -v want="$slot" -v slots="$slots" -v budget="$BUDGET" -v event="$event" -v name="$NAME" -v idx="$INDEX" '
@@ -48,11 +55,13 @@ expand | awk -v want="$slot" -v slots="$slots" -v budget="$BUDGET" -v event="$ev
     if (cur != "" && length(cur) + length(block) > budget && length(block) <= budget) flush()
     while (length(cur) + length(block) > budget) {
       room = budget - length(cur)
+      # Never cut inside a UTF-8 character: back off while the next byte continues one.
+      while (room > 1 && substr(block, room + 1, 1) >= "\200" && substr(block, room + 1, 1) < "\300") room--
       parts[++n] = cur substr(block, 1, room); cur = ""; block = substr(block, room + 1)
     }
     cur = cur block
   }
-  function json(s,   out, i, c) {
+  function json(s) {
     gsub(/\\/, "\\\\", s); gsub(/"/, "\\\"", s); gsub(/\t/, "\\t", s); gsub(/\r/, "\\r", s); gsub(/\n/, "\\n", s)
     return s
   }

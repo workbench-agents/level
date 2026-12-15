@@ -125,3 +125,113 @@ def test_the_hooks_run_every_slot_for_sessions_and_subagents() -> None:
         slots = [h["args"] for h in hooks[event][0]["hooks"]]
         assert slots == [[event, str(k), "4"] for k in range(1, 5)]
     assert hooks["SessionStart"][0]["matcher"] == "startup|resume|clear|compact|fork"
+
+
+def raw_index(repo: Path, index: str, files: dict[str, bytes]) -> None:
+    folder = repo / ".level" / "contracts"
+    folder.mkdir(parents=True)
+    (repo / ".level" / "CONTRACTS.md").write_text(index)
+    for name, data in files.items():
+        (folder / name).write_bytes(data)
+
+
+def test_a_crlf_index_and_files_load(repo: Path) -> None:
+    raw_index(repo, "# idx\r\n@contracts/a.md\r\n", {"a.md": b"## R1. One\r\n- yes\r\n"})
+    text = context(run(RULES, ["SessionStart", "1", "4"], repo))
+    assert "## R1. One\n- yes" in text
+    assert "\r" not in text
+
+
+def test_a_line_that_cannot_be_loaded_says_so(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
+    outside = tmp_path_factory.mktemp("outside") / "secret.md"
+    outside.write_text("OUTSIDE-SECRET\n")
+    up = "../" * (len(repo.parts) + 2) + str(outside).lstrip("/")
+    index = f"@contracts/missing.md\n@contracts\n@{up}\n@ contracts/a.md \nend\n"
+    raw_index(repo, index, {"a.md": b"## R1. One\n"})
+    text = context(run(RULES, ["SessionStart", "1", "4"], repo))
+    assert "contracts/missing.md, named in .level/CONTRACTS.md, could not be read" in text
+    assert "contracts, named in .level/CONTRACTS.md, could not be read" in text
+    assert "leaves .level/ and was not loaded" in text
+    assert "OUTSIDE-SECRET" not in text
+    assert "## R1. One" in text
+    assert text.rstrip().endswith("end")
+
+
+def test_control_characters_never_break_the_json(repo: Path) -> None:
+    raw_index(repo, "@contracts/a.md\n", {"a.md": b"## R1\n- a\x0cb\x07c\x1bd\x0be\x08f\n"})
+    assert context(run(RULES, ["SessionStart", "1", "4"], repo)).count("abcdef") == 1
+
+
+def test_a_long_rule_is_never_cut_inside_a_character(repo: Path) -> None:
+    raw_index(repo, "@contracts/a.md\n", {"a.md": ("## R1\n" + "↔" * 7000 + "\n").encode()})
+    texts = [context(run(RULES, ["SessionStart", str(k), "4"], repo)) for k in (1, 2, 3)]
+    assert "".join(t.split(":\n\n", 1)[1] for t in texts).count("↔") == 7000
+
+
+INDENTED_OK = '{\n  "ok": true,\n  "version": "0.1.0",\n  "kept": []\n}'
+
+
+def test_check_reads_the_cli_s_indented_reply(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
+    (repo / ".level.toml").write_text('[level]\nversion = "0.1.0"\n')
+    assert run(CHECK, [], repo, {"LEVEL": fake_level(tmp_path_factory.mktemp("bin"), INDENTED_OK)}) is None
+
+
+def test_check_says_when_level_cannot_run(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
+    (repo / ".level.toml").write_text('[level]\nversion = "0.1.0"\n')
+    level = fake_level(tmp_path_factory.mktemp("bin"), '{"ok": false, "error": "environment", "message": "no uv"}')
+    text = context(run(CHECK, [], repo, {"LEVEL": level}))
+    assert text.startswith("level could not run in this repo")
+    assert "no uv" in text
+
+
+def test_the_check_runs_once_at_session_start_but_not_after_compact() -> None:
+    entries = json.loads((PLUGIN / "hooks" / "hooks.json").read_text())["hooks"]["SessionStart"]
+    checks = [e for e in entries if any(h["command"].endswith("/check.sh") for h in e["hooks"])]
+    assert [e["matcher"] for e in checks] == ["startup|resume|clear|fork"]
+
+
+def fake_tools(folder: Path, uvx_reply: str) -> str:
+    (folder / "uvx").write_text(f"#!/bin/sh\necho \"$@\" > {folder}/uvx.args\nprintf '%s\\n' '{uvx_reply}'\n")
+    (folder / "git").write_text("#!/bin/sh\nprintf 'abc1234def\\trefs/tags/level--v0.1.0\\n'\n")
+    for tool in ("uvx", "git"):
+        (folder / tool).chmod(0o755)
+    return f"{folder}:/usr/bin:/bin"
+
+
+def test_the_launcher_runs_the_pinned_release_by_its_commit(tmp_path: Path) -> None:
+    bin_dir, project = tmp_path / "bin", tmp_path / "project" / "sub"
+    bin_dir.mkdir()
+    project.mkdir(parents=True)
+    (project.parent / ".level.toml").write_text('[level]\nversion = "0.1.0"\n')
+    env = {
+        "PATH": fake_tools(bin_dir, '{"ok": true}'),
+        "XDG_CACHE_HOME": str(tmp_path / "cache"),
+        "HOME": str(tmp_path),
+    }
+    result = subprocess.run(
+        [str(PLUGIN / "bin" / "level"), "repo", "check"],
+        cwd=project,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.stdout.strip() == '{"ok": true}'
+    assert (
+        "git+https://github.com/workbench-agents/level@abc1234def level repo check"
+        in (bin_dir / "uvx.args").read_text()
+    )
+    assert (tmp_path / "cache" / "level" / "level--v0.1.0").read_text().strip() == "abc1234def"
+
+
+def test_the_launcher_refuses_without_uv(tmp_path: Path) -> None:
+    result = subprocess.run(
+        [str(PLUGIN / "bin" / "level")],
+        cwd=tmp_path,
+        env={"PATH": "/usr/bin:/bin"},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 1
+    assert json.loads(result.stdout)["error"] == "environment"

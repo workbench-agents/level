@@ -7,12 +7,15 @@ cat >/dev/null  # the hook's input, not needed
 dir=${CLAUDE_PROJECT_DIR:-$(pwd)}
 root=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || exit 0
 [ -f "$root/.level.toml" ] || exit 0
-reply=$(cd "$root" && "${LEVEL:-$(dirname -- "$0")/../bin/level}" repo check 2>/dev/null)
+reply=$(cd "$root" && "${LEVEL:-$(dirname -- "$0")/../bin/level}" repo check 2>&1)
 case $reply in
   *'"ok": true'*) exit 0 ;;
+  *'"error": "drift"'* | *'"error": "bad_settings"'* | *'"error": "version_mismatch"'* | *'"error": "not_a_file"'*)
+    text="level repo check did not pass in this repo, so the rules loaded from .level/ may not be the ones its pinned version ships. Tell the user, and show them its reply: $reply" ;;
+  *)
+    text="level could not run in this repo, so it could not check the rules in .level/ against its pinned version (they were still loaded). Tell the user, and show them what it printed: ${reply:-nothing}" ;;
 esac
-text="level repo check did not pass in this repo, so the rules loaded from .level/ may not be the ones its pinned version ships. Tell the user, and show them its reply: $reply"
-printf '%s' "$text" | awk -v RS='\001' '{
-  gsub(/\\/, "\\\\"); gsub(/"/, "\\\""); gsub(/\t/, "\\t"); gsub(/\r/, "\\r"); gsub(/\n/, "\\n")
+printf '%s' "$text" | tr -d '\000-\010\013-\037' | awk -v RS='\001' '{
+  gsub(/\\/, "\\\\"); gsub(/"/, "\\\""); gsub(/\t/, "\\t"); gsub(/\n/, "\\n")
   printf "{\"hookSpecificOutput\": {\"hookEventName\": \"SessionStart\", \"additionalContext\": \"%s\"}}\n", $0
 }'
