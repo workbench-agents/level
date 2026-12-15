@@ -1,0 +1,7 @@
+{
+  "id": "D037.01",
+  "title": "A shipped rule states its claim and enforcement, not its reason",
+  "statement": "In .level/contracts/ each rule keeps its id (U1, E6, ...), its claim, any Departs from line and its Enforced line; its reason lives in its unit here. Delegated (U4).",
+  "why": "The rules load into every session under a size cap, and the records already hold the reasons (the user's decision for caliper, workbench-agents/caliper#77).",
+  "topic": "scope"
+}

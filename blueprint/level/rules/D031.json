@@ -1,0 +1,7 @@
+{
+  "id": "D031.01",
+  "title": "Departs from opening with options and a recommendation",
+  "statement": "U5 departs from the usual practice of opening with options and a recommendation: for a critical decision they come after the user's view.",
+  "why": "Naming the habit keeps the agent from falling back on it.",
+  "of": "D009"
+}

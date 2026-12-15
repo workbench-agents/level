@@ -1,0 +1,7 @@
+{
+  "id": "D032.01",
+  "title": "Departs from asking before each push (U3)",
+  "statement": "U3 departs from asking before each push: a push within the request's scope needs no further ask.",
+  "why": "Naming the habit keeps the agent from asking again for what the user just requested.",
+  "of": "D007"
+}

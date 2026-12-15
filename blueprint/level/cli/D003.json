@@ -1,8 +1,8 @@
 {
   "id": "D003.01",
   "title": "level repo check refuses drift",
-  "statement": "repo check refuses with drift while a shipped file is missing, a marked one differs from what the pinned version writes, or a marked one is no longer shipped. Every command but repo setup refuses with version_mismatch to run as another version than the pin.",
-  "why": "A marked file edited by hand would be lost at the next setup; a check makes the drift visible first.",
+  "statement": "repo check refuses with drift while a shipped file is missing, a marked one differs from what the pinned version writes, or a marked one is no longer shipped. The plugin's SessionStart hook runs it and warns of drift; level ships no git hook.",
+  "why": "A marked file edited by hand would be lost at the next setup; level cannot assume the repo has git hooks of its own, so the plugin raises it.",
   "topic": "interface",
   "section": "failure"
 }

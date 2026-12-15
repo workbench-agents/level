@@ -1,0 +1,7 @@
+{
+  "id": "D029.01",
+  "title": "During implementation a critical decision stops the work",
+  "statement": "A critical decision that comes up while building stops the work and goes to the user, not to a subagent. A delegated one is added to the list and named when the work is reported.",
+  "why": "A design question handed to a subagent or decided silently mid-build is the kind U4 exists to surface.",
+  "of": "D008"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "D027.01",
+  "title": "A delegated decision is written down, marked delegated",
+  "statement": "It is written where the work's discussed decisions are written, marked as delegated: the design record where the project keeps one, else the issue the work was done in. The impact level is not kept.",
+  "why": "A contract holds rules and loads in every session, so a decision goes to the record or the issue (U4).",
+  "of": "D008"
+}

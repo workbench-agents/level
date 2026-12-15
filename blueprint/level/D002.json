@@ -1,7 +1,7 @@
 {
   "id": "D002.01",
   "title": "Works on any repo, with or without caliper or Blueprint",
-  "statement": "level depends on no other workbench tool: a repo can install it alone. It needs git, uv and Claude Code with level's plugin, on macOS or Linux.",
+  "statement": "level depends on no other workbench tool: a repo can install it alone, and level copies what it needs of caliper's setup machinery. It needs git, uv and Claude Code with level's plugin, on macOS or Linux, as caliper does. Delegated (U4) for the copy.",
   "why": "A client brings their own tooling; level must not pull caliper in (the user's test, workbench-agents/caliper#56).",
   "topic": "scope",
   "section": "context"

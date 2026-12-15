@@ -1,7 +1,7 @@
 {
   "id": "D001.01",
   "title": "The plugin loads the rules into every session and subagent",
-  "statement": "A SessionStart hook (startup, resume, clear, compact) and a SubagentStart hook read the repo's .level/CONTRACTS.md, with the files it imports, and load them into the agent's context. The repo's CLAUDE.md gets no line.",
-  "why": "The user's CLAUDE.md stays clean (the user's decision); subagents do not see SessionStart's text, so they need their own hook (test in workbench-agents/caliper#75).",
+  "statement": "A SessionStart hook (startup, resume, clear, compact, fork) and a SubagentStart hook read the repo's .level/CONTRACTS.md, with the files it imports, and load them into the agent's context. The repo's CLAUDE.md gets no line.",
+  "why": "The user's CLAUDE.md stays clean (the user's decision); subagents do not see SessionStart's text and compact re-fires it (tests in workbench-agents/caliper#75).",
   "topic": "purpose"
 }

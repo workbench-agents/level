@@ -1,0 +1,7 @@
+{
+  "id": "D035.01",
+  "title": "Before a PR, the agent asks whether to split, or states its size",
+  "statement": "Before opening a PR that passes either mark, or whose parts do not hang together, the agent asks the user whether to split it; a large change simple to review, such as a rename, may stay whole. Below the marks it states the size and the topics when it reports the PR.",
+  "why": "The user decides what can be reviewed as one, and needs the size to decide (E9).",
+  "of": "D020"
+}

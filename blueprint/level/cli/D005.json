@@ -1,7 +1,7 @@
 {
   "id": "D005.01",
   "title": "The pin is [level] version in .level.toml",
-  "statement": ".level.toml at the repo's root holds [level] version, which repo setup writes. It moves under .workbench/ with the other tools' settings later (workbench-agents/caliper#88).",
+  "statement": ".level.toml at the repo's root holds [level] version, which repo setup writes. It moves under .workbench/ with the other tools' settings later (workbench-agents/caliper#88). Delegated (U4).",
   "why": "One small file in the shape caliper's .caliper.toml has; a shared toml is planned but not built.",
   "topic": "data"
 }

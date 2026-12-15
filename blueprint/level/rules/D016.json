@@ -1,8 +1,8 @@
 {
   "id": "D016.01",
   "title": "Every PR is reviewed by a reviewer agent before it goes to the user",
-  "statement": "A PR opens as a draft and is reviewed by a reviewer agent with a fresh context; once its findings are discussed and the agreed fixes pushed, it is handed to the user. A PR from Dependabot is reviewed by its checks alone.",
-  "why": "A fresh context catches what the author's context hides; the user's review is then of a PR already checked.",
+  "statement": "Before a PR is handed to the user, it is reviewed by a reviewer agent with a fresh context, and its findings are discussed and the agreed fixes pushed; until then it is kept from merging, as a draft where the host has drafts. A PR from Dependabot is reviewed by its checks alone.",
+  "why": "No reason was recorded; inferred: a fresh context catches what the author's context hides, so the user's review is of a PR already checked.",
   "topic": "flow",
   "section": "issues-and-prs"
 }

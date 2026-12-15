@@ -1,7 +1,7 @@
 {
   "id": "D004.01",
   "title": "Every command replies with one JSON object",
-  "statement": "A command returns {\"ok\": true, ...} or a refusal {\"ok\": false, \"error\", \"message\", \"hint\"}, exit status 0 or 1, and never a traceback.",
+  "statement": "A command returns {\"ok\": true, ...} or a refusal {\"ok\": false, \"error\", \"message\", \"hint\"}, exit status 0 or 1, and never a traceback. Delegated (U4).",
   "why": "The caller is an agent, which acts on a code and a hint; caliper's commands reply the same way.",
   "topic": "interface"
 }

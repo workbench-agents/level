@@ -1,0 +1,7 @@
+{
+  "id": "D034.01",
+  "title": "Departs from fixing a finding as soon as it is checked",
+  "statement": "This departs from fixing a review finding as soon as it is checked against the code: findings are discussed with the user first.",
+  "why": "Naming the habit keeps the agent from fixing before the user has seen the findings.",
+  "of": "D017"
+}

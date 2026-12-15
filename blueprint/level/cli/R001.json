@@ -2,6 +2,6 @@
   "id": "R001.01",
   "title": "Written by caliper's repo setup",
   "statement": "caliper's repo setup fetching level's rules at a pinned tag and writing them too.",
-  "why": "A repo would need caliper to use level, against the rule that a client brings their own tooling (workbench-agents/caliper#56).",
+  "why": "A repo would need caliper to use level, against the rule that a client brings their own tooling; the user chose level's own CLI over it (workbench-agents/caliper#56, 2026-12-14).",
   "topic": "scope"
 }

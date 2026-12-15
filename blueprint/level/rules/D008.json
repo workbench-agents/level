@@ -1,8 +1,8 @@
 {
   "id": "D008.01",
   "title": "A decision is critical or delegated, by what it costs to change later (U4)",
-  "statement": "Critical: things are built on it, or it decides whether the product works; it goes to the user. Delegated: cheap to change, a known best answer; the agent decides it, lists it with an impact of high, medium or low, and writes it where the work's decisions go.",
-  "why": "Bringing every choice to the user buries the ones that shape the system; a wrongly delegated data shape costs a migration, so doubt goes to the user.",
+  "statement": "Critical: other things are built on it (a data format, storage, a framework, an interface's shape), or it decides whether the product works, performance included; it goes to the user. Delegated: cheap to change later, nothing depends on its form, a known best answer; the agent decides.",
+  "why": "Bringing every choice to the user buries the ones that shape the system; a needless question costs a minute, a wrongly delegated data shape costs a migration.",
   "topic": "flow",
   "section": "deciding"
 }

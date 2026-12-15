@@ -1,0 +1,7 @@
+{
+  "id": "D028.01",
+  "title": "The user can reopen any delegated decision",
+  "statement": "Reopened, built or not, it becomes critical and is discussed starting from the user's view, the listed solution being one option. What was built on it changes to follow the outcome.",
+  "why": "The agent's sorting is a proposal the user can overturn at any time (U4).",
+  "of": "D008"
+}

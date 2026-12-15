@@ -1,0 +1,8 @@
+{
+  "id": "D024.01",
+  "title": "level's rules win over the agent's usual practice",
+  "statement": "The rules add to the agent's usual way of working and to any personal configuration it runs with, and win where they disagree. Where a rule departs from a common practice, its Departs from line names that practice.",
+  "why": "Copied from how caliper's contracts bind the agent (caliper's CLAUDE.md); naming the departure keeps the agent from falling back to the habit it overrides.",
+  "topic": "interface",
+  "section": "trigger"
+}

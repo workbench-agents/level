@@ -1,8 +1,8 @@
 {
   "id": "D019.01",
   "title": "A pushed branch takes main by merging, never rebasing (E6)",
-  "statement": "Until its first push a branch may be rebased; after it, main comes in with git fetch and git merge origin/main, and the branch is never force-pushed. A PR lands by squash merge.",
-  "why": "A rebase renames every commit, so the commits that reviews and replies point at drop out of the PR, and pushing it needs a force-push.",
+  "statement": "Until its first push a branch may be rebased; after it, main comes in with git fetch and git merge origin/main, and the branch is never force-pushed. Dependabot rebases and force-pushes its own branches; no one else pushes to them except to fix them.",
+  "why": "A rebase renames every commit, so the commits reviews and replies point at drop out of the PR and pushing needs a force-push; a merge keeps them and resolves a conflict once.",
   "topic": "flow",
   "section": "issues-and-prs"
 }

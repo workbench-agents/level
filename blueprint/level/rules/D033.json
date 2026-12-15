@@ -1,0 +1,7 @@
+{
+  "id": "D033.01",
+  "title": "Departs from planning on one model and implementing on another",
+  "statement": "This departs from planning on one model and implementing on another, in a fresh context or a subagent: one session does both, on the model the user picked.",
+  "why": "Naming the habit keeps the agent from splitting the work.",
+  "of": "D015"
+}

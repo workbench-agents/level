@@ -1,7 +1,7 @@
 {
   "id": "D001.01",
   "title": "level repo setup writes the rules into a repo at its version",
-  "statement": "level repo setup writes the rules into .level/contracts/ and their index .level/CONTRACTS.md, each marked on its first line as written by level, and pins its own version in .level.toml.",
-  "why": "The rules are files in the repo, pinned and reviewed in its PRs, as caliper's contracts are (the user's decision, workbench-agents/caliper#56).",
+  "statement": "repo setup writes agreements.md and work.md into .level/contracts/ and their index .level/CONTRACTS.md, each marked on its first line as written by level, and pins its version in .level.toml. Delegated (U4).",
+  "why": "The rules are files in the repo, pinned and reviewed in its PRs, as caliper's contracts are (the user's decision, workbench-agents/caliper#56); the two-file split is delegated.",
   "topic": "purpose"
 }

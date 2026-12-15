@@ -2,6 +2,6 @@
   "id": "R002.01",
   "title": "A Copier template",
   "statement": "Shipping the rules as a Copier template updated with copier update.",
-  "why": "It adds a dependency, and its three-way merge leaves .rej files to resolve, more than whole marked files need.",
+  "why": "It adds a dependency, and its three-way merge leaves .rej files to resolve; the user chose level's own CLI over it (workbench-agents/caliper#56, 2026-12-14).",
   "topic": "scope"
 }
