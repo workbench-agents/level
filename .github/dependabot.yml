@@ -1,0 +1,23 @@
+# Dependabot version updates of the dev tools in uv.lock. Its PRs come from dependabot/... branches with
+# no issue; issue-link lets a genuine one through (.caliper/contracts/issues.md E1). Titles are Conventional Commits for
+# commit-format (E7). Its PRs are labelled pr:dependencies alone (E5).
+# A cooldown keeps a release from being proposed in its first week, when a hijacked one is most likely caught.
+# The actions the workflows pin are left out. Eight workflows are caliper's, written by caliper repo setup, so a moved
+# pin there belongs in caliper, and a bump here would be refused as drift. codeql.yml and scorecard.yml are level's own
+# (oss-kit's), and their pins are moved by hand.
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore
+      include: scope
+    labels: ["pr:dependencies"]
+    groups:
+      uv:
+        group-by: dependency-name
+        patterns: ["*"]
