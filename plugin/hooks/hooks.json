@@ -1,0 +1,109 @@
+{
+  "description": "Loads level's rules, the repo's .level/CONTRACTS.md and the files it names, into every session (on startup, resume, clear, compact and fork) and every subagent, in four slots under Claude Code's cap on a hook's text; and at the start of a session, warns when level repo check does not pass. Says nothing outside a repo set up with level.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact|fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh",
+            "args": [
+              "SessionStart",
+              "1",
+              "4"
+            ],
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh",
+            "args": [
+              "SessionStart",
+              "2",
+              "4"
+            ],
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh",
+            "args": [
+              "SessionStart",
+              "3",
+              "4"
+            ],
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh",
+            "args": [
+              "SessionStart",
+              "4",
+              "4"
+            ],
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "startup|resume|clear|fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/check.sh",
+            "args": [],
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh",
+            "args": [
+              "SubagentStart",
+              "1",
+              "4"
+            ],
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh",
+            "args": [
+              "SubagentStart",
+              "2",
+              "4"
+            ],
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh",
+            "args": [
+              "SubagentStart",
+              "3",
+              "4"
+            ],
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh",
+            "args": [
+              "SubagentStart",
+              "4",
+              "4"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "level",
+  "license": "Apache-2.0",
+  "description": "The way-of-working rules for an AI coding agent, kept apart from the tooling that runs them: how it decides with you, reviews and splits work. Loaded into every session and subagent of a repo set up with level."
+}
