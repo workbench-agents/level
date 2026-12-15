@@ -235,3 +235,9 @@ def test_the_launcher_refuses_without_uv(tmp_path: Path) -> None:
     )
     assert result.returncode == 1
     assert json.loads(result.stdout)["error"] == "environment"
+
+
+def test_the_plugin_carries_the_repo_s_license_and_notice() -> None:
+    root = PLUGIN.parent
+    for name in ("LICENSE", "NOTICE"):
+        assert (PLUGIN / name).read_text() == (root / name).read_text()
