@@ -2,6 +2,6 @@
   "id": "D036.01",
   "title": "Work on a parent's branch is carried over by content",
   "statement": "Each sub-issue starts from main; the agent copies its part of the parent's work over and writes new commits. The parent's commits are not kept, and no PR is opened from its branch.",
-  "why": "A stack of PRs on one issue can be neither linked nor checked, as a PR links to an issue only when it targets main (E9).",
+  "why": "A stack of PRs on one issue can be neither linked nor checked, as a PR links to an issue only when it targets main (W4).",
   "of": "D020"
 }
