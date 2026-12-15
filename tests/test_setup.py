@@ -1,6 +1,7 @@
 from pathlib import Path
 from typing import Any
 
+import pytest
 from conftest import commit_all
 
 from level import cli, setup
@@ -97,3 +98,32 @@ def test_a_file_that_cannot_be_read_is_not_level_s(repo: Path) -> None:
     (folder / "blob.md").write_bytes(b"\xff\xfe")
     commit_all(repo)
     assert run("setup", repo)["removed"] == []
+
+
+def test_check_refuses_a_folder_where_a_file_goes(repo: Path) -> None:
+    run("setup", repo)
+    work = repo / ".level/contracts/work.md"
+    work.unlink()
+    work.mkdir()
+    assert run("check", repo)["error"] == "not_a_file"
+
+
+def test_setup_refuses_a_file_where_its_folder_goes(repo: Path) -> None:
+    (repo / ".level").write_text("not a folder\n")
+    assert run("setup", repo)["error"] == "not_a_file"
+
+
+def test_setup_never_writes_through_a_link(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
+    outside = tmp_path_factory.mktemp("outside") / "outside.md"
+    folder = repo / ".level/contracts"
+    folder.mkdir(parents=True)
+    (folder / "work.md").symlink_to(outside)
+    assert run("setup", repo)["error"] == "not_a_file"
+    assert not outside.exists()
+
+
+def test_a_shipped_file_that_is_not_utf8_is_the_repo_s_own(repo: Path) -> None:
+    run("setup", repo)
+    (repo / ".level/contracts/work.md").write_bytes(b"\xff\xfe")
+    assert run("setup", repo)["kept"] == [".level/contracts/work.md"]
+    assert run("check", repo)["kept"] == [".level/contracts/work.md"]

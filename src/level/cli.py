@@ -32,9 +32,8 @@ def usage(message: str) -> dict[str, Any]:
 
 
 def git_root(cwd: Path) -> Path | None:
-    result = subprocess.run(
-        ["git", "rev-parse", "--show-toplevel"], cwd=cwd, capture_output=True, text=True, check=False
-    )
+    command = ["git", "rev-parse", "--show-toplevel"]
+    result = subprocess.run(command, cwd=cwd, env=setup.git_env(), capture_output=True, text=True, check=False)
     return Path(result.stdout.strip()) if result.returncode == 0 else None
 
 
@@ -44,7 +43,7 @@ def repo(verb: str, cwd: Path) -> dict[str, Any]:
         return setup.refusal("no_git", f"{cwd} is not in a git repo.", "Run level inside the repo it should act on.")
     try:
         pin = setup.read_pin(root)
-    except ValueError as e:
+    except (ValueError, TypeError) as e:
         return setup.refusal("bad_settings", str(e), f"Fix {setup.FILE}, or delete it and run `level repo setup`.")
     if verb == "setup":
         return setup.setup(root, version())

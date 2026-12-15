@@ -75,3 +75,25 @@ def test_a_crash_is_answered_as_internal(
     status, reply = run_main([], repo, monkeypatch, capsys)
     assert (status, reply["error"]) == (1, "internal")
     assert "RuntimeError: bad" in reply["message"]
+
+
+def test_a_level_key_that_is_not_a_table_is_refused(repo: Path) -> None:
+    (repo / setup.FILE).write_text("level = 3\n")
+    assert cli.execute(["repo", "check"], repo)["error"] == "bad_settings"
+
+
+def test_setup_moves_a_repo_pinned_to_another_version(repo: Path) -> None:
+    (repo / setup.FILE).write_text('# ours\n[level]\nversion = "9.9.9"  # keep\n')
+    reply = cli.execute(["repo", "setup"], repo)
+    assert reply["ok"] is True
+    assert reply["pinned"] is True
+    assert (repo / setup.FILE).read_text() == f'# ours\n[level]\nversion = "{cli.version()}"  # keep\n'
+
+
+def test_git_s_location_variables_do_not_move_the_repo(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    sub = repo / "a"
+    sub.mkdir()
+    monkeypatch.setenv("GIT_DIR", str(repo / ".git"))
+    assert cli.execute(["repo", "setup"], sub)["ok"] is True
+    assert (repo / ".level" / "CONTRACTS.md").is_file()
+    assert not (sub / ".level").exists()

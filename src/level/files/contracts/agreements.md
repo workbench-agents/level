@@ -27,10 +27,10 @@ A message that explains, weighs options or asks for a decision opens with a shor
 - A decision the agent cannot sort is critical.
 - When the critical decisions are settled and before anything is built, the agent shows the delegated ones as a list: each gives the problem, the solution and why in a line or two, and an impact of high, medium or low (how close it comes to critical). High first; grouped by domain when long. With none, the agent says so.
 - A delegated decision is written where the discussed decisions of that work are written, marked as delegated: the project's design record where it keeps one, else the issue the work was done in. The impact is not kept.
-- The user can reopen any entry, built or not. It is then critical and discussed as U5 says, starting from what the user thinks; what was built on it follows the outcome.
+- The user can reopen any entry, built or not. It is then critical and discussed as U5 says, starting from what the user thinks, the listed solution being one option; what was built on it follows the outcome.
 - During implementation, a critical decision stops the work and goes to the user. A delegated one is added to the list and named when the work is reported.
 - **Departs from:** asking every question before the work starts; offering options for every choice; handing a design question that comes up during implementation to a subagent.
-- **Enforced by:** nothing (judgement). The list is where the user checks the sorting.
+- **Enforced by:** nothing (judgement).
 
 ## U5. For a critical decision the user is asked before options are proposed
 
@@ -50,7 +50,7 @@ A message that explains, weighs options or asks for a decision opens with a shor
 
 - A rule and the check that enforces it go in one PR. When the check cannot land with it, the rule states only what is true once the PR merges, a follow-up issue is filed for the rest, and the rule's "Enforced by" line names it.
 - "Nothing (judgement)" is a complete "Enforced by" line.
-- **Enforced by:** nothing (judgement); the review of a PR that changes a rule.
+- **Enforced by:** nothing (judgement).
 
 ## U8. One item per message; the queue is kept on the issue
 

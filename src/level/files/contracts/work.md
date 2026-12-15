@@ -32,8 +32,7 @@ How the agent works an issue through to a merged PR, and the conventions of the 
 ## E6. A pushed branch takes `main` by merging, not rebasing
 
 - Until a branch's first commits are pushed, it may be rebased onto `main`. Once they are pushed, `main` is brought in with `git fetch origin` and `git merge origin/main`, and the branch is never force-pushed. Dependabot's branches are its own: it rebases and force-pushes them, and no one else pushes to them except to fix them.
-- A PR lands on `main` as a squash merge.
-- **Enforced by:** nothing (judgement); squash-only merges, where the repo sets them.
+- **Enforced by:** nothing (judgement).
 
 ## W4. Work that outgrows its issue is split into sub-issues, one PR each
 
