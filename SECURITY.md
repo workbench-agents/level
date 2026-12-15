@@ -8,7 +8,7 @@ If the button is missing or the form refuses you, email [dimalurie@gmail.com](ma
 
 ## What is covered
 
-- level itself, the package in [`src/level/`](https://github.com/workbench-agents/level/tree/main/src/level): its command, and the rules, hooks and skill it writes into or loads in the repos that use it. A flaw there reaches every one of them.
+- level itself: the package in [`src/level/`](https://github.com/workbench-agents/level/tree/main/src/level), and the rules it will ship to the repos that use it.
 - What builds and publishes it: the workflows in [`.github/`](https://github.com/workbench-agents/level/tree/main/.github), and the tags `level--v<version>` that repos install from.
 
 A flaw in the latest release, or on `main` before it is released, is looked at, and a fix ships in a new release; an older release is not patched.
