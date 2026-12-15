@@ -1,0 +1,7 @@
+{
+  "id": "D001.01",
+  "title": "level is the workbench's package of way-of-working rules",
+  "statement": "level ships the rules for how an AI coding agent works with its user, installed by version into a repo, beside caliper (the repo's tooling) and Blueprint (its design records).",
+  "why": "The rules were carved out of caliper so caliper ships only rules about itself (workbench-agents/caliper#56).",
+  "topic": "purpose"
+}

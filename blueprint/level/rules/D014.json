@@ -1,0 +1,8 @@
+{
+  "id": "D014.01",
+  "title": "One item per message; the queue is kept on the issue (U8)",
+  "statement": "A message raises at most one question or decision and does not list the others again at its end. They wait in one checklist comment on the issue, edited as they settle. Finished work is still reported in full. A review's findings and the delegated list each count as one item.",
+  "why": "Bundled questions left one unanswered three times, and repeated lists pull attention apart (workbench-agents/blueprint#77); a queue on the issue is still there in the next session.",
+  "topic": "flow",
+  "section": "messages"
+}

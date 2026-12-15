@@ -1,0 +1,7 @@
+{
+  "id": "R001.01",
+  "title": "Named ruler",
+  "statement": "The name ruler, with a .ruler/ folder and a ruler command.",
+  "why": "intellectronica/ruler already uses all three for shared agent rules, so a repo or machine with both would collide (the user's decision, 2026-12-14).",
+  "topic": "conventions"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "D005.01",
+  "title": "The init skill sets a repo up for level",
+  "statement": "The skill init walks the user through running level repo setup, committing what it wrote, and installing the plugin.",
+  "why": "Setting up is a few steps with the user, as caliper's and Blueprint's init skills are.",
+  "topic": "components"
+}

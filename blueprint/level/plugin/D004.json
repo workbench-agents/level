@@ -1,0 +1,7 @@
+{
+  "id": "D004.01",
+  "title": "bin/level runs the release the repo pins",
+  "statement": "The plugin's bin/level runs, through uvx, the release of level that .level.toml pins.",
+  "why": "Each repo runs its own pin, so two repos on different versions never meet, as with caliper's plugin.",
+  "topic": "components"
+}

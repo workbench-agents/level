@@ -1,0 +1,8 @@
+{
+  "id": "D018.01",
+  "title": "A changed diff is graded before another review is asked for",
+  "statement": "Only approved fixes, a clean merge of main, or a reopen with no new commits need no review. Any other change, the user's requests included, is listed as critical, high, medium or low by what a defect would cost; for critical or high the agent recommends a review, and asks.",
+  "why": "A review after every change can loop and use up the user's budget, and most small changes need none; what a clean merge brings in was reviewed on main.",
+  "topic": "flow",
+  "section": "issues-and-prs"
+}

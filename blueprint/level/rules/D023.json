@@ -1,0 +1,8 @@
+{
+  "id": "D023.01",
+  "title": "A time is ISO-8601 to the second in UTC; English only (C7)",
+  "statement": "A time the code writes, stores or compares is ISO-8601 to the second in UTC, converted before any comparison. A tool whose output depends on locale or zone runs under LC_ALL=C and TZ=UTC. English is the only language: an assumption, not tested.",
+  "why": "ps printed a start time in the caller's language, so a running session read as dormant (workbench-agents/blueprint#98).",
+  "topic": "flow",
+  "section": "code"
+}

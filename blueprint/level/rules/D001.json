@@ -1,0 +1,7 @@
+{
+  "id": "D001.01",
+  "title": "level's rules say how the agent works with the user",
+  "statement": "level's rules bind an AI coding agent in a repo that installs level: how it sorts and discusses decisions with the user, writes them down, talks to the user, and works an issue through review. They add to the repo's own tooling and rules.",
+  "why": "They are the author's way of working, not what a tool does, so caliper stopped imposing them; a repo that wants them opts in by installing level (workbench-agents/caliper#56).",
+  "topic": "purpose"
+}

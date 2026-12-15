@@ -1,0 +1,7 @@
+{
+  "id": "D030.01",
+  "title": "Departs from asking everything up front, and offering options for every choice",
+  "statement": "U4 departs from asking every question before work starts, from offering options for every choice, and from handing a design question met while building to a subagent.",
+  "why": "These are the habits U4 replaces; naming them keeps the agent from falling back on them.",
+  "of": "D008"
+}

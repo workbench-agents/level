@@ -1,0 +1,7 @@
+{
+  "id": "D004.01",
+  "title": "Made the way caliper is made",
+  "statement": "level is a Python package with one CLI, pinned by version, released by caliper's flow, with an init skill, so the workbench repos follow one process.",
+  "why": "One process across the workbench repos makes them easier to reason about together (the user's decision, workbench-agents/caliper#56).",
+  "topic": "conventions"
+}

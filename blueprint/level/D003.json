@@ -1,0 +1,8 @@
+{
+  "id": "D003.01",
+  "title": "Three parts: the rules, the CLI and the plugin",
+  "statement": "rules holds what binds the agent. cli writes the rules into a repo at a pinned version and checks them. plugin runs the CLI at that version and loads the rules into each session and subagent.",
+  "why": "Each part changes on its own: a rule's wording, how files are written, and how they reach the agent.",
+  "topic": "components",
+  "section": "responsibilities"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "D002.01",
+  "title": "A repo that uses level is assumed to have the plugin",
+  "statement": "Without the plugin, the rules in .level/ are not loaded and bind nothing.",
+  "why": "The user's decision (workbench-agents/caliper#56): a repo that uses level uses its plugin, otherwise .level/ is just a folder.",
+  "topic": "scope",
+  "section": "context"
+}

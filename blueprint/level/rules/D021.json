@@ -1,0 +1,8 @@
+{
+  "id": "D021.01",
+  "title": "An ask that grows during design is placed with the user",
+  "statement": "When a decision adds what the issue's test of done misses, the agent says so as it settles and proposes where it goes: a separate issue if the ask is whole without it, sub-issues if it belongs and passes the marks, or this issue with its test of done edited. The user decides; the agent files it.",
+  "why": "No reason was recorded; inferred: an ask that grows silently turns a reviewable change into one nobody planned.",
+  "topic": "flow",
+  "section": "issues-and-prs"
+}

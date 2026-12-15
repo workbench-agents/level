@@ -1,0 +1,7 @@
+{
+  "id": "D025.01",
+  "title": "A decision the agent cannot sort is critical",
+  "statement": "When the agent cannot tell whether a decision is critical or delegated, it treats it as critical.",
+  "why": "Doubt goes to the user: a wrong delegation costs far more than a needless question (U4).",
+  "of": "D008"
+}

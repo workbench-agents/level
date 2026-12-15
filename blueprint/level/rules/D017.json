@@ -1,0 +1,8 @@
+{
+  "id": "D017.01",
+  "title": "Review findings are discussed with the user before any fix",
+  "statement": "The agent checks each finding against the code and brings them to the user marked confirmed, overturned or unverified, each with the action it proposes. It changes nothing until they are discussed.",
+  "why": "Fixes applied before the user sees the findings take the choice away from them (workbench-agents/blueprint#101).",
+  "topic": "flow",
+  "section": "issues-and-prs"
+}

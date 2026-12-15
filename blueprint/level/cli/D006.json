@@ -1,0 +1,8 @@
+{
+  "id": "D006.01",
+  "title": "Commands refuse to run as another version than the pin",
+  "statement": "Every command but repo setup refuses with version_mismatch to run as another version than .level.toml pins, and its hint says how to run the pinned one.",
+  "why": "Each repo runs the release it pinned and reviewed, as caliper does.",
+  "topic": "interface",
+  "section": "failure"
+}

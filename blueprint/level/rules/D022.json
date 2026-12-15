@@ -1,0 +1,8 @@
+{
+  "id": "D022.01",
+  "title": "A finding is fixed, not silenced",
+  "statement": "A finding of the repo's checks is fixed, not silenced. A deliberate exception is marked on its line with the rule and a reason, such as # noqa: <RULE> - <reason>.",
+  "why": "No reason was recorded; inferred: a silenced finding hides the next real one on the same line, and the reason tells a reader why the exception stands.",
+  "topic": "flow",
+  "section": "code"
+}
