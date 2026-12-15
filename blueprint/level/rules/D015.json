@@ -1,0 +1,8 @@
+{
+  "id": "D015.01",
+  "title": "An issue is discussed and implemented in one session",
+  "statement": "One session holds an issue from design to merge; the implementation is not handed to a subagent or another model. Between unrelated issues, after one finishes, the agent suggests /clear or /compact and the user decides.",
+  "why": "A handoff drops the reasoning behind the plan, and its brief must restate what the session already knew (workbench-agents/blueprint#47).",
+  "topic": "flow",
+  "section": "issues-and-prs"
+}

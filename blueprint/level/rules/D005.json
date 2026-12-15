@@ -1,0 +1,8 @@
+{
+  "id": "D005.01",
+  "title": "Settled decisions are written to their home in the same turn (U1)",
+  "statement": "A decision reached in conversation goes to a contract, a record or an issue in the same turn, not left in chat or the agent's memory.",
+  "why": "Chat is lost and memory is private to the agent; the repo is what both sides can revisit.",
+  "topic": "flow",
+  "section": "deciding"
+}

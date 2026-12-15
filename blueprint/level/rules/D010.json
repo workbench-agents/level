@@ -1,0 +1,8 @@
+{
+  "id": "D010.01",
+  "title": "A design proposal starts from how others solve the problem (U6)",
+  "statement": "Before explaining or proposing a design, the agent checks how established tools, projects or standards solve it, cites them with numbered markers and sources at the bottom, and says why when it departs from common practice.",
+  "why": "A design approved in parts over three rounds fell to one question about what other repos do (workbench-agents/blueprint#77); a cited source can be checked.",
+  "topic": "flow",
+  "section": "deciding"
+}

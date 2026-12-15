@@ -1,0 +1,7 @@
+{
+  "id": "R001.01",
+  "title": "A CLAUDE.md import line",
+  "statement": "Loading the rules with @.level/CONTRACTS.md in the repo's CLAUDE.md.",
+  "why": "It writes the tool's wiring into a file the user owns (the user's decision, workbench-agents/caliper#75).",
+  "topic": "purpose"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "D020.01",
+  "title": "Work that outgrows its issue is split, with the user (E9)",
+  "statement": "The agent proposes a split at the plan when it lists more than three topics or adds over about 500 lines, and asks before opening a PR that passes either mark. Each piece is a sub-issue filed at the split, worked as its own PR, starting from main.",
+  "why": "A thousand-line PR on many topics cannot be reviewed well (workbench-agents/blueprint#47).",
+  "topic": "flow",
+  "section": "issues-and-prs"
+}

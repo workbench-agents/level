@@ -1,0 +1,8 @@
+{
+  "id": "D004.01",
+  "title": "A broken rule is caught by the user, not by a check",
+  "statement": "No check enforces these rules: the agent follows them by judgement, and the user catches a lapse in the conversation or in the PR review, then says so and the agent corrects course.",
+  "why": "They govern conversation and judgement, which no hook or CI job can see.",
+  "topic": "interface",
+  "section": "failure"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "D018.01",
+  "title": "A changed diff is graded before another review is asked for",
+  "statement": "When a PR changes after its review, beyond fixes the user approved or a clean merge of main, the agent lists the changes with an impact of critical, high, medium or low, recommends a new review for critical or high, and asks the user.",
+  "why": "A review after every change can loop and use up the user's budget, and most small changes need none.",
+  "topic": "flow",
+  "section": "issues-and-prs"
+}

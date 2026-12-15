@@ -1,0 +1,25 @@
+{
+  "declared_sections": [
+    {
+      "topic": "flow",
+      "section": "deciding",
+      "description": "How a decision is sorted, discussed with the user and written down."
+    },
+    {
+      "topic": "flow",
+      "section": "messages",
+      "description": "How the agent talks to the user: what a message holds and in what order."
+    },
+    {
+      "topic": "flow",
+      "section": "issues-and-prs",
+      "description": "How an issue is worked, reviewed, split and brought up to date."
+    },
+    {
+      "topic": "flow",
+      "section": "code",
+      "description": "Conventions of the code the agent writes, whatever its tooling."
+    }
+  ],
+  "not_applicable": []
+}

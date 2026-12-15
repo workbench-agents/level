@@ -1,0 +1,8 @@
+{
+  "id": "D021.01",
+  "title": "An ask that grows during design is placed with the user",
+  "statement": "When a decision adds something the issue's Done when does not cover, the agent says so in the message that settles it and proposes where it goes: a separate issue, sub-issues, or this issue with its Done when edited. The user decides.",
+  "why": "An ask that grows silently turns a reviewable change into one nobody planned.",
+  "topic": "flow",
+  "section": "issues-and-prs"
+}

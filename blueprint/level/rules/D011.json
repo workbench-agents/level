@@ -1,0 +1,8 @@
+{
+  "id": "D011.01",
+  "title": "A rule lands together with what enforces it (U7)",
+  "statement": "A rule and its check go in one PR. When the check cannot, the rule states only what is true once the PR merges, and a follow-up issue named in its Enforced line holds the rest. \"Nothing (judgement)\" is a complete Enforced line.",
+  "why": "A rule once described checks that did not exist yet (workbench-agents/blueprint#87, #90).",
+  "topic": "flow",
+  "section": "deciding"
+}

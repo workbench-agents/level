@@ -1,0 +1,8 @@
+{
+  "id": "D003.01",
+  "title": "The rules apply in every session and subagent of a repo set up with level",
+  "statement": "With the plugin installed, the rules are loaded at the start of each session, again after /compact, and at the start of each subagent. Without the plugin, .level/ is just a folder and nothing binds the agent.",
+  "why": "A subagent such as the reviewer must follow them too, and the user accepts that the plugin is installed wherever level is used (workbench-agents/caliper#75).",
+  "topic": "interface",
+  "section": "trigger"
+}

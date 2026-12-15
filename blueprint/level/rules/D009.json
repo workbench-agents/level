@@ -1,0 +1,8 @@
+{
+  "id": "D009.01",
+  "title": "For a critical decision the user is asked before options are proposed (U5)",
+  "statement": "The agent explains what must be decided and what depends on it, then asks the user's view with no options. It proposes two or three options after the user answers or asks for them, and then says where it disagrees.",
+  "why": "Opening with the agent's options leaves the user choosing among its ideas without forming their own (workbench-agents/blueprint#48).",
+  "topic": "flow",
+  "section": "deciding"
+}

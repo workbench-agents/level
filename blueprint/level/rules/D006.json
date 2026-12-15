@@ -1,0 +1,8 @@
+{
+  "id": "D006.01",
+  "title": "Contracts change only with the user's approval (U2)",
+  "statement": "The agent proposes a change to a rule; the user approves its wording before it is committed.",
+  "why": "Contracts bind the agent; it must not loosen its own rules.",
+  "topic": "flow",
+  "section": "deciding"
+}

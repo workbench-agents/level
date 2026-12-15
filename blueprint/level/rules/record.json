@@ -1,0 +1,13 @@
+{
+  "name": "The way-of-working rules",
+  "short_name": "rules",
+  "types": [
+    "skill"
+  ],
+  "schema_version": 1,
+  "next_number": {
+    "D": 24,
+    "C": 1,
+    "R": 1
+  }
+}

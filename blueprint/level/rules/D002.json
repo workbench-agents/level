@@ -1,0 +1,7 @@
+{
+  "id": "D002.01",
+  "title": "Only how the agent works, never what a tool does",
+  "statement": "A rule belongs in level when it would hold whatever tooling the repo uses. A rule about a tool's commands, hooks, checks or forms ships with that tool, as caliper's do.",
+  "why": "A client may bring their own tooling; mixing the two made caliper impose its author's taste (the user's test, workbench-agents/caliper#56).",
+  "topic": "scope"
+}

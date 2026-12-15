@@ -1,0 +1,8 @@
+{
+  "id": "D007.01",
+  "title": "An explicit request covers the outward-facing acts it needs (U3)",
+  "statement": "A request such as \"create the repo\" or \"build and merge\" authorizes the issues, labels, commits and pushes it needs. Anything beyond its scope is asked first.",
+  "why": "Asking again for an act the user just requested is noise; the scope keeps it bounded.",
+  "topic": "flow",
+  "section": "deciding"
+}
