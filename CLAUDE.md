@@ -7,3 +7,5 @@ This repository keeps its design in Blueprint records in `blueprint/`; they chan
 The rules caliper ships, which `caliper repo setup` writes into `.caliper/contracts/`, loaded through their index:
 
 @.caliper/CONTRACTS.md
+
+The way-of-working rules, how the agent decides with the user, reviews and splits work, come from level (https://github.com/workbench-agents/level): `level repo setup` writes them into `.level/`, pinned in `.level.toml`, and level's plugin loads them into every session and subagent.
