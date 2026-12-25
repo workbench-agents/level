@@ -1,0 +1,7 @@
+{
+  "id": "D042.01",
+  "title": "The user may work out one delegated decision themselves",
+  "statement": "In the design discussion the agent suggests the delegated decision that would teach the most and holds back its solution until the user picks or declines. A picked one follows U5's steps and stays delegated.",
+  "why": "Critical decisions are mostly architecture; the user also wants to practise things like data structures, which are mostly delegated (#27). Its place in W8 and not in U4 is delegated (U4): one invitation before a build, not two.",
+  "of": "D040"
+}

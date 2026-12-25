@@ -52,6 +52,27 @@ How the agent works an issue through to a merged PR, and the conventions of the 
 - A finding of the repo's checks is fixed. A deliberate exception is marked on its line with the rule and a reason, such as `# noqa: <RULE> - <reason>`.
 - **Enforced by:** nothing (judgement).
 
+## W7. The user's review of a PR is a discussion of the whole change
+
+- Once the reviewer agent's findings are settled (W2), the agent opens the user's review as a discussion, not a summary to approve. It covers four layers, from the outside in: the design (the problem and the decisions), the architecture (the parts and how they meet), the data structures and algorithms, and the code. A layer the change does not touch is named and passed over.
+- In each layer the agent asks first, one question per message (U8), without hinting at the answer: why it is built this way, what else could have been done, what breaks if it changes. After the user answers, it shows how it is implemented, pointing at the code, explains the alternatives and why they lost, and stays on it until the user moves on.
+- It asks at least three questions over the whole review, on what matters most in the change. What the user skips or leaves open is not kept.
+- The discussion runs in the session that built the change (W1). When that session is long, the agent offers a fresh one, which starts from the PR, the issue and the design records; the user decides.
+- A change the user asks for in the discussion is made after it, and graded as W3 says.
+- The PR waits for the discussion to end. The user can shorten it, skip it or merge at any time. A Dependabot PR, a release and a change with no design in it get none.
+- **Departs from:** handing over a reviewed PR with a summary alone; a user review that reads only the diff.
+- **Enforced by:** nothing (judgement).
+
+## W8. Before anything is built, the settled design is discussed until the user can explain it
+
+- Once the critical decisions are settled and the delegated ones listed (U4), the agent offers a discussion of the design before it builds. "Just build", or any words to that effect, skips it, at the start or midway, and the agent builds without asking again.
+- The discussion takes the decisions one at a time, critical first, then the delegated ones the user picks. For each, the agent asks the user to explain it: what it solves, what else could have been done, what it costs, and when it would be wrong. Then it fills in what was missed, and stays on it until the user moves on.
+- The user may work out one delegated decision themselves. The agent suggests the one that would teach the most, a data structure or an algorithm as readily as architecture, and leaves its solution out of the list until the user has picked or declined. A picked one follows U5's steps and stays delegated.
+- A decision that does not hold up in the discussion is reopened (U4). What the user skips or leaves open is not kept.
+- It runs in the session that will build the change (W1). Skipping it does not skip the user's review (W7), which is skipped on its own.
+- **Departs from:** building as soon as the plan is approved.
+- **Enforced by:** nothing (judgement).
+
 ## C7. A time is ISO-8601, to the second, with its zone; English is the only language
 
 - A time the code writes, stores or compares is ISO-8601, to the second, in UTC (`2026-12-04T09:13:51Z`). A time read in another form is converted to it first, never compared as text.

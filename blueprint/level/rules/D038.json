@@ -1,0 +1,7 @@
+{
+  "id": "D038.01",
+  "title": "The agent's solution is written down before the user's sketch",
+  "statement": "Before it asks, the agent writes its own solution to a file outside the repo, says only that it exists, and leaves it unchanged until it is compared with the user's sketch.",
+  "why": "The user's sketch would otherwise steer the agent's solution, and the comparison would show two versions of one idea (the user's ask, #27).",
+  "of": "D009"
+}

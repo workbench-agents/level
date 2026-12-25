@@ -32,12 +32,13 @@ A message that explains, weighs options or asks for a decision opens with a shor
 - **Departs from:** asking every question before the work starts; offering options for every choice; handing a design question that comes up during implementation to a subagent.
 - **Enforced by:** nothing (judgement).
 
-## U5. For a critical decision the user is asked before options are proposed
+## U5. For a critical decision the user works it out before seeing the agent's solution
 
-- The agent first explains what has to be decided and what depends on it, then asks what the user thinks should be done, with no options and no recommendation yet.
-- "I don't know" is a good answer: the agent explains further.
-- The agent proposes two or three options only after the user has answered, or when the user asks for them.
-- Once the user has given their view, the agent says where it disagrees and why.
+- The agent first prepares its own solution, writes it to a file outside the repo and leaves it unchanged. It tells the user that it exists, not what it says.
+- It explains what has to be decided and what depends on it, with no options, recommendation or hint of its solution, and asks the user for three questions they would want answered and a sketch of how they would build it. A bad sketch is a good answer, and so is "I don't know": the agent then explains the problem further, not the solution.
+- After the user's questions, the agent gives its own framing questions, without answers, and says which of them the user missed and why they matter. The user may change the sketch.
+- Then the agent shows its solution as it was written, compares it with the sketch, and says where it disagrees and why, where the sketch is better, and what other options there are. The user decides.
+- The user can skip any step, or the whole exercise, by saying so. The agent then proposes two or three options.
 - **Departs from:** opening with options and a recommendation.
 - **Enforced by:** nothing (judgement).
 
