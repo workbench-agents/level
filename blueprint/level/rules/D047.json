@@ -1,0 +1,7 @@
+{
+  "id": "D047.01",
+  "title": "The label is read at the start, before building and before merging",
+  "statement": "The agent reads the label when it starts the issue, again before it builds and again before it merges. Once it is removed, the issue is normal from the agent's next step.",
+  "why": "The user may change their mind while the agent works, and the merge is the last step that can still wait. Delegated (U4).",
+  "of": "D045"
+}

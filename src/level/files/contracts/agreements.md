@@ -11,7 +11,9 @@ A message that explains, weighs options or asks for a decision opens with a shor
 
 ## U2. Contracts change only with the user's approval
 
-- The agent proposes a change to a rule; the user approves its wording before it is committed.
+- The agent proposes a change to a rule in a PR, whose body quotes the old wording and the new; the user approves it there. No PR that changes a rule merges without that approval, whatever the issue's mode (W9); a request to merge made before the wording was shown is not that approval.
+- Until the PR merges, the agent works under the old text, the one on `main`, even when its session has loaded the new. A change to its own permissions or hooks takes effect where it is edited, so the user approves that one before the edit.
+- A rule is anything that binds the agent: a contract, an instruction file such as `CLAUDE.md`, the agent's permissions and hooks, and a version pin that brings other rules. Any change to one counts, a tightening too. A check its PRs must pass counts when the change loosens it.
 - **Enforced by:** nothing (judgement).
 
 ## U3. An explicit request covers the outward-facing acts it needs
@@ -25,10 +27,10 @@ A message that explains, weighs options or asks for a decision opens with a shor
 - Critical: other things will be built on it, so changing it later costs a migration or a reworked interface (a data format, how data is stored, a framework, the shape of an interface), or it decides whether the product works, its performance included. It is discussed with the user (U5).
 - Delegated: cheap to change later, nothing depends on its exact form, and a known best approach exists. The agent makes it.
 - A decision the agent cannot sort is critical.
-- When the critical decisions are settled and before anything is built, the agent shows the delegated ones as a list: each gives the problem, the solution and why in a line or two, and an impact of high, medium or low (how close it comes to critical). High first; grouped by domain when long. An entry W8 suggests to the user is shown without its solution. With none, the agent says so.
+- When the critical decisions are settled and before anything is built, the agent shows a summary: the critical ones as settled, a line each, then the delegated ones as a list. Each delegated one gives the problem, the solution and why in a line or two, and an impact of high, medium or low (how close it comes to critical). High first; grouped by domain when long. An entry W8 suggests to the user is shown without its solution. On a normal issue the agent waits for the user's word before it builds; on a hands-off one it builds without waiting (W9). With no decision of either kind, it says so and builds.
 - A delegated decision is written where the discussed decisions of that work are written, marked as delegated: the project's design record where it keeps one, else the issue the work was done in. The impact is not kept.
 - The user can reopen any entry, built or not. It is then critical and discussed as U5 says, starting from what the user thinks, the listed solution being one option; what was built on it follows the outcome.
-- During implementation, a critical decision stops the work and goes to the user. A delegated one is added to the list and named when the work is reported.
+- During implementation, a critical decision goes to the user and stops all that depends on it. A delegated one is added to the list and named when the work is reported.
 - **Departs from:** asking every question before the work starts; offering options for every choice; handing a design question that comes up during implementation to a subagent.
 - **Enforced by:** nothing (judgement).
 
@@ -57,5 +59,5 @@ A message that explains, weighs options or asks for a decision opens with a shor
 ## U8. One item per message; the queue is kept on the issue
 
 - A message raises at most one question or decision. Other open items wait in a queue and are raised in turn; a message does not list them again at its end.
-- The queue is one checklist comment on the issue being worked, edited as items are settled or added. Finished work is still reported in full. A review's findings, and U4's list, are each raised as one item.
+- The queue is one checklist comment on the issue being worked, edited as items are settled or added. Finished work is still reported in full. The critical findings of a review, and U4's summary, are each raised as one item.
 - **Enforced by:** nothing (judgement).
