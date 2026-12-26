@@ -18,7 +18,12 @@ cache_dir() {
   esac
 }
 
-# A failed fetch of a version's rules is not tried again for this long. The file says why it failed.
+# A failed fetch of a version's rules is not tried again for this long. The file says when it failed, in seconds since
+# 1970, and from the second line why. A time still to come, from a clock set back, does not count.
 RETRY_MINUTES=5
 failed_file() { echo "$(cache_dir)/rules/level--v$1.failed"; }
-failed_lately() { [ -n "$(find "$(failed_file "$1")" -mmin "-$RETRY_MINUTES" 2>/dev/null)" ]; }
+failed_lately() {
+  since=$(sed 1q "$(failed_file "$1")" 2>/dev/null) now=$(date +%s)
+  case $since in "" | *[!0-9]*) return 1 ;; esac
+  [ "$since" -le "$now" ] && [ "$now" -lt $((since + RETRY_MINUTES * 60)) ]
+}

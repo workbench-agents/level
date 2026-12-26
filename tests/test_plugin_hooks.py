@@ -1,7 +1,6 @@
 """The plugin's hooks, run as Claude Code runs them: a command with its args, the hook's input on stdin."""
 
 import json
-import os
 import re
 import shutil
 import subprocess
@@ -386,8 +385,9 @@ def pinned(repo: Path) -> Path:
     return repo
 
 
+@pytest.mark.parametrize("minutes", [6, -60])  # a time still to come, from a clock set back, is no recent failure
 def test_a_failed_fetch_is_told_to_every_start_and_tried_again_only_minutes_later(
-    pinned: Path, tmp_path_factory: pytest.TempPathFactory
+    pinned: Path, tmp_path_factory: pytest.TempPathFactory, minutes: int
 ) -> None:
     tools = tmp_path_factory.mktemp("bin")
     env = failing_level(tools)
@@ -402,10 +402,19 @@ def test_a_failed_fetch_is_told_to_every_start_and_tried_again_only_minutes_late
     assert len((tools / "runs").read_text().splitlines()) == 1
     assert [f.name for f in failed.parent.iterdir()] == [failed.name]
 
-    then = time.time() - 6 * 60
-    os.utime(failed, (then, then))
+    failed.write_text(f"{int(time.time()) - minutes * 60}\nwhy\n")
     assert "## R1. Pinned" in context(run(RULES, ["SessionStart", "1", "4"], pinned, env))
     assert not failed.exists()
+
+
+def test_a_slot_whose_fetch_fails_loads_what_another_fetched(
+    pinned: Path, tmp_path_factory: pytest.TempPathFactory
+) -> None:
+    good = tmp_path_factory.mktemp("good")
+    # The other slot, a moment behind: it writes the files after this one's fetch has failed.
+    behind = f"(sleep 1; {writing_level(good)} rules write $3) >/dev/null 2>&1 &\nexit 1"
+    env = failing_level(tmp_path_factory.mktemp("bin"), body=behind)
+    assert "## R1. Pinned" in context(run(RULES, ["SessionStart", "1", "4"], pinned, env))
 
 
 def test_rules_in_the_cache_load_whatever_failed_before(pinned: Path, tmp_path_factory: pytest.TempPathFactory) -> None:

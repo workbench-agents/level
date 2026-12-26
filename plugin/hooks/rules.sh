@@ -77,14 +77,20 @@ elif [ -f "$root/.level.toml" ]; then
         did="did not write them into $base"
         [ "$status" = 124 ] && did="$did within $FETCH_SECONDS seconds and was stopped, as on a network that hangs"
         why="at $(date -u +%Y-%m-%dT%H:%M:%SZ), level $pin $did. It printed: $(printf '%s' "${reply:-nothing}" | head -c 3000)."
-        # Without uv nothing was fetched, so the next start may try at once. The slots run side by side: each writes a
-        # file of its own and moves it into place, so none reads half a reason.
+        # Without uv nothing was fetched, so the next start may try at once.
         command -v uvx >/dev/null 2>&1 || not_loaded "$why"
-        { mkdir -p "$(dirname -- "$failed")" && printf '%s\n' "$why" >"$failed.$$" && mv -f "$failed.$$" "$failed"; } 2>/dev/null ||
-          not_loaded "$why"
+        # The slots run side by side, and one that fetched may be about to finish: its files serve them all. Each writes
+        # a file of its own and moves it into place, so none reads half a reason.
+        sleep 2
+        if complete; then
+          rm -f "$failed"
+        else
+          { mkdir -p "$(dirname -- "$failed")" && printf '%s\n%s\n' "$(date +%s)" "$why" >"$failed.$$" && mv -f "$failed.$$" "$failed"; } 2>/dev/null ||
+            not_loaded "$why"
+        fi
       fi
     fi
-    complete || not_loaded "$(cat "$failed") It is not tried again for $RETRY_MINUTES minutes from then; to try sooner, delete $failed and start a session."
+    complete || not_loaded "$(sed 1d "$failed") It is not tried again for $RETRY_MINUTES minutes from then; to try sooner, delete $failed and start a session."
   fi
 else
   exit 0
