@@ -1,7 +1,7 @@
 {
   "id": "D006.01",
   "title": "Says nothing when there is nothing to load",
-  "statement": "Outside a repo with .level/CONTRACTS.md the hooks print nothing and exit 0.",
+  "statement": "Outside a repo with .level.toml, or with a copy an earlier level wrote, the hooks print nothing and exit 0.",
   "why": "A hook that speaks in every repo is noise in the ones that do not use level.",
   "topic": "conventions"
 }

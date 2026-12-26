@@ -1,0 +1,7 @@
+{
+  "id": "D009.01",
+  "title": "A session is told when the rules cannot be loaded",
+  "statement": "When the version cannot be fetched, or .level.toml pins none, the first slot says the rules bind nothing in this session, why, and to tell the user. The other slots stay silent. Delegated (U4).",
+  "why": "With no copy in the repo, the first session on a version needs network access; without the notice the rules would be missing and no one would know.",
+  "of": "D001"
+}

@@ -1,16 +1,17 @@
-"""`level repo setup` and `level repo check` (blueprint/level/cli).
+"""`level repo setup`, `level repo check` and `level rules write` (blueprint/level/cli).
 
-level ships, under level/files, its rules and their index. `repo setup` writes each into the repo with a mark on its
-first line saying level wrote it: a file that is missing or still carries the mark is written, and one without the
-mark is the repo's own copy and is kept. A marked file this version no longer ships is removed. It then pins this
-version in .level.toml. `repo check` refuses while any of that differs from what the pinned version writes.
+level ships, under level/files, its rules and their index. A repo holds only the pin, in .level.toml: the plugin's
+hooks have `rules write` put the pinned version's rules in the user's cache and load them from there. `repo setup`
+pins this version and removes the copies that versions before 0.2.0 wrote into .level/, those that still carry their
+mark; a file without the mark is the repo's own and is kept. `repo check` refuses while a marked copy is left.
 """
 
 import os
 import re
+import shutil
 import subprocess
+import tempfile
 import tomllib
-from dataclasses import dataclass
 from importlib.resources import files
 from pathlib import Path
 from typing import Any
@@ -18,7 +19,7 @@ from typing import Any
 FILE = ".level.toml"
 REPO_URL = "https://github.com/workbench-agents/level"
 MARK = "wrote this file (level repo setup); to keep your own copy, edit it and delete this line."
-PLACES = {"level": ".level", "contracts": ".level/contracts"}  # each folder of level/files, and where it goes
+COPIES = (".level/contracts", ".level")  # where versions before 0.2.0 wrote the rules, the inner folder first
 
 
 def refusal(error: str, message: str, hint: str) -> dict[str, Any]:
@@ -30,28 +31,12 @@ def source(version: str) -> str:
     return f"git+{REPO_URL}@level--v{version}"
 
 
-@dataclass(frozen=True)
-class Shipped:
-    folder: str
-    name: str
-    text: str
-
-    @property
-    def target(self) -> str:
-        return f"{PLACES[self.folder]}/{self.name}"
-
-    def render(self, version: str) -> str:
-        return f"<!-- level {version} {MARK} -->\n{self.text}"
-
-
-def shipped() -> list[Shipped]:
+def shipped() -> dict[str, str]:
+    """The index and the rules files it names, by their path in the folder `rules write` makes."""
     root = files("level").joinpath("files")
-    return [
-        Shipped(folder, entry.name, entry.read_text(encoding="utf-8"))
-        for folder in PLACES
-        for entry in sorted(root.joinpath(folder).iterdir(), key=lambda e: e.name)
-        if entry.is_file()
-    ]
+    index = {"CONTRACTS.md": root.joinpath("CONTRACTS.md").read_text(encoding="utf-8")}
+    rules = sorted(root.joinpath("contracts").iterdir(), key=lambda e: e.name)
+    return index | {f"contracts/{entry.name}": entry.read_text(encoding="utf-8") for entry in rules}
 
 
 def marked(text: str) -> bool:
@@ -121,84 +106,67 @@ def first_line(path: Path) -> str:
         return ""  # not a file level wrote
 
 
-def stale(root: Path) -> list[str]:
-    """Marked files an earlier version wrote that this one no longer ships; only those git tracks, so an uncommitted
-    copy is never lost."""
-    now = {item.target for item in shipped()}
-    found = []
-    for place in PLACES.values():
+def copies(root: Path) -> tuple[list[str], list[str]]:
+    """The files in .level/: the marked ones git tracks, which level removes, and the rest, which it leaves. An
+    uncommitted copy is one of the rest, so it is never lost."""
+    marks, rest = [], []
+    for place in COPIES:
         folder = root / place
-        for path in sorted(folder.iterdir()) if folder.is_dir() else []:
+        for path in sorted(folder.iterdir()) if folder.is_dir() and not folder.is_symlink() else []:
             target = path.relative_to(root).as_posix()
-            if target not in now and path.is_file() and marked(first_line(path)) and tracked(root, target):
-                found.append(target)
-    return found
-
-
-def blocked(root: Path) -> dict[str, Any] | None:
-    """A refusal when something other than a plain file stands where level writes one, or a file where its folder
-    goes: level never writes through a link or over a folder."""
-    for item in shipped():
-        path = root / item.target
-        parents = [p for p in path.relative_to(root).parents if p != Path()]
-        if path.is_symlink() or path.is_dir() or any((root / p).is_file() for p in parents):
-            return refusal(
-                "not_a_file",
-                f"{item.target} is not a plain file where level writes one, or a file stands where its folder goes.",
-                "Move it away, then run the command again.",
-            )
-    return None
-
-
-def read(path: Path) -> str | None:
-    """The file's text, or None when it is not UTF-8: then it is not a file level wrote."""
-    try:
-        return path.read_text(encoding="utf-8")
-    except UnicodeDecodeError:
-        return None
+            if path.is_dir() and not path.is_symlink():
+                continue
+            ours = not path.is_symlink() and marked(first_line(path)) and tracked(root, target)
+            (marks if ours else rest).append(target)
+    return marks, rest
 
 
 def setup(root: Path, version: str) -> dict[str, Any]:
-    if refused := blocked(root):
-        return refused
-    report: dict[str, list[str]] = {"written": [], "updated": [], "unchanged": [], "kept": []}
-    for item in shipped():
-        path, text = root / item.target, item.render(version)
-        current = read(path) if path.exists() else None
-        if path.exists() and (current is None or not marked(current)):
-            state = "kept"
-        elif current == text:
-            state = "unchanged"
-        else:
-            state = "written" if current is None else "updated"
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text, encoding="utf-8")
-        report[state].append(item.target)
-    report["removed"] = stale(root)
-    for target in report["removed"]:
+    before = read_pin(root)
+    removed, kept = copies(root)
+    for target in removed:
         (root / target).unlink()
-    return {"ok": True, "version": version, "pinned": write_pin(root, version), **report}
+    for place in COPIES if removed else ():
+        folder = root / place
+        if folder.is_dir() and not any(folder.iterdir()):
+            folder.rmdir()
+    reply = {"ok": True, "version": version, "pinned": write_pin(root, version), "removed": removed, "kept": kept}
+    if before not in {None, version}:
+        reply["changes"] = f"{REPO_URL}/compare/level--v{before}...level--v{version}"
+    return reply
 
 
 def check(root: Path, version: str) -> dict[str, Any]:
-    if refused := blocked(root):
-        return refused
-    missing, drifted, kept = [], [], []
-    for item in shipped():
-        path = root / item.target
-        if not path.exists():
-            missing.append(item.target)
-        elif (current := read(path)) is None or not marked(current):
-            kept.append(item.target)
-        elif current != item.render(version):
-            drifted.append(item.target)
-    removed = stale(root)
-    if missing or drifted or removed:
+    marks, kept = copies(root)
+    if marks:
         reply = refusal(
             "drift",
-            f"{len(missing) + len(drifted) + len(removed)} file(s) are not as level {version} writes them.",
-            "Run `level repo setup` and commit what it writes; to keep an edited file as the repo's own, delete its "
-            "first line, the mark.",
+            f"{len(marks)} file(s) an earlier level wrote are still in .level/; level {version} keeps no copy there.",
+            "Run `level repo setup` and commit what it removes; to keep a file as the repo's own, delete its first "
+            "line, the mark.",
         )
-        return {**reply, "missing": missing, "drifted": drifted, "stale": removed}
+        return {**reply, "stale": marks}
     return {"ok": True, "version": version, "kept": kept}
+
+
+def write_rules(folder: Path, version: str) -> dict[str, Any]:
+    """Writes the rules into a folder that is not there yet. It is filled beside its place and then renamed, so hooks
+    that run at the same time never read half of it; the first one wins, and the others find it there."""
+    reply = {"ok": True, "version": version, "folder": str(folder)}
+    if folder.is_dir():
+        return {**reply, "written": False}
+    folder.parent.mkdir(parents=True, exist_ok=True)
+    made = Path(tempfile.mkdtemp(dir=folder.parent, prefix=f".{folder.name}."))
+    try:
+        for name, text in shipped().items():
+            path = made / name
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+        made.rename(folder)
+    except OSError:
+        if folder.is_dir():
+            return {**reply, "written": False}
+        raise
+    finally:
+        shutil.rmtree(made, ignore_errors=True)
+    return {**reply, "written": True}

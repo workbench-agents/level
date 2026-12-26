@@ -1,0 +1,7 @@
+{
+  "id": "D007.01",
+  "title": "level rules write puts the pinned rules in a new folder",
+  "statement": "rules write <folder> writes the index and the rules files, as shipped, into a folder that is not there yet. It fills a folder beside it and renames it, so a reader never sees half of it, and leaves a folder that is there. Delegated (U4).",
+  "why": "The plugin's hooks need the text as files and run at the same time; and every command still replies with one JSON object.",
+  "topic": "interface"
+}

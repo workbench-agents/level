@@ -7,6 +7,8 @@ from typing import Any
 
 import pytest
 
+from level import cli, setup
+
 PLUGIN = Path(__file__).resolve().parent.parent / "plugin"
 RULES = PLUGIN / "hooks" / "rules.sh"
 CHECK = PLUGIN / "hooks" / "check.sh"
@@ -95,7 +97,8 @@ def test_parts_beyond_the_slots_are_named_in_the_last_slot(repo: Path) -> None:
     rules(repo, {"a.md": "".join(rule(n, 8000) for n in range(1, 4))})
     assert "did not fit" not in context(run(RULES, ["SessionStart", "1", "2"], repo))
     last = context(run(RULES, ["SessionStart", "2", "2"], repo))
-    assert "Parts 3 to 3 of level's rules did not fit the hook slots: read .level/CONTRACTS.md" in last
+    assert "Parts 3 to 3 of level's rules did not fit the hook slots: read " in last
+    assert "/.level/CONTRACTS.md and the files it names." in last
 
 
 def fake_level(tmp_path: Path, reply: str) -> str:
@@ -149,9 +152,9 @@ def test_a_line_that_cannot_be_loaded_says_so(repo: Path, tmp_path_factory: pyte
     index = f"@contracts/missing.md\n@contracts\n@{up}\n@ contracts/a.md \nend\n"
     raw_index(repo, index, {"a.md": b"## R1. One\n"})
     text = context(run(RULES, ["SessionStart", "1", "4"], repo))
-    assert "contracts/missing.md, named in .level/CONTRACTS.md, could not be read" in text
-    assert "contracts, named in .level/CONTRACTS.md, could not be read" in text
-    assert "leaves .level/ and was not loaded" in text
+    assert "contracts/missing.md, named in CONTRACTS.md, could not be read" in text
+    assert "contracts, named in CONTRACTS.md, could not be read" in text
+    assert "leaves its folder and was not loaded" in text
     assert "OUTSIDE-SECRET" not in text
     assert "## R1. One" in text
     assert text.rstrip().endswith("end")
@@ -241,3 +244,63 @@ def test_the_plugin_carries_the_repo_s_license_and_notice() -> None:
     root = PLUGIN.parent
     for name in ("LICENSE", "NOTICE"):
         assert (PLUGIN / name).read_text() == (root / name).read_text()
+
+
+def writing_level(folder: Path) -> str:
+    """A level whose `rules write <folder>` writes one rule and counts its runs."""
+    script = folder / "level"
+    script.write_text(
+        f'#!/bin/sh\necho "$@" >>{folder}/runs\n'
+        'mkdir -p "$3" && printf \'# idx\\n## R1. Pinned\\n\' >"$3/CONTRACTS.md"\n'
+    )
+    script.chmod(0o755)
+    return str(script)
+
+
+def test_the_pinned_rules_are_fetched_once_and_loaded_from_the_cache(
+    repo: Path, tmp_path_factory: pytest.TempPathFactory
+) -> None:
+    (repo / ".level.toml").write_text('[level]\nversion = "0.2.0"\n')
+    tools = tmp_path_factory.mktemp("bin")
+    env = {"LEVEL": writing_level(tools), "XDG_CACHE_HOME": str(tools / "cache")}
+    for _ in range(2):
+        text = context(run(RULES, ["SessionStart", "1", "4"], repo, env))
+        assert "## R1. Pinned" in text
+    cached = tools / "cache" / "level" / "rules" / "level--v0.2.0"
+    assert (tools / "runs").read_text().splitlines() == [f"rules write {cached}"]
+    (repo / ".level.toml").write_text('[level]\nversion = "0.3.0"\n')
+    run(RULES, ["SessionStart", "1", "4"], repo, env)
+    assert len((tools / "runs").read_text().splitlines()) == 2
+
+
+def test_a_copy_an_earlier_level_wrote_still_loads(repo: Path) -> None:
+    (repo / ".level.toml").write_text('[level]\nversion = "0.1.0"\n')
+    rules(repo, {"a.md": rule(1, 10)})
+    assert "## R1. Rule 1" in context(run(RULES, ["SessionStart", "1", "4"], repo, {"LEVEL": "/nowhere"}))
+
+
+@pytest.mark.parametrize(
+    ("pin", "why"), [('version = "0.2.0"', '"error": "environment"'), ("", "pins no version of level")]
+)
+def test_the_first_slot_alone_says_when_the_rules_cannot_be_loaded(
+    pin: str, why: str, repo: Path, tmp_path_factory: pytest.TempPathFactory
+) -> None:
+    (repo / ".level.toml").write_text(f"[level]\n{pin}\n")
+    tools = tmp_path_factory.mktemp("bin")
+    env = {"LEVEL": fake_level(tools, '{"ok": false, "error": "environment"}'), "HOME": str(tools)}
+    text = context(run(RULES, ["SubagentStart", "1", "4"], repo, env))
+    assert text.startswith("level's rules were not loaded in this repo")
+    assert why in text
+    assert run(RULES, ["SubagentStart", "2", "4"], repo, env) is None
+
+
+def test_the_rules_level_ships_fit_the_slots(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
+    (repo / ".level.toml").write_text(f'[level]\nversion = "{cli.version()}"\n')
+    cache = tmp_path_factory.mktemp("cache")
+    setup.write_rules(cache / "level" / "rules" / f"level--v{cli.version()}", cli.version())
+    env = {"XDG_CACHE_HOME": str(cache)}
+    texts = [context(r) for k in range(1, 5) if (r := run(RULES, ["SessionStart", str(k), "4"], repo, env))]
+    assert all(len(text) < 9500 for text in texts)
+    assert "did not fit" not in texts[-1]
+    assert "## U1." in "".join(texts)
+    assert "## W8." in "".join(texts)

@@ -8,11 +8,14 @@
 # starting "## ") and under BUDGET bytes. The parts arrive in no fixed order; the rules do not depend on order. When
 # there are more parts than slots, the last slot says which were not loaded.
 #
-# The rules are the repo's .level/CONTRACTS.md, with each "@<path>" line replaced by that file under .level/, and the
-# mark line level writes on each file dropped. Outside a repo that has .level/CONTRACTS.md it prints nothing.
-# It needs only sh, git and awk, so another tool can copy it: change INDEX, NAME and BUDGET.
+# The rules are those of the version the repo pins in .level.toml, kept in the user's cache, a folder for each
+# version, so only the first session on a version fetches anything (blueprint/level/plugin D007). A repo that still
+# holds the copy a level before 0.2.0 wrote, .level/CONTRACTS.md, loads that copy. The index's "@<path>" lines are
+# replaced by the files they name. Outside a repo with .level.toml or that copy it prints nothing.
+# When the rules cannot be loaded, the first slot says so and the others are silent.
+# It needs only sh, git and awk once the version is in the cache.
 export LC_ALL=C
-INDEX=.level/CONTRACTS.md
+INDEX=CONTRACTS.md
 NAME="level's rules"
 BUDGET=9000
 
@@ -21,11 +24,38 @@ cat >/dev/null  # the hook's input, not needed
 
 dir=${CLAUDE_PROJECT_DIR:-$(pwd)}
 root=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || exit 0
-[ -f "$root/$INDEX" ] || exit 0
-base=$(dirname -- "$root/$INDEX")
+here=$(dirname -- "$0")
+. "$here/../lib/pin.sh"
 
-# The index, with each "@<path>" line replaced by that file under .level/ and level's mark lines dropped. A path that
-# leaves .level/ or names no readable file is not loaded, and a line says so. Carriage returns and control characters
+# emit <text>: the text as the hook's reply, in JSON.
+emit() {
+  printf '%s' "$1" | tr -d '\000-\010\013-\037' | awk -v RS='\001' -v event="$event" '{
+    gsub(/\\/, "\\\\"); gsub(/"/, "\\\""); gsub(/\t/, "\\t"); gsub(/\n/, "\\n")
+    printf "{\"hookSpecificOutput\": {\"hookEventName\": \"%s\", \"additionalContext\": \"%s\"}}\n", event, $0
+  }'
+}
+
+not_loaded() {
+  [ "$slot" = 1 ] && emit "level's rules were not loaded in this repo, so none of them bind this session. Tell the user, and show them why: $1"
+  exit 0
+}
+
+if [ -f "$root/.level/$INDEX" ]; then
+  base=$root/.level
+elif [ -f "$root/.level.toml" ]; then
+  pin=$(pin_of "$root/.level.toml")
+  [ -n "$pin" ] || not_loaded ".level.toml pins no version of level."
+  base=$(cache_dir)/rules/level--v$pin
+  if [ ! -f "$base/$INDEX" ]; then
+    reply=$(cd "$root" && "${LEVEL:-$here/../bin/level}" rules write "$base" 2>&1)
+    [ -f "$base/$INDEX" ] || not_loaded "${reply:-level printed nothing.}"
+  fi
+else
+  exit 0
+fi
+
+# The index, with each "@<path>" line replaced by that file beside it and level's mark lines dropped. A path that
+# leaves the folder or names no readable file is not loaded, and a line says so. Carriage returns and control characters
 # other than tab and newline are dropped, so the text is always valid JSON once escaped.
 body() {
   sed '1{/wrote this file (level repo setup)/d;}' "$1"
@@ -33,13 +63,13 @@ body() {
 }
 
 expand() {
-  body "$root/$INDEX" | while IFS= read -r line || [ -n "$line" ]; do
+  body "$base/$INDEX" | while IFS= read -r line || [ -n "$line" ]; do
     line=$(printf '%s' "$line" | tr -d '\r')
     case $line in
       @*)
         path=$(printf '%s' "${line#@}" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
         case /$path/ in
-          */../*) echo "(level: $path, named in $INDEX, leaves .level/ and was not loaded.)" ;;
+          */../*) echo "(level: $path, named in $INDEX, leaves its folder and was not loaded.)" ;;
           *) if [ -f "$base/$path" ] && [ -r "$base/$path" ]; then body "$base/$path"
              else echo "(level: $path, named in $INDEX, could not be read and was not loaded.)"; fi ;;
         esac ;;
@@ -48,7 +78,7 @@ expand() {
   done | tr -d '\000-\010\013-\037'
 }
 
-expand | awk -v want="$slot" -v slots="$slots" -v budget="$BUDGET" -v event="$event" -v name="$NAME" -v idx="$INDEX" '
+expand | awk -v want="$slot" -v slots="$slots" -v budget="$BUDGET" -v event="$event" -v name="$NAME" -v idx="$base/$INDEX" '
   function flush() { if (cur != "") { parts[++n] = cur; cur = "" } }
   function add(block,   room) {
     # A rule goes whole into the next part when it fits one; a rule larger than a part fills parts as it goes.

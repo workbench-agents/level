@@ -1,8 +1,8 @@
 {
   "id": "D003.01",
-  "title": "level repo check refuses drift",
-  "statement": "repo check refuses with drift while a shipped file is missing, a marked one differs from what the pinned version writes, or a marked one is no longer shipped. The plugin's SessionStart hook runs it and warns of drift; level ships no git hook.",
-  "why": "A marked file edited by hand would be lost at the next setup; level cannot assume the repo has git hooks of its own, so the plugin raises it.",
+  "title": "level repo check refuses a copy left behind",
+  "statement": "repo check refuses with drift while a marked copy an earlier version wrote is still in .level/. The plugin's SessionStart hook runs it and warns; level ships no git hook.",
+  "why": "The plugin still loads such a copy (for repos on an older pin), so one left behind would hide the pinned rules. level cannot assume the repo has git hooks, so the plugin raises it.",
   "topic": "interface",
   "section": "failure"
 }
