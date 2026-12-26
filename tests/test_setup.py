@@ -1,3 +1,4 @@
+import shutil
 from pathlib import Path
 from typing import Any
 
@@ -57,16 +58,40 @@ def test_setup_keeps_what_is_not_a_committed_marked_copy(repo: Path) -> None:
     assert reply["kept"] == [AGREEMENTS, ".level/contracts/new.md", WORK]
     assert (repo / AGREEMENTS).read_text() == "the repo's own copy\n"
     assert untracked.exists()
+    assert run(repo, "repo", "check")["stale"] == [".level/contracts/new.md"]
 
 
-def test_setup_never_removes_through_a_link(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
+def test_setup_never_removes_a_copy_with_uncommitted_changes(repo: Path) -> None:
+    old_copies(repo)
+    work = repo / WORK
+    work.write_text(work.read_text() + "edited\n")
+    reply = run(repo, "repo", "setup")
+    assert reply["kept"] == [WORK]
+    assert work.read_text().endswith("edited\n")
+    assert run(repo, "repo", "check")["stale"] == [WORK]
+
+
+def test_setup_leaves_links_alone(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
+    old_copies(repo)
     outside = tmp_path_factory.mktemp("outside")
-    (outside / "work.md").write_text(f"<!-- level 0.1.0 {setup.MARK} -->\n")
-    (repo / ".level").mkdir()
-    (repo / ".level/contracts").symlink_to(outside)
+    (outside / "work.md").write_text((repo / WORK).read_text())
+    (repo / WORK).unlink()
+    (repo / WORK).symlink_to(outside / "work.md")
     commit_all(repo)
-    assert run(repo, "repo", "setup")["removed"] == []
-    assert (outside / "work.md").exists()
+    reply = run(repo, "repo", "setup")
+    assert reply["kept"] == [WORK]
+    assert (repo / WORK).is_symlink()
+
+
+def test_setup_leaves_a_linked_folder_alone(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
+    old_copies(repo)
+    for target in (WORK, AGREEMENTS):
+        (repo / target).unlink()
+    (repo / ".level/contracts").rmdir()
+    (repo / ".level/contracts").symlink_to(tmp_path_factory.mktemp("outside"))
+    commit_all(repo)
+    assert run(repo, "repo", "setup")["removed"] == [INDEX]
+    assert (repo / ".level/contracts").is_symlink()
 
 
 def test_check_refuses_a_copy_left_behind(repo: Path) -> None:
@@ -87,29 +112,42 @@ def test_rules_write_fills_a_new_folder_as_shipped(repo: Path, tmp_path_factory:
     assert [p.name for p in folder.parent.iterdir()] == [folder.name]
 
 
-def test_rules_write_leaves_a_folder_that_is_there(repo: Path) -> None:
+def test_rules_write_leaves_a_complete_folder_and_repairs_one_that_is_not(repo: Path) -> None:
     run(repo, "repo", "setup")
     (repo / "rules").mkdir()
+    assert run(repo, "rules", "write", "rules")["written"] is True
     assert run(repo, "rules", "write", "rules")["written"] is False
-    assert not list((repo / "rules").iterdir())
+    (repo / "rules/contracts/work.md").unlink()
+    assert run(repo, "rules", "write", "rules")["written"] is True
+    assert (repo / "rules/contracts/work.md").is_file()
+    assert (repo / "rules").stat().st_mode & 0o055 == 0o055
+    assert not list(repo.glob(".rules.*"))
 
 
-@pytest.mark.parametrize("won", [True, False])
-def test_rules_write_when_the_rename_fails(won: bool, repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_rules_write_refuses_a_folder_of_other_files(repo: Path) -> None:
     run(repo, "repo", "setup")
-    folder = repo / "rules"
+    (repo / "docs").mkdir()
+    (repo / "docs/mine.md").write_text("mine\n")
+    for target in ("docs", "docs/mine.md"):
+        assert run(repo, "rules", "write", target)["error"] == "not_a_folder"
+    assert (repo / "docs/mine.md").read_text() == "mine\n"
 
-    def rename(_self: Path, target: Path) -> None:
-        if won:  # another hook made the folder first
-            target.mkdir()
+
+def test_rules_write_refuses_where_it_cannot_write(repo: Path) -> None:
+    run(repo, "repo", "setup")
+    (repo / "file").write_text("")
+    assert run(repo, "rules", "write", "file/rules")["error"] == "not_writable"
+
+
+def test_rules_write_finds_what_another_hook_wrote_first(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    run(repo, "repo", "setup")
+
+    def rename(self: Path, target: Path) -> None:
+        shutil.copytree(self, target)
         raise OSError
 
     monkeypatch.setattr(Path, "rename", rename)
-    if won:
-        assert run(repo, "rules", "write", "rules")["written"] is False
-    else:
-        with pytest.raises(OSError):
-            setup.write_rules(folder, cli.version())
+    assert run(repo, "rules", "write", "rules")["written"] is False
     assert not list(repo.glob(".rules.*"))
 
 

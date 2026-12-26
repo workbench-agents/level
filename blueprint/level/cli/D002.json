@@ -1,7 +1,7 @@
 {
   "id": "D002.01",
   "title": "It removes only what level wrote",
-  "statement": "A file in .level/ without level's mark, or one git does not track, is the repo's own: repo setup leaves it and names it as kept. Nothing loads it once .level/CONTRACTS.md is gone.",
-  "why": "A file the repo made its own, or a copy not committed, must not be lost.",
+  "statement": "repo setup removes a file in .level/ only when it carries level's mark and git has it committed as it is. It leaves any other, names it as kept, and the plugin never loads one without the mark.",
+  "why": "A file the repo made its own, or a change not committed, must not be lost.",
   "topic": "scope"
 }

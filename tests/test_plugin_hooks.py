@@ -1,6 +1,7 @@
 """The plugin's hooks, run as Claude Code runs them: a command with its args, the hook's input on stdin."""
 
 import json
+import shutil
 import subprocess
 from pathlib import Path
 from typing import Any
@@ -133,7 +134,7 @@ def test_the_hooks_run_every_slot_for_sessions_and_subagents() -> None:
 def raw_index(repo: Path, index: str, files: dict[str, bytes]) -> None:
     folder = repo / ".level" / "contracts"
     folder.mkdir(parents=True)
-    (repo / ".level" / "CONTRACTS.md").write_text(index)
+    (repo / ".level" / "CONTRACTS.md").write_text(f"{MARK}\n{index}")
     for name, data in files.items():
         (folder / name).write_bytes(data)
 
@@ -280,14 +281,20 @@ def test_a_copy_an_earlier_level_wrote_still_loads(repo: Path) -> None:
 
 
 @pytest.mark.parametrize(
-    ("pin", "why"), [('version = "0.2.0"', '"error": "environment"'), ("", "pins no version of level")]
+    ("pin", "why"),
+    [
+        ('version = "0.2.0"', '"error": "environment"'),
+        ("", "pins no version of level"),
+        ('version = "0.1.0"', "older than 0.2.0"),
+    ],
 )
 def test_the_first_slot_alone_says_when_the_rules_cannot_be_loaded(
     pin: str, why: str, repo: Path, tmp_path_factory: pytest.TempPathFactory
 ) -> None:
     (repo / ".level.toml").write_text(f"[level]\n{pin}\n")
     tools = tmp_path_factory.mktemp("bin")
-    env = {"LEVEL": fake_level(tools, '{"ok": false, "error": "environment"}'), "HOME": str(tools)}
+    error = "usage" if "0.1.0" in pin else "environment"
+    env = {"LEVEL": fake_level(tools, f'{{"ok": false, "error": "{error}"}}'), "HOME": str(tools)}
     text = context(run(RULES, ["SubagentStart", "1", "4"], repo, env))
     assert text.startswith("level's rules were not loaded in this repo")
     assert why in text
@@ -304,3 +311,50 @@ def test_the_rules_level_ships_fit_the_slots(repo: Path, tmp_path_factory: pytes
     assert "did not fit" not in texts[-1]
     assert "## U1." in "".join(texts)
     assert "## W8." in "".join(texts)
+
+
+def test_an_index_without_the_mark_is_the_repo_s_own_and_is_not_loaded(
+    repo: Path, tmp_path_factory: pytest.TempPathFactory
+) -> None:
+    (repo / ".level.toml").write_text('[level]\nversion = "0.2.0"\n')
+    rules(repo, {"a.md": rule(1, 10)})
+    (repo / ".level" / "CONTRACTS.md").write_text("# ours\n@contracts/a.md\n")
+    tools = tmp_path_factory.mktemp("bin")
+    env = {"LEVEL": writing_level(tools), "HOME": str(tools)}
+    text = context(run(RULES, ["SessionStart", "1", "4"], repo, env))
+    assert "## R1. Pinned" in text
+    assert "# ours" not in text
+
+
+def test_a_cache_with_a_missing_file_is_written_again(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
+    (repo / ".level.toml").write_text('[level]\nversion = "0.2.0"\n')
+    tools = tmp_path_factory.mktemp("bin")
+    cached = tools / ".cache" / "level" / "rules" / "level--v0.2.0"
+    cached.mkdir(parents=True)
+    (cached / "CONTRACTS.md").write_text("# half\n@contracts/gone.md\n")
+    env = {"LEVEL": writing_level(tools), "HOME": str(tools)}
+    text = context(run(RULES, ["SessionStart", "1", "4"], repo, env))
+    assert "## R1. Pinned" in text
+    assert "# half" not in text
+
+
+def test_the_hook_runs_the_plugin_s_own_launcher(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
+    (repo / ".level.toml").write_text('[level]\nversion = "0.1.0"\n')
+    tools = tmp_path_factory.mktemp("bin")
+    env = {"PATH": fake_tools(tools, '{"ok": false, "error": "made-up"}'), "HOME": str(tools)}
+    git = shutil.which("git")
+    (tools / "git").write_text(f'#!/bin/sh\n[ "$1" = ls-remote ] && exit 1\nexec {git} "$@"\n')
+    assert "made-up" in context(run(RULES, ["SessionStart", "1", "4"], repo, env))
+    assert "level--v0.1.0 level rules write" in (tools / "uvx.args").read_text()
+
+
+def test_a_tool_s_output_that_is_not_utf8_never_breaks_the_json(
+    repo: Path, tmp_path_factory: pytest.TempPathFactory
+) -> None:
+    (repo / ".level.toml").write_text('[level]\nversion = "0.2.0"\n')
+    tools = tmp_path_factory.mktemp("bin")
+    level = tools / "level"
+    level.write_text("#!/bin/sh\nprintf 'bad \\377\\376 bytes'\n")
+    level.chmod(0o755)
+    env = {"LEVEL": str(level), "HOME": str(tools)}
+    assert "bad  bytes" in context(run(RULES, ["SessionStart", "1", "4"], repo, env))

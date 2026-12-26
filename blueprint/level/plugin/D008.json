@@ -1,7 +1,7 @@
 {
   "id": "D008.01",
   "title": "A repo that still holds a copy loads the copy",
-  "statement": "While .level/CONTRACTS.md is in the repo, the hooks load it and not the pinned version from the cache. Delegated (U4).",
+  "statement": "While a marked .level/CONTRACTS.md is in the repo, the hooks load it and not the pinned version from the cache. One without the mark is the repo's own and is not loaded. Delegated (U4).",
   "why": "The plugin updates at once in every repo, but repos, and branches of them, move their pin one at a time; versions before 0.2.0 cannot write their rules out.",
   "of": "D001"
 }

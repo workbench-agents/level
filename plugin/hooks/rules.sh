@@ -10,12 +10,13 @@
 #
 # The rules are those of the version the repo pins in .level.toml, kept in the user's cache, a folder for each
 # version, so only the first session on a version fetches anything (blueprint/level/plugin D007). A repo that still
-# holds the copy a level before 0.2.0 wrote, .level/CONTRACTS.md, loads that copy. The index's "@<path>" lines are
+# holds the copy a level before 0.2.0 wrote, .level/CONTRACTS.md with its mark, loads that copy. The index's "@<path>" lines are
 # replaced by the files they name. Outside a repo with .level.toml or that copy it prints nothing.
 # When the rules cannot be loaded, the first slot says so and the others are silent.
 # It needs only sh, git and awk once the version is in the cache.
 export LC_ALL=C
 INDEX=CONTRACTS.md
+MARK="wrote this file (level repo setup)"
 NAME="level's rules"
 BUDGET=9000
 
@@ -27,9 +28,9 @@ root=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || exit 0
 here=$(dirname -- "$0")
 . "$here/../lib/pin.sh"
 
-# emit <text>: the text as the hook's reply, in JSON.
+# emit <text>: the text as the hook's reply, in JSON. Only ASCII is kept: a tool's output may not be UTF-8.
 emit() {
-  printf '%s' "$1" | tr -d '\000-\010\013-\037' | awk -v RS='\001' -v event="$event" '{
+  printf '%s' "$1" | tr -d '\000-\010\013-\037\200-\377' | awk -v RS='\001' -v event="$event" '{
     gsub(/\\/, "\\\\"); gsub(/"/, "\\\""); gsub(/\t/, "\\t"); gsub(/\n/, "\\n")
     printf "{\"hookSpecificOutput\": {\"hookEventName\": \"%s\", \"additionalContext\": \"%s\"}}\n", event, $0
   }'
@@ -40,15 +41,32 @@ not_loaded() {
   exit 0
 }
 
-if [ -f "$root/.level/$INDEX" ]; then
+# The files an index names, one on each line, without the "@".
+named() {
+  tr -d '\r' <"$1" | sed -n 's/^@[[:space:]]*//p' | sed 's/[[:space:]]*$//'
+}
+
+# Every file the index in $base names is there: a cache some cleaner went through is written again.
+complete() {
+  [ -f "$base/$INDEX" ] || return 1
+  missing=$(named "$base/$INDEX" | while IFS= read -r path; do [ -f "$base/$path" ] || echo "$path"; done)
+  [ -z "$missing" ]
+}
+
+if [ -f "$root/.level/$INDEX" ] && sed 1q "$root/.level/$INDEX" | grep -q "$MARK"; then
   base=$root/.level
 elif [ -f "$root/.level.toml" ]; then
   pin=$(pin_of "$root/.level.toml")
-  [ -n "$pin" ] || not_loaded ".level.toml pins no version of level."
+  [ -n "$pin" ] || not_loaded ".level.toml pins no version of level that the plugin can read: it needs a line version = \"<x.y.z>\" in its [level] table."
   base=$(cache_dir)/rules/level--v$pin
-  if [ ! -f "$base/$INDEX" ]; then
+  if ! complete; then
     reply=$(cd "$root" && "${LEVEL:-$here/../bin/level}" rules write "$base" 2>&1)
-    [ -f "$base/$INDEX" ] || not_loaded "${reply:-level printed nothing.}"
+    complete || {
+      case $reply in
+        *'"error": "usage"'*) reply="level $pin is older than 0.2.0 and cannot give its rules to this plugin. Move the repo to a newer level (the skill level:init says how)." ;;
+      esac
+      not_loaded "${reply:-level printed nothing.}"
+    }
   fi
 else
   exit 0

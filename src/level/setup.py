@@ -8,7 +8,6 @@ mark; a file without the mark is the repo's own and is kept. `repo check` refuse
 
 import os
 import re
-import shutil
 import subprocess
 import tempfile
 import tomllib
@@ -92,10 +91,14 @@ def git_env() -> dict[str, str]:
     return {k: v for k, v in os.environ.items() if k not in {"GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"}}
 
 
-def tracked(root: Path, target: str) -> bool:
-    command = ["git", "ls-files", "--error-unmatch", "--", target]
-    result = subprocess.run(command, cwd=root, env=git_env(), capture_output=True, check=False)
-    return result.returncode == 0
+def committed(root: Path, target: str) -> bool:
+    """git has the file as it is now, so removing it loses nothing."""
+
+    def git(*args: str) -> bool:
+        command = ["git", *args, "--", target]
+        return subprocess.run(command, cwd=root, env=git_env(), capture_output=True, check=False).returncode == 0
+
+    return git("ls-files", "--error-unmatch") and git("diff", "--quiet", "HEAD")
 
 
 def first_line(path: Path) -> str:
@@ -107,8 +110,7 @@ def first_line(path: Path) -> str:
 
 
 def copies(root: Path) -> tuple[list[str], list[str]]:
-    """The files in .level/: the marked ones git tracks, which level removes, and the rest, which it leaves. An
-    uncommitted copy is one of the rest, so it is never lost."""
+    """The files in .level/: those that carry level's mark, and the rest, which are the repo's own."""
     marks, rest = [], []
     for place in COPIES:
         folder = root / place
@@ -116,19 +118,20 @@ def copies(root: Path) -> tuple[list[str], list[str]]:
             target = path.relative_to(root).as_posix()
             if path.is_dir() and not path.is_symlink():
                 continue
-            ours = not path.is_symlink() and marked(first_line(path)) and tracked(root, target)
-            (marks if ours else rest).append(target)
+            (marks if not path.is_symlink() and marked(first_line(path)) else rest).append(target)
     return marks, rest
 
 
 def setup(root: Path, version: str) -> dict[str, Any]:
     before = read_pin(root)
-    removed, kept = copies(root)
+    marks, rest = copies(root)
+    removed = [target for target in marks if committed(root, target)]
+    kept = sorted({*marks, *rest} - {*removed})
     for target in removed:
         (root / target).unlink()
     for place in COPIES if removed else ():
         folder = root / place
-        if folder.is_dir() and not any(folder.iterdir()):
+        if folder.is_dir() and not folder.is_symlink() and not any(folder.iterdir()):
             folder.rmdir()
     reply = {"ok": True, "version": version, "pinned": write_pin(root, version), "removed": removed, "kept": kept}
     if before not in {None, version}:
@@ -142,31 +145,53 @@ def check(root: Path, version: str) -> dict[str, Any]:
         reply = refusal(
             "drift",
             f"{len(marks)} file(s) an earlier level wrote are still in .level/; level {version} keeps no copy there.",
-            "Run `level repo setup` and commit what it removes; to keep a file as the repo's own, delete its first "
-            "line, the mark.",
+            "Run `level repo setup` and commit what it removes. It leaves one with uncommitted changes: commit or drop "
+            "them first. To keep a file as the repo's own, delete its first line, the mark; level then never loads it.",
         )
         return {**reply, "stale": marks}
     return {"ok": True, "version": version, "kept": kept}
 
 
-def write_rules(folder: Path, version: str) -> dict[str, Any]:
-    """Writes the rules into a folder that is not there yet. It is filled beside its place and then renamed, so hooks
-    that run at the same time never read half of it; the first one wins, and the others find it there."""
-    reply = {"ok": True, "version": version, "folder": str(folder)}
-    if folder.is_dir():
-        return {**reply, "written": False}
+def swap_in(folder: Path, rules: dict[str, str]) -> None:
+    """Fills a folder beside this one and puts it in its place."""
     folder.parent.mkdir(parents=True, exist_ok=True)
-    made = Path(tempfile.mkdtemp(dir=folder.parent, prefix=f".{folder.name}."))
-    try:
-        for name, text in shipped().items():
-            path = made / name
-            path.parent.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=folder.parent, prefix=f".{folder.name}.") as made:
+        new = Path(made) / "new"
+        for name, text in rules.items():
+            path = new / name
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
-        made.rename(folder)
-    except OSError:
-        if folder.is_dir():
+        if folder.exists():
+            folder.rename(Path(made) / "old")
+        new.rename(folder)
+
+
+def write_rules(folder: Path, version: str) -> dict[str, Any]:
+    """Writes the rules into a folder that is not there yet, or that lacks some of them. It is filled beside its place
+    and then renamed, so hooks that run at the same time never read half of it; the first one wins, and the others
+    find it there. A folder with other files in it is not level's, and is refused."""
+    reply = {"ok": True, "version": version, "folder": str(folder)}
+    rules = shipped()
+
+    def complete() -> bool:
+        return all((folder / name).is_file() for name in rules)
+
+    if complete():
+        return {**reply, "written": False}
+    if folder.is_file() or {p.relative_to(folder).as_posix() for p in folder.rglob("*")} - {*rules, "contracts"}:
+        return refusal(
+            "not_a_folder",
+            f"{folder} holds files that are not level's rules, or is not a folder.",
+            "Name a folder that is not there yet.",
+        )
+    try:
+        swap_in(folder, rules)
+    except OSError as e:
+        if complete():
             return {**reply, "written": False}
-        raise
-    finally:
-        shutil.rmtree(made, ignore_errors=True)
+        return refusal(
+            "not_writable",
+            f"The rules could not be written to {folder}: {e}.",
+            "Make its parent folder writable, or point XDG_CACHE_HOME at a folder that is.",
+        )
     return {**reply, "written": True}

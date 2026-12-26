@@ -16,7 +16,7 @@ Walk the user through these steps in order, one at a time, saying what each does
 
 It pins its version in `.level.toml` and writes nothing else: the plugin loads the rules of that version, from a copy it keeps in the user's cache. Run `level rules write <a new temporary folder>` and read what it wrote with the user: these rules will bind every session and subagent in the repo, and win over the agent's usual practice where they disagree.
 
-In a repo that used level before 0.2.0 it also removes the copies in `.level/`. A file there whose mark the user deleted is the repo's own: it is kept, and reported as `kept`, but the plugin no longer reads it once `.level/CONTRACTS.md` is gone. The repo's own rules stay wherever it keeps them, such as `CLAUDE.md` or `.claude/rules/`.
+In a repo that used level before 0.2.0 it also removes the copies in `.level/`. A file there whose mark the user deleted is the repo's own: it is kept, and reported as `kept`, but the plugin never loads it. The repo's own rules stay wherever it keeps them, such as `CLAUDE.md` or `.claude/rules/`.
 
 ## 3. Commit
 

@@ -11,12 +11,16 @@ root=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || exit 0
 reply=$(cd "$root" && "${LEVEL:-$(dirname -- "$0")/../bin/level}" repo check 2>&1)
 case $reply in
   *'"ok": true'*) exit 0 ;;
-  *'"error": "drift"'* | *'"error": "bad_settings"'* | *'"error": "version_mismatch"'*)
-    text="level repo check did not pass in this repo, so the rules loaded may not be the ones its pinned version ships. Tell the user, and show them its reply: $reply" ;;
-  *)
-    text="level could not run in this repo, so it could not check the repo against its pinned version. Tell the user, and show them what it printed: ${reply:-nothing}" ;;
+  *'"error": "environment"'* | *'"error": "internal"'*) ran= ;;
+  *'"ok": false'*) ran=1 ;;
+  *) ran= ;;
 esac
-printf '%s' "$text" | tr -d '\000-\010\013-\037' | awk -v RS='\001' '{
+if [ -n "$ran" ]; then
+  text="level repo check did not pass in this repo, so the rules loaded may not be the ones its pinned version ships. Tell the user, and show them its reply: $reply"
+else
+  text="level could not run in this repo, so it could not check the repo against its pinned version. Tell the user, and show them what it printed: ${reply:-nothing}"
+fi
+printf '%s' "$text" | tr -d '\000-\010\013-\037\200-\377' | awk -v RS='\001' '{
   gsub(/\\/, "\\\\"); gsub(/"/, "\\\""); gsub(/\t/, "\\t"); gsub(/\n/, "\\n")
   printf "{\"hookSpecificOutput\": {\"hookEventName\": \"SessionStart\", \"additionalContext\": \"%s\"}}\n", $0
 }'
