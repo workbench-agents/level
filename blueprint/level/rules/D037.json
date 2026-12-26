@@ -1,7 +1,7 @@
 {
   "id": "D037.01",
   "title": "A shipped rule states its claim and enforcement, not its reason",
-  "statement": "In .level/contracts/ each rule has its id, claim, any Departs from line and Enforced line; its reason lives in its unit here. A rule moved whole from caliper keeps its id (U1-U8, C7, I1, E6); a part carved from a caliper rule gets a W id. Delegated (U4).",
+  "statement": "In .level/contracts/ each rule has its id, claim, any Departs from line and Enforced line; its reason lives in its unit here. A rule moved whole from caliper keeps its id (U1-U8, C7, I1, E6); a part carved from a caliper rule, or a new rule on working an issue, gets a W id. Delegated (U4).",
   "why": "The rules load into every session under a size cap, and the records hold the reasons (the user's decision for caliper, workbench-agents/caliper#77); a carved part would clash with caliper's id.",
   "topic": "scope"
 }

@@ -1,7 +1,7 @@
 {
   "id": "D026.01",
   "title": "Delegated decisions are shown as a list before building",
-  "statement": "Once the critical decisions are settled and before anything is built, the agent lists the delegated ones: each with its problem, solution and why in a line or two and an impact of high, medium or low, high first, grouped by domain when long. With none, it says so.",
+  "statement": "Once the critical decisions are settled and before building, the agent lists the delegated ones: each with its problem, solution and why, and an impact of high, medium or low, high first, grouped by domain when long. One suggested for practice is shown without its solution. With none, it says so.",
   "why": "The list keeps a delegated decision from being a silent one, and is where the user checks the sorting (U4).",
   "of": "D008"
 }

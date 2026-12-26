@@ -1,0 +1,7 @@
+{
+  "id": "D044.01",
+  "title": "Skipping U5's exercise still leaves the decision to the user",
+  "statement": "When the user skips the whole exercise, the agent proposes two or three options, its own solution among them, and the user decides. The skip holds for that decision only. A reopened decision has a known solution, so the user gives their view first and it is compared with that.",
+  "why": "Skipping the practice is not handing over the decision; how much the agent decides alone is a separate ask (#20). A solution the user has read cannot be set aside (the user agreed, #27).",
+  "of": "D009"
+}

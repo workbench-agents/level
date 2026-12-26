@@ -59,7 +59,8 @@ How the agent works an issue through to a merged PR, and the conventions of the 
 - It asks at least three questions over the whole review, on what matters most in the change. What the user skips or leaves open is not kept.
 - The discussion runs in the session that built the change (W1). When that session is long, the agent offers a fresh one, which starts from the PR, the issue and the design records; the user decides.
 - A change the user asks for in the discussion is made after it, and graded as W3 says.
-- The PR waits for the discussion to end. The user can shorten it, skip it or merge at any time. A Dependabot PR, a release and a change with no design in it get none.
+- The PR is handed over, and marked ready, when the discussion opens. The agent does not merge it before the discussion ends or the user skips it; the user can shorten it, skip it or merge at any time. A request that includes the merge, such as "build and merge", skips it, and the agent says so when it reports.
+- It is held once for a PR; after a later review it covers only what changed. A Dependabot PR, a release and a change that settled no critical decision and listed no delegated one get none.
 - **Departs from:** handing over a reviewed PR with a summary alone; a user review that reads only the diff.
 - **Enforced by:** nothing (judgement).
 
@@ -67,9 +68,9 @@ How the agent works an issue through to a merged PR, and the conventions of the 
 
 - Once the critical decisions are settled and the delegated ones listed (U4), the agent offers a discussion of the design before it builds. "Just build", or any words to that effect, skips it, at the start or midway, and the agent builds without asking again.
 - The discussion takes the decisions one at a time, critical first, then the delegated ones the user picks. For each, the agent asks the user to explain it: what it solves, what else could have been done, what it costs, and when it would be wrong. Then it fills in what was missed, and stays on it until the user moves on.
-- The user may work out one delegated decision themselves. The agent suggests the one that would teach the most, a data structure or an algorithm as readily as architecture, and leaves its solution out of the list until the user has picked or declined. A picked one follows U5's steps and stays delegated.
+- When a delegated decision is worth practising, the agent suggests it to the user with the list, at most one, a data structure or an algorithm as readily as architecture, and shows it without its solution. When none is, it suggests none. When the user declines or says "just build", the agent gives the solution and goes on. A picked one follows U5's steps and stays delegated. The list, the suggestion and the offer to discuss are one item (U8).
 - A decision that does not hold up in the discussion is reopened (U4). What the user skips or leaves open is not kept.
-- It runs in the session that will build the change (W1). Skipping it does not skip the user's review (W7), which is skipped on its own.
+- It runs in the session that will build the change (W1). Skipping it does not skip the user's review (W7), which is skipped on its own. A change that settled no critical decision and listed no delegated one gets none.
 - **Departs from:** building as soon as the plan is approved.
 - **Enforced by:** nothing (judgement).
 
