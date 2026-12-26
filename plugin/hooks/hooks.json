@@ -1,5 +1,5 @@
 {
-  "description": "Loads level's rules, the repo's .level/CONTRACTS.md and the files it names, into every session (on startup, resume, clear, compact and fork) and every subagent, in four slots under Claude Code's cap on a hook's text; and at the start of a session, warns when level repo check does not pass. Says nothing outside a repo set up with level.",
+  "description": "Loads level's rules, at the version the repo pins in .level.toml, into every session (on startup, resume, clear, compact and fork) and every subagent, in four slots under Claude Code's cap on a hook's text; and at the start of a session, warns when level repo check does not pass. Says nothing outside a repo set up with level.",
   "hooks": {
     "SessionStart": [
       {
@@ -13,7 +13,7 @@
               "1",
               "4"
             ],
-            "timeout": 10
+            "timeout": 60
           },
           {
             "type": "command",
@@ -23,7 +23,7 @@
               "2",
               "4"
             ],
-            "timeout": 10
+            "timeout": 60
           },
           {
             "type": "command",
@@ -33,7 +33,7 @@
               "3",
               "4"
             ],
-            "timeout": 10
+            "timeout": 60
           },
           {
             "type": "command",
@@ -43,7 +43,7 @@
               "4",
               "4"
             ],
-            "timeout": 10
+            "timeout": 60
           }
         ]
       },
@@ -70,7 +70,7 @@
               "1",
               "4"
             ],
-            "timeout": 10
+            "timeout": 60
           },
           {
             "type": "command",
@@ -80,7 +80,7 @@
               "2",
               "4"
             ],
-            "timeout": 10
+            "timeout": 60
           },
           {
             "type": "command",
@@ -90,7 +90,7 @@
               "3",
               "4"
             ],
-            "timeout": 10
+            "timeout": 60
           },
           {
             "type": "command",
@@ -100,7 +100,7 @@
               "4",
               "4"
             ],
-            "timeout": 10
+            "timeout": 60
           }
         ]
       }

@@ -1,11 +1,14 @@
 """The plugin's hooks, run as Claude Code runs them: a command with its args, the hook's input on stdin."""
 
 import json
+import shutil
 import subprocess
 from pathlib import Path
 from typing import Any
 
 import pytest
+
+from level import cli, setup
 
 PLUGIN = Path(__file__).resolve().parent.parent / "plugin"
 RULES = PLUGIN / "hooks" / "rules.sh"
@@ -95,7 +98,8 @@ def test_parts_beyond_the_slots_are_named_in_the_last_slot(repo: Path) -> None:
     rules(repo, {"a.md": "".join(rule(n, 8000) for n in range(1, 4))})
     assert "did not fit" not in context(run(RULES, ["SessionStart", "1", "2"], repo))
     last = context(run(RULES, ["SessionStart", "2", "2"], repo))
-    assert "Parts 3 to 3 of level's rules did not fit the hook slots: read .level/CONTRACTS.md" in last
+    assert "Parts 3 to 3 of level's rules did not fit the hook slots: read " in last
+    assert "/.level/CONTRACTS.md and the files it names." in last
 
 
 def fake_level(tmp_path: Path, reply: str) -> str:
@@ -130,7 +134,7 @@ def test_the_hooks_run_every_slot_for_sessions_and_subagents() -> None:
 def raw_index(repo: Path, index: str, files: dict[str, bytes]) -> None:
     folder = repo / ".level" / "contracts"
     folder.mkdir(parents=True)
-    (repo / ".level" / "CONTRACTS.md").write_text(index)
+    (repo / ".level" / "CONTRACTS.md").write_text(f"{MARK}\n{index}")
     for name, data in files.items():
         (folder / name).write_bytes(data)
 
@@ -149,9 +153,9 @@ def test_a_line_that_cannot_be_loaded_says_so(repo: Path, tmp_path_factory: pyte
     index = f"@contracts/missing.md\n@contracts\n@{up}\n@ contracts/a.md \nend\n"
     raw_index(repo, index, {"a.md": b"## R1. One\n"})
     text = context(run(RULES, ["SessionStart", "1", "4"], repo))
-    assert "contracts/missing.md, named in .level/CONTRACTS.md, could not be read" in text
-    assert "contracts, named in .level/CONTRACTS.md, could not be read" in text
-    assert "leaves .level/ and was not loaded" in text
+    assert "contracts/missing.md, named in CONTRACTS.md, could not be read" in text
+    assert "contracts, named in CONTRACTS.md, could not be read" in text
+    assert "leaves its folder and was not loaded" in text
     assert "OUTSIDE-SECRET" not in text
     assert "## R1. One" in text
     assert text.rstrip().endswith("end")
@@ -241,3 +245,116 @@ def test_the_plugin_carries_the_repo_s_license_and_notice() -> None:
     root = PLUGIN.parent
     for name in ("LICENSE", "NOTICE"):
         assert (PLUGIN / name).read_text() == (root / name).read_text()
+
+
+def writing_level(folder: Path) -> str:
+    """A level whose `rules write <folder>` writes one rule and counts its runs."""
+    script = folder / "level"
+    script.write_text(
+        f'#!/bin/sh\necho "$@" >>{folder}/runs\n'
+        'mkdir -p "$3" && printf \'# idx\\n## R1. Pinned\\n\' >"$3/CONTRACTS.md"\n'
+    )
+    script.chmod(0o755)
+    return str(script)
+
+
+def test_the_pinned_rules_are_fetched_once_and_loaded_from_the_cache(
+    repo: Path, tmp_path_factory: pytest.TempPathFactory
+) -> None:
+    (repo / ".level.toml").write_text('[level]\nversion = "0.2.0"\n')
+    tools = tmp_path_factory.mktemp("bin")
+    env = {"LEVEL": writing_level(tools), "XDG_CACHE_HOME": str(tools / "cache")}
+    for _ in range(2):
+        text = context(run(RULES, ["SessionStart", "1", "4"], repo, env))
+        assert "## R1. Pinned" in text
+    cached = tools / "cache" / "level" / "rules" / "level--v0.2.0"
+    assert (tools / "runs").read_text().splitlines() == [f"rules write {cached}"]
+    (repo / ".level.toml").write_text('[level]\nversion = "0.3.0"\n')
+    run(RULES, ["SessionStart", "1", "4"], repo, env)
+    assert len((tools / "runs").read_text().splitlines()) == 2
+
+
+def test_a_copy_an_earlier_level_wrote_still_loads(repo: Path) -> None:
+    (repo / ".level.toml").write_text('[level]\nversion = "0.1.0"\n')
+    rules(repo, {"a.md": rule(1, 10)})
+    assert "## R1. Rule 1" in context(run(RULES, ["SessionStart", "1", "4"], repo, {"LEVEL": "/nowhere"}))
+
+
+@pytest.mark.parametrize(
+    ("pin", "why"),
+    [
+        ('version = "0.2.0"', '"error": "environment"'),
+        ("", "pins no version of level"),
+        ('version = "0.1.0"', "older than 0.2.0"),
+    ],
+)
+def test_the_first_slot_alone_says_when_the_rules_cannot_be_loaded(
+    pin: str, why: str, repo: Path, tmp_path_factory: pytest.TempPathFactory
+) -> None:
+    (repo / ".level.toml").write_text(f"[level]\n{pin}\n")
+    tools = tmp_path_factory.mktemp("bin")
+    error = "usage" if "0.1.0" in pin else "environment"
+    env = {"LEVEL": fake_level(tools, f'{{"ok": false, "error": "{error}"}}'), "HOME": str(tools)}
+    text = context(run(RULES, ["SubagentStart", "1", "4"], repo, env))
+    assert text.startswith("level's rules were not loaded in this repo")
+    assert why in text
+    assert run(RULES, ["SubagentStart", "2", "4"], repo, env) is None
+
+
+def test_the_rules_level_ships_fit_the_slots(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
+    (repo / ".level.toml").write_text(f'[level]\nversion = "{cli.version()}"\n')
+    cache = tmp_path_factory.mktemp("cache")
+    setup.write_rules(cache / "level" / "rules" / f"level--v{cli.version()}", cli.version())
+    env = {"XDG_CACHE_HOME": str(cache)}
+    texts = [context(r) for k in range(1, 5) if (r := run(RULES, ["SessionStart", str(k), "4"], repo, env))]
+    assert all(len(text) < 9500 for text in texts)
+    assert "did not fit" not in texts[-1]
+    assert "## U1." in "".join(texts)
+    assert "## W8." in "".join(texts)
+
+
+def test_an_index_without_the_mark_is_the_repo_s_own_and_is_not_loaded(
+    repo: Path, tmp_path_factory: pytest.TempPathFactory
+) -> None:
+    (repo / ".level.toml").write_text('[level]\nversion = "0.2.0"\n')
+    rules(repo, {"a.md": rule(1, 10)})
+    (repo / ".level" / "CONTRACTS.md").write_text("# ours\n@contracts/a.md\n")
+    tools = tmp_path_factory.mktemp("bin")
+    env = {"LEVEL": writing_level(tools), "HOME": str(tools)}
+    text = context(run(RULES, ["SessionStart", "1", "4"], repo, env))
+    assert "## R1. Pinned" in text
+    assert "# ours" not in text
+
+
+def test_a_cache_with_a_missing_file_is_written_again(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
+    (repo / ".level.toml").write_text('[level]\nversion = "0.2.0"\n')
+    tools = tmp_path_factory.mktemp("bin")
+    cached = tools / ".cache" / "level" / "rules" / "level--v0.2.0"
+    cached.mkdir(parents=True)
+    (cached / "CONTRACTS.md").write_text("# half\n@contracts/gone.md\n")
+    env = {"LEVEL": writing_level(tools), "HOME": str(tools)}
+    text = context(run(RULES, ["SessionStart", "1", "4"], repo, env))
+    assert "## R1. Pinned" in text
+    assert "# half" not in text
+
+
+def test_the_hook_runs_the_plugin_s_own_launcher(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
+    (repo / ".level.toml").write_text('[level]\nversion = "0.1.0"\n')
+    tools = tmp_path_factory.mktemp("bin")
+    env = {"PATH": fake_tools(tools, '{"ok": false, "error": "made-up"}'), "HOME": str(tools)}
+    git = shutil.which("git")
+    (tools / "git").write_text(f'#!/bin/sh\n[ "$1" = ls-remote ] && exit 1\nexec {git} "$@"\n')
+    assert "made-up" in context(run(RULES, ["SessionStart", "1", "4"], repo, env))
+    assert "level--v0.1.0 level rules write" in (tools / "uvx.args").read_text()
+
+
+def test_a_tool_s_output_that_is_not_utf8_never_breaks_the_json(
+    repo: Path, tmp_path_factory: pytest.TempPathFactory
+) -> None:
+    (repo / ".level.toml").write_text('[level]\nversion = "0.2.0"\n')
+    tools = tmp_path_factory.mktemp("bin")
+    level = tools / "level"
+    level.write_text("#!/bin/sh\nprintf 'bad \\377\\376 bytes'\n")
+    level.chmod(0o755)
+    env = {"LEVEL": str(level), "HOME": str(tools)}
+    assert "bad  bytes" in context(run(RULES, ["SessionStart", "1", "4"], repo, env))

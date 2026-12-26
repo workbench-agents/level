@@ -1,7 +1,7 @@
 {
   "id": "D002.01",
-  "title": "It writes only what level ships",
-  "statement": "repo setup rewrites a file that is missing or still marked, keeps one whose mark was removed as the repo's own, and removes a marked file the version no longer ships. It touches nothing else.",
-  "why": "The repo keeps its own rules where it likes; a file it made its own must not be overwritten.",
+  "title": "It removes only what level wrote",
+  "statement": "repo setup removes a file in .level/ only when it carries level's mark and git has it committed as it is. It leaves any other, names it as kept, and the plugin never loads one without the mark.",
+  "why": "A file the repo made its own, or a change not committed, must not be lost.",
   "topic": "scope"
 }

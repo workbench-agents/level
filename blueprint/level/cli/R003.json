@@ -1,0 +1,7 @@
+{
+  "id": "R003.01",
+  "title": "Copies of the rules in each repo",
+  "statement": "repo setup writing the rules into .level/, marked, and repo check comparing them with the pinned version, as level 0.1.0 did.",
+  "why": "It fills each using repo with files the plugin already brings, when the pin names the version (the user's decision, #32, reversing workbench-agents/caliper#75).",
+  "of": "D001"
+}

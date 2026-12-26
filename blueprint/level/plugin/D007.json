@@ -1,0 +1,7 @@
+{
+  "id": "D007.01",
+  "title": "The pinned rules are kept in the user's cache, a folder per version",
+  "statement": "The first session on a version has bin/level write its rules to level/rules/level--v<version> in the user's cache; later ones read that folder and run nothing, unless a file is missing. A tag never moves, so a folder never goes stale. The hooks have 60 seconds. Delegated (U4).",
+  "why": "Each subagent loads the rules, so it must be quick and work offline. pre-commit keeps its pinned hook repos in the user's cache the same way (https://pre-commit.com).",
+  "of": "D001"
+}

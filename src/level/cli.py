@@ -1,11 +1,13 @@
 """level: the way-of-working rules for an AI coding agent (blueprint/level/cli).
 
     level                 lists the commands and the version
-    level repo setup      writes the rules into .level/ and pins this version in .level.toml
-    level repo check      the rules are as the pinned version writes them
+    level repo setup      pins this version in .level.toml, and removes the copies of the rules earlier versions wrote
+    level repo check      .level.toml pins this version, and no such copy is left
+    level rules write     writes the rules into a new folder, for the plugin's hooks to load them from
 
-level acts on the git repo it is run in, at its root. When .level.toml pins `[level] version`, `repo check` refuses
-to run as another version. Prints one JSON object: {"ok": true, ...} or {"ok": false, "error", "message", "hint"}.
+level acts on the git repo it is run in, at its root. When .level.toml pins `[level] version`, every command but
+`repo setup` refuses to run as another version. Prints one JSON object: {"ok": true, ...} or {"ok": false, "error",
+"message", "hint"}.
 """
 
 import json
@@ -17,7 +19,7 @@ from typing import Any
 
 from level import setup
 
-COMMANDS = ["level repo setup", "level repo check"]
+COMMANDS = ["level repo setup", "level repo check", "level rules write <folder>"]
 
 
 def version() -> str:
@@ -37,7 +39,8 @@ def git_root(cwd: Path) -> Path | None:
     return Path(result.stdout.strip()) if result.returncode == 0 else None
 
 
-def repo(verb: str, cwd: Path) -> dict[str, Any]:
+def pinned_root(cwd: Path, *, any_version: bool = False) -> Path | dict[str, Any]:
+    """The repo's root, or a refusal when there is none or its .level.toml is bad or pins another version."""
     root = git_root(cwd)
     if root is None:
         return setup.refusal("no_git", f"{cwd} is not in a git repo.", "Run level inside the repo it should act on.")
@@ -45,16 +48,18 @@ def repo(verb: str, cwd: Path) -> dict[str, Any]:
         pin = setup.read_pin(root)
     except (ValueError, TypeError) as e:
         return setup.refusal("bad_settings", str(e), f"Fix {setup.FILE}, or delete it and run `level repo setup`.")
-    if verb == "setup":
-        return setup.setup(root, version())
-    if pin is not None and pin != version():
+    if any_version or pin == version():
+        return root
+    if pin is None:
         return setup.refusal(
-            "version_mismatch",
-            f"{setup.FILE} pins level {pin}; this is level {version()}.",
-            f"Run the pinned one: uvx --from {setup.source(pin)} level repo check; level's plugin runs it by itself. "
-            "Moving the repo to another version is a PR of its own: run that version's `level repo setup`.",
+            "no_pin", f"{root} pins no version of level in {setup.FILE}.", "Run `level repo setup` in it."
         )
-    return setup.check(root, version())
+    return setup.refusal(
+        "version_mismatch",
+        f"{setup.FILE} pins level {pin}; this is level {version()}.",
+        f"Run the pinned one: uvx --from {setup.source(pin)} level <command>; level's plugin runs it by itself. "
+        "Moving the repo to another version is a PR of its own: run that version's `level repo setup`.",
+    )
 
 
 def execute(argv: list[str], cwd: Path) -> dict[str, Any]:
@@ -62,7 +67,15 @@ def execute(argv: list[str], cwd: Path) -> dict[str, Any]:
         case []:
             return {"ok": True, "version": version(), "commands": COMMANDS}
         case ["repo", ("setup" | "check") as verb]:
-            return repo(verb, cwd)
+            root = pinned_root(cwd, any_version=verb == "setup")
+            if isinstance(root, dict):
+                return root
+            return (setup.setup if verb == "setup" else setup.check)(root, version())
+        case ["rules", "write", folder]:
+            root = pinned_root(cwd)
+            return root if isinstance(root, dict) else setup.write_rules(cwd / folder, version())
+        case ["rules", "write", *_]:
+            return usage("level rules write takes one folder.")
         case ["repo", "setup" | "check", *rest]:
             return usage(f"Unknown arguments: {rest}.")
         case _:

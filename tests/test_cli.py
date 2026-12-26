@@ -10,10 +10,20 @@ from level import cli, setup
 
 def test_no_arguments_lists_the_commands() -> None:
     reply = cli.execute([], Path.cwd())
-    assert reply == {"ok": True, "version": cli.version(), "commands": ["level repo setup", "level repo check"]}
+    assert reply == {"ok": True, "version": cli.version(), "commands": cli.COMMANDS}
 
 
-@pytest.mark.parametrize("argv", [["nope"], ["repo"], ["repo", "build"], ["repo", "setup", "--force"]])
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["nope"],
+        ["repo"],
+        ["repo", "build"],
+        ["repo", "setup", "--force"],
+        ["rules", "write"],
+        ["rules", "write", "a", "b"],
+    ],
+)
 def test_an_unknown_command_is_refused_with_the_list(argv: list[str], repo: Path) -> None:
     reply = cli.execute(argv, repo)
     assert reply["ok"] is False
@@ -35,16 +45,23 @@ def test_a_bad_settings_file_is_refused(text: str, repo: Path) -> None:
 
 def test_check_refuses_to_run_as_another_version_than_the_pin(repo: Path) -> None:
     (repo / setup.FILE).write_text('[level]\nversion = "9.9.9"\n')
-    reply = cli.execute(["repo", "check"], repo)
-    assert reply["error"] == "version_mismatch"
-    assert "level--v9.9.9" in reply["hint"]
+    for argv in (["repo", "check"], ["rules", "write", "rules"]):
+        reply = cli.execute(argv, repo)
+        assert reply["error"] == "version_mismatch"
+        assert "level--v9.9.9" in reply["hint"]
+    assert not (repo / "rules").exists()
+
+
+@pytest.mark.parametrize("argv", [["repo", "check"], ["rules", "write", "rules"]])
+def test_a_repo_with_no_pin_is_refused(argv: list[str], repo: Path) -> None:
+    assert cli.execute(argv, repo)["error"] == "no_pin"
 
 
 def test_it_acts_on_the_root_of_the_repo_from_a_subfolder(repo: Path) -> None:
     sub = repo / "a" / "b"
     sub.mkdir(parents=True)
     assert cli.execute(["repo", "setup"], sub)["ok"] is True
-    assert (repo / ".level" / "CONTRACTS.md").is_file()
+    assert (repo / setup.FILE).is_file()
 
 
 def run_main(
@@ -87,6 +104,7 @@ def test_setup_moves_a_repo_pinned_to_another_version(repo: Path) -> None:
     reply = cli.execute(["repo", "setup"], repo)
     assert reply["ok"] is True
     assert reply["pinned"] is True
+    assert reply["changes"] == f"{setup.REPO_URL}/compare/level--v9.9.9...level--v{cli.version()}"
     assert (repo / setup.FILE).read_text() == f'# ours\n[level]\nversion = "{cli.version()}"  # keep\n'
 
 
@@ -95,5 +113,5 @@ def test_git_s_location_variables_do_not_move_the_repo(repo: Path, monkeypatch: 
     sub.mkdir()
     monkeypatch.setenv("GIT_DIR", str(repo / ".git"))
     assert cli.execute(["repo", "setup"], sub)["ok"] is True
-    assert (repo / ".level" / "CONTRACTS.md").is_file()
-    assert not (sub / ".level").exists()
+    assert (repo / setup.FILE).is_file()
+    assert not (sub / setup.FILE).exists()
