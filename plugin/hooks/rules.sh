@@ -64,7 +64,9 @@ elif [ -f "$root/.level.toml" ]; then
   [ -n "$pin" ] || not_loaded ".level.toml pins no version of level that the plugin can read: it needs a line version = \"<x.y.z>\" in its [level] table."
   base=$(cache_dir)/rules/level--v$pin
   failed=$(failed_file "$pin")  # why the last fetch failed
-  if ! complete; then
+  if complete; then
+    [ ! -f "$failed" ] || rm -f "$failed"
+  else
     if ! failed_lately "$pin"; then
       reply=$(cd "$root" && bounded "$FETCH_SECONDS" "${LEVEL:-$here/../bin/level}" rules write "$base" 2>&1)
       status=$?
@@ -77,8 +79,10 @@ elif [ -f "$root/.level.toml" ]; then
         did="did not write them into $base"
         [ "$status" = 124 ] && did="$did within $FETCH_SECONDS seconds and was stopped, as on a network that hangs"
         why="at $(date -u +%Y-%m-%dT%H:%M:%SZ), level $pin $did. It printed: $(printf '%s' "${reply:-nothing}" | head -c 3000)."
-        # Without uv nothing was fetched, so the next start may try at once.
+        # Only a failed fetch is remembered. Without uv nothing was fetched, and a refusal of level's own, such as
+        # bad_settings, is about this repo, while the file is read in every repo on the version.
         command -v uvx >/dev/null 2>&1 || not_loaded "$why"
+        case $reply in *'"error": "environment"'*) ;; *'"ok": false'*) not_loaded "$why" ;; esac
         # The slots run side by side, and one that fetched may be about to finish: its files serve them all. Each writes
         # a file of its own and moves it into place, so none reads half a reason.
         sleep 2

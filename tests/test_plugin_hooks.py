@@ -412,7 +412,7 @@ def test_a_slot_whose_fetch_fails_loads_what_another_fetched(
 ) -> None:
     good = tmp_path_factory.mktemp("good")
     # The other slot, a moment behind: it writes the files after this one's fetch has failed.
-    behind = f"(sleep 1; {writing_level(good)} rules write $3) >/dev/null 2>&1 &\nexit 1"
+    behind = f"(sleep 0.3; {writing_level(good)} rules write $3) >/dev/null 2>&1 &\nexit 1"
     env = failing_level(tmp_path_factory.mktemp("bin"), body=behind)
     assert "## R1. Pinned" in context(run(RULES, ["SessionStart", "1", "4"], pinned, env))
 
@@ -421,7 +421,33 @@ def test_rules_in_the_cache_load_whatever_failed_before(pinned: Path, tmp_path_f
     tools = tmp_path_factory.mktemp("bin")
     env = {"LEVEL": writing_level(tools), "HOME": str(tools)}
     run(RULES, ["SessionStart", "1", "4"], pinned, env)
-    (tools / ".cache" / "level" / "rules" / "level--v0.2.0.failed").write_text("why\n")
+    failed = tools / ".cache" / "level" / "rules" / "level--v0.2.0.failed"
+    failed.write_text(f"{int(time.time())}\nwhy\n")
+    drift = fake_level(tmp_path_factory.mktemp("drift"), '{"ok": false, "error": "drift"}')
+    assert "did not pass" in context(run(CHECK, [], pinned, {**env, "LEVEL": drift}))
+    assert "## R1. Pinned" in context(run(RULES, ["SessionStart", "1", "4"], pinned, env))
+    assert not failed.exists()
+
+
+def test_a_refusal_about_one_repo_is_not_told_to_the_others(
+    pinned: Path, tmp_path_factory: pytest.TempPathFactory
+) -> None:
+    tools = tmp_path_factory.mktemp("bin")
+    env = failing_level(tools, body="""echo '{"ok": false, "error": "bad_settings"}'""")
+    assert "bad_settings" in context(run(RULES, ["SessionStart", "1", "4"], pinned, env))
+    writing_level(tools)
+    assert "## R1. Pinned" in context(run(RULES, ["SessionStart", "1", "4"], pinned, env))
+
+
+@pytest.mark.parametrize("damaged", ["", "why\n", "0179\nwhy\n"])
+def test_a_damaged_note_of_a_failure_is_passed_over(
+    pinned: Path, tmp_path_factory: pytest.TempPathFactory, damaged: str
+) -> None:
+    tools = tmp_path_factory.mktemp("bin")
+    failed = tools / ".cache" / "level" / "rules" / "level--v0.2.0.failed"
+    failed.parent.mkdir(parents=True)
+    failed.write_text(damaged)
+    env = {"LEVEL": writing_level(tools), "HOME": str(tools)}
     assert "## R1. Pinned" in context(run(RULES, ["SessionStart", "1", "4"], pinned, env))
 
 
