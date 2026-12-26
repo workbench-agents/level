@@ -1,0 +1,7 @@
+{
+  "id": "D048.01",
+  "title": "A hands-off PR merges only after its checks and its review",
+  "statement": "It merges once the required checks pass, the reviewer's findings are settled and any review W3 calls for is done. The agent then reports the decisions, the findings and their fixes, and what was merged.",
+  "why": "No person reads the PR before it merges, so the checks and the reviewer stand in, and the report is where the user can catch a mistake. Delegated (U4).",
+  "of": "D045"
+}

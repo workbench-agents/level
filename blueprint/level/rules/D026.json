@@ -1,7 +1,7 @@
 {
   "id": "D026.01",
-  "title": "Delegated decisions are shown as a list before building",
-  "statement": "Once the critical decisions are settled and before building, the agent lists the delegated ones: each with its problem, solution and why, and an impact of high, medium or low, high first, grouped by domain when long. One suggested for practice is shown without its solution. With none, it says so.",
-  "why": "The list keeps a delegated decision from being a silent one, and is where the user checks the sorting (U4).",
+  "title": "The decisions are shown as a summary before building",
+  "statement": "Before building, the agent shows the settled critical decisions, a line each, and lists the delegated ones: problem, solution, why and an impact of high, medium or low, high first. It waits for the user on a normal issue and not on a hands-off one. With no decision, it says so and builds.",
+  "why": "The list keeps a delegated decision from being a silent one, and is where the user checks the sorting (U4). The user never wants it skipped; waiting for it would stop every hands-off issue at least once (#20).",
   "of": "D008"
 }

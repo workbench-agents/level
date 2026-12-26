@@ -1,0 +1,7 @@
+{
+  "id": "R004.01",
+  "title": "Discussing every review finding before any fix",
+  "statement": "The agent brought all findings to the user and changed nothing until they were discussed, so that the choice stayed with the user (workbench-agents/blueprint#101).",
+  "why": "Most findings need no decision, and each PR waited on the user for them. Only a critical one is worth the stop (the user, #20).",
+  "of": "D017"
+}

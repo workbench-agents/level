@@ -1,8 +1,8 @@
 {
   "id": "D006.01",
   "title": "Contracts change only with the user's approval (U2)",
-  "statement": "The agent proposes a change to a rule; the user approves its wording before it is committed.",
-  "why": "Contracts bind the agent; it must not loosen its own rules.",
+  "statement": "The agent proposes a change to a rule in a PR that quotes the old and the new wording; the user approves it there, and no PR that changes a rule merges without that, in either mode. A rule is anything that binds the agent, its permissions and hooks included, and a check when it is loosened.",
+  "why": "Contracts bind the agent; it must not loosen its own rules, so hands-off never covers them (the user agreed, #20). Approval moved from before the commit to the PR, one stop in place of two: delegated (U4).",
   "topic": "flow",
   "section": "deciding"
 }
