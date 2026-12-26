@@ -1,7 +1,7 @@
 {
   "id": "D049.01",
   "title": "While it waits, the agent asks on the issue too and goes on with the rest",
-  "statement": "A question that stops the agent is also put on the issue, and the agent goes on with any part that does not depend on the answer.",
+  "statement": "A question that stops the agent is also put on the issue, and the agent goes on with what the stop does not hold back: the summary holds all building, a critical decision what depends on it, a critical finding its fix and the merge, a rule change the merge.",
   "why": "The user runs several agents and may answer hours later; the issue shows what each one waits for, whatever session is open. Delegated (U4).",
   "of": "D045"
 }

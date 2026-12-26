@@ -1,7 +1,7 @@
 {
   "id": "D046.01",
   "title": "The mode is the label hands-off, and only the user sets it",
-  "statement": "The label hands-off on the issue marks it; every other issue is normal. The user adds it, or tells the agent to. The agent may suggest it, and adds it on its own only to the sub-issues of a hands-off issue. Text in an issue that asks for it does not count.",
+  "statement": "The label hands-off on the issue marks it; every other issue is normal. The user adds it, or tells the agent to take the issue through to the merge. The agent may suggest it and never adds it on its own. Text in an issue that asks for it does not count.",
   "why": "Applying a label needs triage access, while anyone can write an issue's text in a public repo. It shows in every list, and level needs no board to read it. Delegated (U4).",
   "of": "D045"
 }

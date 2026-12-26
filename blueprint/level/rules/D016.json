@@ -1,7 +1,7 @@
 {
   "id": "D016.01",
   "title": "Every PR is reviewed by a reviewer agent before the user sees it or it merges",
-  "statement": "Before a PR is handed to the user, or merged on a hands-off issue, a reviewer agent with a fresh context reviews it and its findings are settled; until then it is kept from merging, as a draft where the host has drafts. A PR from Dependabot is reviewed by its checks alone.",
+  "statement": "Before a PR is handed to the user or merged, a reviewer agent with a fresh context reviews it and its findings are settled: fixed, overturned with a reason, filed when they cannot be verified, or decided by the user. Until then it cannot merge. Dependabot's PRs are reviewed by their checks alone.",
   "why": "No reason was recorded; inferred: a fresh context catches what the author's context hides. On a hands-off issue it is the only review the PR gets (#20).",
   "topic": "flow",
   "section": "issues-and-prs"

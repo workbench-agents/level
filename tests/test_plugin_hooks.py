@@ -304,13 +304,17 @@ def test_the_first_slot_alone_says_when_the_rules_cannot_be_loaded(
 def test_the_rules_level_ships_fit_the_slots(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
     (repo / ".level.toml").write_text(f'[level]\nversion = "{cli.version()}"\n')
     cache = tmp_path_factory.mktemp("cache")
-    setup.write_rules(cache / "level" / "rules" / f"level--v{cli.version()}", cli.version())
+    folder = cache / "level" / "rules" / f"level--v{cli.version()}"
+    setup.write_rules(folder, cli.version())
     env = {"XDG_CACHE_HOME": str(cache)}
     texts = [context(r) for k in range(1, 5) if (r := run(RULES, ["SessionStart", str(k), "4"], repo, env))]
     assert all(len(text) < 9500 for text in texts)
     assert "did not fit" not in texts[-1]
-    assert "## U1." in "".join(texts)
-    assert "## W8." in "".join(texts)
+    shipped = "".join(f.read_text() for f in (folder / "contracts").glob("*.md"))
+    headings = [line for line in shipped.splitlines() if line.startswith("## ")]
+    loaded = "".join(texts).splitlines()
+    assert headings
+    assert [h for h in headings if loaded.count(h) != 1] == []
 
 
 def test_an_index_without_the_mark_is_the_repo_s_own_and_is_not_loaded(
