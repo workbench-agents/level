@@ -1,0 +1,7 @@
+{
+  "id": "R002.01",
+  "title": "Keeping missed questions in a log, with a weekly review",
+  "statement": "Writing what the user could not answer, and the whys they put off, to one private file for all repos, reviewed weekly. For now, what is skipped or left open is not kept.",
+  "why": "Where the log lives and how it is reviewed need a more thorough design; the user moved it to an issue of its own (#30).",
+  "of": "D039"
+}

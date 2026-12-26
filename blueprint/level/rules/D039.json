@@ -1,0 +1,8 @@
+{
+  "id": "D039.01",
+  "title": "The user's review of a PR is a discussion of the whole change (W7)",
+  "statement": "After the reviewer agent's findings are settled, the agent hands over the PR and opens a discussion of its design, architecture, data structures and algorithms, and code. It asks first, then shows the code and why the alternatives lost. It does not merge before the discussion ends or is skipped.",
+  "why": "Three questions alone would not do: the user expects to need a full discussion to grasp how a change is built and what else was possible, and a review of the diff alone misses the design (#27).",
+  "topic": "flow",
+  "section": "issues-and-prs"
+}

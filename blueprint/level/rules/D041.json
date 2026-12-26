@@ -1,0 +1,7 @@
+{
+  "id": "D041.01",
+  "title": "\"Just build\" skips the design discussion, not the PR review",
+  "statement": "The user can skip the design discussion at the start or midway with \"just build\", and the agent builds without asking again. The review of the PR (W7) is still offered, and is skipped on its own.",
+  "why": "The user must be able to let the agent go and build. The review is then the last chance to understand the change before it merges. That the two skips are separate is delegated (U4).",
+  "of": "D040"
+}

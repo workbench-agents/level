@@ -1,0 +1,7 @@
+{
+  "id": "R001.01",
+  "title": "Holding the PR discussion in a separate session by default",
+  "statement": "Opening a fresh session for the user's review of each PR. It is only offered, when the session that built the change is long.",
+  "why": "The session that built the change still knows why each choice was made and what was rejected; a fresh one has only what was written down (the user agreed, #27).",
+  "of": "D039"
+}

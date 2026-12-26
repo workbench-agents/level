@@ -1,8 +1,8 @@
 {
   "id": "D009.01",
-  "title": "For a critical decision the user is asked before options are proposed (U5)",
-  "statement": "The agent explains what must be decided and what depends on it, then asks the user's view with no options or recommendation. \"I don't know\" is a good answer: it explains more. Once the user has given a view, it says where it disagrees; it proposes two or three options after the user answers or asks.",
-  "why": "Opening with the agent's options leaves the user choosing among its ideas without forming their own (workbench-agents/blueprint#48).",
+  "title": "For a critical decision the user works it out before seeing the solution (U5)",
+  "statement": "The agent explains the problem with no options or hints. The user writes three questions and a sketch; \"I don't know\" is a good answer. The agent then gives its framing questions and what was missed, and last its solution, compared with the sketch. The user decides, and can skip any of it.",
+  "why": "Opening with the agent's options leaves the user choosing among its ideas (workbench-agents/blueprint#48). The user wants to keep practising design, not only approve it (#27); trying a problem before being shown the answer teaches more.",
   "topic": "flow",
   "section": "deciding"
 }

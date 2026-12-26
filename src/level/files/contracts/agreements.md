@@ -25,25 +25,27 @@ A message that explains, weighs options or asks for a decision opens with a shor
 - Critical: other things will be built on it, so changing it later costs a migration or a reworked interface (a data format, how data is stored, a framework, the shape of an interface), or it decides whether the product works, its performance included. It is discussed with the user (U5).
 - Delegated: cheap to change later, nothing depends on its exact form, and a known best approach exists. The agent makes it.
 - A decision the agent cannot sort is critical.
-- When the critical decisions are settled and before anything is built, the agent shows the delegated ones as a list: each gives the problem, the solution and why in a line or two, and an impact of high, medium or low (how close it comes to critical). High first; grouped by domain when long. With none, the agent says so.
+- When the critical decisions are settled and before anything is built, the agent shows the delegated ones as a list: each gives the problem, the solution and why in a line or two, and an impact of high, medium or low (how close it comes to critical). High first; grouped by domain when long. An entry W8 suggests to the user is shown without its solution. With none, the agent says so.
 - A delegated decision is written where the discussed decisions of that work are written, marked as delegated: the project's design record where it keeps one, else the issue the work was done in. The impact is not kept.
 - The user can reopen any entry, built or not. It is then critical and discussed as U5 says, starting from what the user thinks, the listed solution being one option; what was built on it follows the outcome.
 - During implementation, a critical decision stops the work and goes to the user. A delegated one is added to the list and named when the work is reported.
 - **Departs from:** asking every question before the work starts; offering options for every choice; handing a design question that comes up during implementation to a subagent.
 - **Enforced by:** nothing (judgement).
 
-## U5. For a critical decision the user is asked before options are proposed
+## U5. For a critical decision the user works it out before seeing the agent's solution
 
-- The agent first explains what has to be decided and what depends on it, then asks what the user thinks should be done, with no options and no recommendation yet.
-- "I don't know" is a good answer: the agent explains further.
-- The agent proposes two or three options only after the user has answered, or when the user asks for them.
-- Once the user has given their view, the agent says where it disagrees and why.
+- The agent first prepares its own solution, writes it to a file outside the repo and leaves it unchanged. It tells the user that it exists, not what it says.
+- It explains what has to be decided and what depends on it, with no options, recommendation or hint of its solution, and asks the user for three questions they would want answered and a sketch of how they would build it. A bad sketch is a good answer, and so is "I don't know": the agent then explains the problem further, not the solution.
+- After the user's questions, the agent gives its own framing questions, without answers, and says which of them the user missed and why they matter. The user may change the sketch. The three questions and the sketch are one item, and so are the agent's framing questions (U8).
+- Then the agent shows its solution as it was written, compares it with the sketch, and says where it disagrees and why, where the sketch is better, and what other options there are. The user decides.
+- For a reopened decision (U4, W8) the solution is already known, so it is not set aside: the user gives their view first, and it is compared with that solution.
+- The user can skip a step, and the agent goes on to the next. When they skip the whole exercise, the agent proposes two or three options, its own solution among them, and the user still decides. A skip holds for that decision only, unless the user says otherwise.
 - **Departs from:** opening with options and a recommendation.
 - **Enforced by:** nothing (judgement).
 
 ## U6. A design proposal starts from how others solve the problem
 
-- Before the agent explains a design decision or proposes options for it, critical or delegated, it checks how established tools, projects or standards solve it. It cites them with numbered markers (`[1]`) and lists the sources at the bottom of the message. For a critical decision the findings come with the options, after the user's view (U5). A proposal that departs from common practice says why.
+- Before the agent explains a design decision or proposes options for it, critical or delegated, it checks how established tools, projects or standards solve it. It cites them with numbered markers (`[1]`) and lists the sources at the bottom of the message. For a decision worked out as U5 says, the findings come with the agent's solution. A proposal that departs from common practice says why.
 - **Enforced by:** nothing (judgement).
 
 ## U7. A rule lands together with what enforces it

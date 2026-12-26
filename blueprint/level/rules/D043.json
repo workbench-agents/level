@@ -1,0 +1,7 @@
+{
+  "id": "D043.01",
+  "title": "A directive to merge skips the PR discussion, and small changes get none",
+  "statement": "A request that includes the merge, such as \"build and merge\", skips W7's discussion, and the agent says so when it reports. The discussion is held once for a PR. A Dependabot PR, a release and a change that made no design decision get none.",
+  "why": "The user decided that a directive to merge means skip the discussion (#27). A change with no decision has nothing to discuss, and holding it again for each fix would loop.",
+  "of": "D039"
+}

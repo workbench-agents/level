@@ -1,0 +1,8 @@
+{
+  "id": "D040.01",
+  "title": "The settled design is discussed before it is built (W8)",
+  "statement": "Once the critical decisions are settled and the delegated ones listed, the agent offers to go through them one at a time; the user explains each and the agent fills in what was missed. A decision that does not hold up is reopened.",
+  "why": "Each decision should be one the user can explain, and a weak one is cheapest to change before code depends on it (the user's ask, #27).",
+  "topic": "flow",
+  "section": "issues-and-prs"
+}

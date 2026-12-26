@@ -1,0 +1,7 @@
+{
+  "id": "D042.01",
+  "title": "The user may work out one delegated decision themselves",
+  "statement": "With the delegated list the agent suggests at most one decision, only when it is worth practising, and shows it without its solution. The user picks it or declines, and then gets the solution. A picked one follows U5's steps and stays delegated.",
+  "why": "Not every decision is worth the user's practice (the user, #27). Critical ones are mostly architecture; the user also wants things like data structures, which are mostly delegated. Its place in W8, not U4, is delegated (U4): one invitation before a build.",
+  "of": "D040"
+}
