@@ -1,4 +1,5 @@
-# Sourced by bin/level and the hooks: the version of level a repo pins, and where level's cache is.
+# Sourced by bin/level and the hooks: the version of level a repo pins, where level's cache is, and
+# whether a fetch into it failed a moment ago.
 
 # pin_of <file>: the version key of the file's [level] table, or nothing when it pins none. level itself checks the
 # file; this only picks the release. [ \t] rather than a character class, for old awks.
@@ -16,3 +17,8 @@ cache_dir() {
     *) echo "$HOME/.cache/level" ;;
   esac
 }
+
+# A failed fetch of a version's rules is not tried again for this long. The file says why it failed.
+RETRY_MINUTES=5
+failed_file() { echo "$(cache_dir)/rules/level--v$1.failed"; }
+failed_lately() { [ -n "$(find "$(failed_file "$1")" -mmin "-$RETRY_MINUTES" 2>/dev/null)" ]; }

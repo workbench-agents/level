@@ -8,6 +8,9 @@ cat >/dev/null  # the hook's input, not needed
 dir=${CLAUDE_PROJECT_DIR:-$(pwd)}
 root=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || exit 0
 [ -f "$root/.level.toml" ] || exit 0
+. "$(dirname -- "$0")/../lib/pin.sh"
+# The version could not be fetched a moment ago: rules.sh says so, and this would only try the network again.
+failed_lately "$(pin_of "$root/.level.toml")" && exit 0
 reply=$(cd "$root" && "${LEVEL:-$(dirname -- "$0")/../bin/level}" repo check 2>&1)
 case $reply in
   *'"ok": true'*) exit 0 ;;
