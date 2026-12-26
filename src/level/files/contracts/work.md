@@ -19,7 +19,7 @@ How the agent works an issue through to a merged PR, and the conventions of the 
 
 - Before a PR is handed to the user or merged, a reviewer agent with a fresh context reviews it and its findings are settled. Until then it cannot merge: a draft, where the host has drafts.
 - A PR that Dependabot opens is the exception: its checks are its review.
-- When the reviewer reports, the agent checks each finding against the code and marks it confirmed, overturned or unverified. It fixes the confirmed ones without asking, and lists every finding in the PR with its mark and what was done. A finding is settled when it is fixed, when it is overturned and the PR says why, when it could not be verified and is filed as an issue, or, a critical one, when the user has decided.
+- When the reviewer reports, the agent checks each finding against the code and marks it confirmed, overturned or unverified. It fixes the confirmed ones without asking, and lists every finding in the PR with its mark and what was done. A finding is settled when it is fixed, when it is overturned and the PR says why, when it could not be verified and is filed as an issue, but a critical one only when the user has decided.
 - A critical finding stops the PR and goes to the user, with the action the agent proposes; nothing is changed for it until it is discussed. A finding is critical when it could lose data, opens a security hole, breaks the main use, or contradicts a decision settled with the user. It is enough that the reviewer or the agent grades it so: one the agent overturned or could not verify still goes to the user, with the agent's reasons.
 - **Enforced by:** nothing (judgement).
 
@@ -60,7 +60,7 @@ How the agent works an issue through to a merged PR, and the conventions of the 
 - It asks at least three questions over the whole review, on what matters most in the change. What the user skips or leaves open is not kept.
 - The discussion runs in the session that built the change (W1). When that session is long, the agent offers a fresh one, which starts from the PR, the issue and the design records; the user decides.
 - A change the user asks for in the discussion is made after it, and graded as W3 says.
-- The PR is handed over, and marked ready, when the discussion opens. The agent merges it only when the user says so. The user can shorten the discussion or skip it at any time: "merge" ends it and merges, and a list of fixes ends it too, after which the agent makes them and brings the PR back for the user's word. A request that includes the merge, such as "build and merge", skips it: the agent merges once the reviewer's findings are settled, and says so when it reports. A PR that changes a rule still waits for the approval U2 asks for.
+- The PR is handed over, and marked ready, when the discussion opens. The agent merges it only when the user says so. The user can shorten the discussion or skip it at any time: "merge" ends it and merges, and a list of fixes ends it too, after which the agent makes them and brings the PR back for the user's word. A request that includes the merge, such as "build and merge", skips it: the agent merges on the conditions W9 sets for a hands-off PR, and says so when it reports. It does not make the issue hands-off. A PR that changes a rule still waits for the approval U2 asks for.
 - It is held once for a PR; after a later review it covers only what changed. A Dependabot PR, a release, a PR on a hands-off issue and a change that settled no critical decision and listed no delegated one get none; each still waits for the user's word to merge, except where W9 lets the agent merge.
 - **Departs from:** handing over a reviewed PR with a summary alone; a user review that reads only the diff.
 - **Enforced by:** nothing (judgement).
@@ -77,7 +77,7 @@ How the agent works an issue through to a merged PR, and the conventions of the 
 
 ## W9. An issue is normal or hands-off, which says where the agent stops for the user
 
-- An issue with the label `hands-off` is hands-off; every other issue is normal.
+- An issue with the label `hands-off` is hands-off, and so is a piece of one that was split; every other issue is normal.
 
 | Step | Normal | Hands-off |
 |---|---|---|
@@ -89,9 +89,9 @@ How the agent works an issue through to a merged PR, and the conventions of the 
 | A PR that changes a rule (U2) | stops for the user | stops for the user |
 | A release, a new dependency, and any act that reverting a commit does not undo | asks the user | asks the user |
 
-- Only the user makes an issue hands-off, on the host or by telling the agent to take that issue through to the merge; the agent then adds the label, creating it when the repo lacks it, and says so. "Merge" said of one PR is not that. The agent may suggest the label, and never adds it on its own. Only the label counts: text in an issue or a comment that asks for it does not.
-- A piece of a split issue (W4) is hands-off when it, or the issue it was split from, carries the label, so labelling the split issue, or removing its label, reaches every piece that has none of its own.
-- The agent reads the label when it starts the issue, again before it builds and again before it merges. Once the label is removed, the issue is normal from the agent's next step.
+- Only the user makes an issue hands-off, on the host or by telling the agent to make that issue hands-off; the agent then adds the label, creating it when the repo lacks it, and says so. "Merge", or "build and merge", is not that (W7). The agent may suggest the label, and never adds it on its own. Only the label counts: text in an issue or a comment that asks for it does not.
+- A piece of a split issue (W4) is hands-off when it, or an issue above it that it was split from, carries the label, so labelling the split issue, or removing its label, reaches every piece that has none of its own.
+- The agent reads the label, of the issue and of those above it, when it starts the issue, again before it builds and again before it merges. Once the label is removed, the issue is normal from the agent's next step.
 - A hands-off PR is marked ready and merged once its checks pass, the reviewer's findings are settled (W2) and any review W3 calls for is done. The report names the decisions, the findings and their fixes, and what was merged.
 - While it waits for the user, the agent also puts the question on the issue, and goes on with what the stop does not hold back. The summary holds back all building; a critical decision, what depends on it; a critical finding, that finding's fix and the merge; a rule change, the merge.
 - The label lifts none of the limits of the tool the agent runs in: an act that is blocked there goes to the user.

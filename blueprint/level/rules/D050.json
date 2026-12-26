@@ -1,7 +1,7 @@
 {
   "id": "D050.01",
   "title": "A piece of a split issue takes its mode from that issue's label",
-  "statement": "A piece is hands-off when it, or the issue it was split from, carries the label. The agent copies no label, so labelling the split issue or removing its label reaches every piece that has none of its own.",
+  "statement": "A piece is hands-off when it, or an issue above it that it was split from, carries the label. The agent copies no label, so labelling the split issue or removing its label reaches every piece that has none of its own.",
   "why": "A copied label outlives the original: the user takes the split issue back, and a piece still merges itself (the review of PR 43). Delegated (U4).",
   "of": "D045"
 }

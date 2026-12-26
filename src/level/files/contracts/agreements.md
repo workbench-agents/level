@@ -12,7 +12,7 @@ A message that explains, weighs options or asks for a decision opens with a shor
 ## U2. Contracts change only with the user's approval
 
 - The agent proposes a change to a rule in a PR, whose body quotes the old wording and the new; the user approves it there. No PR that changes a rule merges without that approval, whatever the issue's mode (W9); a request to merge made before the wording was shown is not that approval.
-- Until the PR merges, the agent works under the old text. A change to its own permissions or hooks takes effect where it is edited, so the user approves that one before the edit.
+- Until the PR merges, the agent works under the old text, the one on `main`, even when its session has loaded the new. A change to its own permissions or hooks takes effect where it is edited, so the user approves that one before the edit.
 - A rule is anything that binds the agent: a contract, an instruction file such as `CLAUDE.md`, the agent's permissions and hooks, and a version pin that brings other rules. Any change to one counts, a tightening too. A check its PRs must pass counts when the change loosens it.
 - **Enforced by:** nothing (judgement).
 
