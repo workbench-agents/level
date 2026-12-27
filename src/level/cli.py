@@ -1,16 +1,17 @@
 """level: the way-of-working rules for an AI coding agent (blueprint/level/cli).
 
     level                 lists the commands and the version
-    level repo setup      pins this version in .level.toml, and removes the copies of the rules earlier versions wrote
-    level repo check      .level.toml pins this version, and no such copy is left
+    level repo setup      pins this version in .workbench.toml, and removes the rules' copies earlier versions wrote
+    level repo check      .workbench.toml pins this version, and no such copy is left
     level rules write     writes the rules into a new folder, for the plugin's hooks to load them from
 
-level acts on the git repo it is run in, at its root. When .level.toml pins `[level] version`, every command but
+level acts on the git repo it is run in, at its root. When .workbench.toml pins `[level] version`, every command but
 `repo setup` refuses to run as another version. Prints one JSON object: {"ok": true, ...} or {"ok": false, "error",
 "message", "hint"}.
 """
 
 import json
+import re
 import subprocess
 import sys
 from importlib.metadata import version as installed_version
@@ -39,20 +40,35 @@ def git_root(cwd: Path) -> Path | None:
     return Path(result.stdout.strip()) if result.returncode == 0 else None
 
 
+def numbers(version: str) -> list[int]:
+    return [int(n) for n in version.split(".")]
+
+
 def pinned_root(cwd: Path, *, any_version: bool = False) -> Path | dict[str, Any]:
-    """The repo's root, or a refusal when there is none or its .level.toml is bad or pins another version."""
+    """The repo's root, or a refusal when there is none or its .workbench.toml is bad or pins another version."""
     root = git_root(cwd)
     if root is None:
         return setup.refusal("no_git", f"{cwd} is not in a git repo.", "Run level inside the repo it should act on.")
     try:
         pin = setup.read_pin(root)
     except (ValueError, TypeError) as e:
-        return setup.refusal("bad_settings", str(e), f"Fix {setup.FILE}, or delete it and run `level repo setup`.")
+        return setup.refusal("bad_settings", str(e), f"Correct {setup.FILE}, then run the command again.")
     if any_version or pin == version():
         return root
     if pin is None:
         return setup.refusal(
-            "no_pin", f"{root} pins no version of level in {setup.FILE}.", "Run `level repo setup` in it."
+            "no_pin",
+            f"{root} pins no version of level: {setup.FILE} has no [level] version.",
+            f"level no longer reads {setup.OLD}: delete it and run `level repo setup`, which pins level in "
+            f"{setup.FILE}. If the repo's main branch has moved already, pull it instead."
+            if (root / setup.OLD).is_file()
+            else "Run `level repo setup` in it.",
+        )
+    if re.fullmatch(r"[0-9]+(\.[0-9]+){2}", pin) and numbers(pin) < numbers(setup.SINCE):
+        return setup.refusal(
+            "version_mismatch",
+            f"{setup.FILE} pins level {pin}, which does not read that file; this is level {version()}.",
+            "Run `level repo setup`, which pins this version, in a PR of its own.",
         )
     return setup.refusal(
         "version_mismatch",

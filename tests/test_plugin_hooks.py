@@ -15,7 +15,6 @@ from level import cli, setup
 PLUGIN = Path(__file__).resolve().parent.parent / "plugin"
 RULES = PLUGIN / "hooks" / "rules.sh"
 CHECK = PLUGIN / "hooks" / "check.sh"
-MARK = "<!-- level 0.1.0 wrote this file (level repo setup); to keep your own copy, edit it and delete this line. -->"
 
 
 def run(script: Path, args: list[str], project: Path, env: dict[str, str] | None = None) -> dict[str, Any] | None:
@@ -25,7 +24,7 @@ def run(script: Path, args: list[str], project: Path, env: dict[str, str] | None
         capture_output=True,
         text=True,
         check=True,
-        env={"PATH": "/usr/bin:/bin", "CLAUDE_PROJECT_DIR": str(project), **(env or {})},
+        env={"PATH": "/usr/bin:/bin", "HOME": str(project), "CLAUDE_PROJECT_DIR": str(project), **(env or {})},
     )
     return json.loads(result.stdout) if result.stdout else None
 
@@ -41,13 +40,20 @@ def repo(tmp_path: Path) -> Path:
     return tmp_path
 
 
-def rules(repo: Path, files: dict[str, str]) -> None:
-    folder = repo / ".level" / "contracts"
-    folder.mkdir(parents=True)
+def raw_index(repo: Path, index: str, files: dict[str, bytes]) -> Path:
+    """The repo pins 1.1.0, whose rules are in the cache of a user whose home is the repo. Returns their folder."""
+    (repo / ".workbench.toml").write_text('[level]\nversion = "1.1.0"\n')
+    folder = repo / ".cache" / "level" / "rules" / "level--v1.1.0"
+    (folder / "contracts").mkdir(parents=True)
+    (folder / "CONTRACTS.md").write_text(index)
+    for name, data in files.items():
+        (folder / "contracts" / name).write_bytes(data)
+    return folder
+
+
+def rules(repo: Path, files: dict[str, str]) -> Path:
     index = "# index\n\nintro\n\n" + "".join(f"@contracts/{name}\n" for name in files)
-    (repo / ".level" / "CONTRACTS.md").write_text(f"{MARK}\n{index}")
-    for name, text in files.items():
-        (folder / name).write_text(f"{MARK}\n{text}")
+    return raw_index(repo, index, {name: text.encode() for name, text in files.items()})
 
 
 def rule(n: int, size: int) -> str:
@@ -71,7 +77,6 @@ def test_small_rules_come_whole_in_the_first_slot(repo: Path) -> None:
     text = context(reply)
     assert text.startswith("level's rules, part 1 of 1:")
     assert "@contracts" not in text
-    assert "wrote this file" not in text
     assert "## R1. Rule 1" in text
     assert 'Say "hi" \\ there' in text
     assert run(RULES, ["SubagentStart", "2", "4"], repo) is None
@@ -97,11 +102,11 @@ def test_a_rule_larger_than_the_budget_is_cut_into_pieces(repo: Path) -> None:
 
 
 def test_parts_beyond_the_slots_are_named_in_the_last_slot(repo: Path) -> None:
-    rules(repo, {"a.md": "".join(rule(n, 8000) for n in range(1, 4))})
+    folder = rules(repo, {"a.md": "".join(rule(n, 8000) for n in range(1, 4))})
     assert "did not fit" not in context(run(RULES, ["SessionStart", "1", "2"], repo))
     last = context(run(RULES, ["SessionStart", "2", "2"], repo))
     assert "Parts 3 to 3 of level's rules did not fit the hook slots: read " in last
-    assert "/.level/CONTRACTS.md and the files it names." in last
+    assert f"{folder}/CONTRACTS.md and the files it names." in last
 
 
 def fake_level(tmp_path: Path, reply: str) -> str:
@@ -112,13 +117,13 @@ def fake_level(tmp_path: Path, reply: str) -> str:
 
 
 def test_check_says_nothing_when_the_rules_are_as_written(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
-    (repo / ".level.toml").write_text('[level]\nversion = "0.1.0"\n')
-    level = fake_level(tmp_path_factory.mktemp("bin"), '{"ok": true, "version": "0.1.0", "kept": []}')
+    (repo / ".workbench.toml").write_text('[level]\nversion = "1.1.0"\n')
+    level = fake_level(tmp_path_factory.mktemp("bin"), '{"ok": true, "version": "1.1.0", "kept": []}')
     assert run(CHECK, [], repo, {"LEVEL": level}) is None
 
 
 def test_check_warns_of_drift_with_the_reply(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
-    (repo / ".level.toml").write_text('[level]\nversion = "0.1.0"\n')
+    (repo / ".workbench.toml").write_text('[level]\nversion = "1.1.0"\n')
     level = fake_level(tmp_path_factory.mktemp("bin"), '{"ok": false, "error": "drift", "message": "1 file"}')
     text = context(run(CHECK, [], repo, {"LEVEL": level}))
     assert "level repo check did not pass" in text
@@ -133,14 +138,6 @@ def test_the_hooks_run_every_slot_for_sessions_and_subagents() -> None:
     assert hooks["SessionStart"][0]["matcher"] == "startup|resume|clear|compact|fork"
 
 
-def raw_index(repo: Path, index: str, files: dict[str, bytes]) -> None:
-    folder = repo / ".level" / "contracts"
-    folder.mkdir(parents=True)
-    (repo / ".level" / "CONTRACTS.md").write_text(f"{MARK}\n{index}")
-    for name, data in files.items():
-        (folder / name).write_bytes(data)
-
-
 def test_a_crlf_index_and_files_load(repo: Path) -> None:
     raw_index(repo, "# idx\r\n@contracts/a.md\r\n", {"a.md": b"## R1. One\r\n- yes\r\n"})
     text = context(run(RULES, ["SessionStart", "1", "4"], repo))
@@ -148,15 +145,13 @@ def test_a_crlf_index_and_files_load(repo: Path) -> None:
     assert "\r" not in text
 
 
-def test_a_line_that_cannot_be_loaded_says_so(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
-    outside = tmp_path_factory.mktemp("outside") / "secret.md"
-    outside.write_text("OUTSIDE-SECRET\n")
-    up = "../" * (len(repo.parts) + 2) + str(outside).lstrip("/")
-    index = f"@contracts/missing.md\n@contracts\n@{up}\n@ contracts/a.md \nend\n"
-    raw_index(repo, index, {"a.md": b"## R1. One\n"})
+def test_a_line_that_cannot_be_loaded_says_so(repo: Path) -> None:
+    index = "@contracts/closed.md\n@../../secret.md\n@ contracts/a.md \nend\n"
+    folder = raw_index(repo, index, {"a.md": b"## R1. One\n", "closed.md": b"CLOSED\n"})
+    (folder.parents[1] / "secret.md").write_text("OUTSIDE-SECRET\n")
+    (folder / "contracts" / "closed.md").chmod(0)
     text = context(run(RULES, ["SessionStart", "1", "4"], repo))
-    assert "contracts/missing.md, named in CONTRACTS.md, could not be read" in text
-    assert "contracts, named in CONTRACTS.md, could not be read" in text
+    assert "contracts/closed.md, named in CONTRACTS.md, could not be read" in text
     assert "leaves its folder and was not loaded" in text
     assert "OUTSIDE-SECRET" not in text
     assert "## R1. One" in text
@@ -174,16 +169,16 @@ def test_a_long_rule_is_never_cut_inside_a_character(repo: Path) -> None:
     assert "".join(t.split(":\n\n", 1)[1] for t in texts).count("↔") == 7000
 
 
-INDENTED_OK = '{\n  "ok": true,\n  "version": "0.1.0",\n  "kept": []\n}'
+INDENTED_OK = '{\n  "ok": true,\n  "version": "1.1.0",\n  "kept": []\n}'
 
 
 def test_check_reads_the_cli_s_indented_reply(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
-    (repo / ".level.toml").write_text('[level]\nversion = "0.1.0"\n')
+    (repo / ".workbench.toml").write_text('[level]\nversion = "1.1.0"\n')
     assert run(CHECK, [], repo, {"LEVEL": fake_level(tmp_path_factory.mktemp("bin"), INDENTED_OK)}) is None
 
 
 def test_check_says_when_level_cannot_run(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
-    (repo / ".level.toml").write_text('[level]\nversion = "0.1.0"\n')
+    (repo / ".workbench.toml").write_text('[level]\nversion = "1.1.0"\n')
     level = fake_level(tmp_path_factory.mktemp("bin"), '{"ok": false, "error": "environment", "message": "no uv"}')
     text = context(run(CHECK, [], repo, {"LEVEL": level}))
     assert text.startswith("level could not run in this repo")
@@ -196,9 +191,40 @@ def test_the_check_runs_once_at_session_start_but_not_after_compact() -> None:
     assert [e["matcher"] for e in checks] == ["startup|resume|clear|fork"]
 
 
+# What the shell and the Python read of the same text: the pin, or None for no section, or for one Python refuses.
+READ_ALIKE = {
+    "a comment that ends with quotes": ('[other]\nversion = "8.8.8"  # see """\n[level]\nversion = "9.9.9"\n', "9.9.9"),
+    "quotes in a literal string": ('[other]\nx = \'say """hi\'\n[level]\nversion = "9.9.9"\n', "9.9.9"),
+    "quotes in a basic string": ('[other]\nx = "it\'\'\'s # \\" ["\n[level]\nversion = "9.9.9"\n', "9.9.9"),
+    "the other quotes in a long string": ('[other]\nx = """\n\'\'\'\n"""\n[level]\nversion = "9.9.9"\n', "9.9.9"),
+    "an escaped quote in a long string": ('[other]\nx = """a \\""" b"""\n[level]\nversion = "9.9.9"\n', "9.9.9"),
+    "a long string that ends in a quote": ('[other]\nx = ["""a"""", 1] # "[\n[level]\nversion = "9.9.9"\n', "9.9.9"),
+    "a literal one that ends in two": ("[other]\nx = ['''a''''', 1]\n[level]\nversion = \"9.9.9\"\n", "9.9.9"),
+    "a backslash after a long string": ('[other]\nx = ["""a""", \'c:\\\']\n[level]\nversion = "9.9.9"\n', "9.9.9"),
+    "a header in a long string": ("[other]\nx = '''\n[level]\nversion = \"8.8.8\"\n'''\n", None),
+    "a header in an array": ('[other]\nx = [\n["level"]\n]\nversion = "8.8.8"\n', None),
+    "a header in an array, then one": ('[other]\nx = [ # [\n["level"],\n]\n[level]\nversion = "9.9.9"\n', "9.9.9"),
+    "an array of tables before it": ('[[other]]\nx = [[1], [2]]\n[level]\nversion = "9.9.9"\n', "9.9.9"),
+    "a version in a comment": ('[level]\n# version = "8.8.8"\nversion = "9.9.9"  # "8.8.8"\n', "9.9.9"),
+}
+PIN = PLUGIN / "lib" / "pin.sh"
+
+
+@pytest.mark.parametrize(("text", "pin"), READ_ALIKE.values(), ids=READ_ALIKE.keys())
+def test_the_shell_and_the_python_read_the_same_pin(tmp_path: Path, text: str, pin: str | None) -> None:
+    path = tmp_path / ".workbench.toml"
+    path.write_text(text)
+
+    script = f'. "{PIN}"; pin_of "$1"; has_section "$1" && echo section'
+    told = subprocess.run(["sh", "-c", script, "sh", path], capture_output=True, text=True, check=False).stdout.split()
+
+    assert told == ([] if pin is None else [pin, "section"])
+    assert setup.read_pin(tmp_path) == pin
+
+
 def fake_tools(folder: Path, uvx_reply: str) -> str:
     (folder / "uvx").write_text(f"#!/bin/sh\necho \"$@\" > {folder}/uvx.args\nprintf '%s\\n' '{uvx_reply}'\n")
-    (folder / "git").write_text("#!/bin/sh\nprintf 'abc1234def\\trefs/tags/level--v0.1.0\\n'\n")
+    (folder / "git").write_text("#!/bin/sh\nprintf 'abc1234def\\trefs/tags/level--v1.1.0\\n'\n")
     for tool in ("uvx", "git"):
         (folder / tool).chmod(0o755)
     return f"{folder}:/usr/bin:/bin"
@@ -208,7 +234,9 @@ def test_the_launcher_runs_the_pinned_release_by_its_commit(tmp_path: Path) -> N
     bin_dir, project = tmp_path / "bin", tmp_path / "project" / "sub"
     bin_dir.mkdir()
     project.mkdir(parents=True)
-    (project.parent / ".level.toml").write_text('[level]\nversion = "0.1.0"\n')
+    (project.parent / ".workbench.toml").write_text(
+        '[caliper]\nversion = "2.0.0"\n[level]\nversion = "1.1.0"\n[blueprint]\nversion = "4.0.0"\n'
+    )
     env = {
         "PATH": fake_tools(bin_dir, '{"ok": true}'),
         "XDG_CACHE_HOME": str(tmp_path / "cache"),
@@ -227,7 +255,7 @@ def test_the_launcher_runs_the_pinned_release_by_its_commit(tmp_path: Path) -> N
         "git+https://github.com/workbench-agents/level@abc1234def level repo check"
         in (bin_dir / "uvx.args").read_text()
     )
-    assert (tmp_path / "cache" / "level" / "level--v0.1.0").read_text().strip() == "abc1234def"
+    assert (tmp_path / "cache" / "level" / "level--v1.1.0").read_text().strip() == "abc1234def"
 
 
 def test_the_launcher_refuses_without_uv(tmp_path: Path) -> None:
@@ -263,50 +291,98 @@ def writing_level(folder: Path) -> str:
 def test_the_pinned_rules_are_fetched_once_and_loaded_from_the_cache(
     repo: Path, tmp_path_factory: pytest.TempPathFactory
 ) -> None:
-    (repo / ".level.toml").write_text('[level]\nversion = "0.2.0"\n')
+    (repo / ".workbench.toml").write_text('[level]\nversion = "1.2.0"\n')
     tools = tmp_path_factory.mktemp("bin")
     env = {"LEVEL": writing_level(tools), "XDG_CACHE_HOME": str(tools / "cache")}
     for _ in range(2):
         text = context(run(RULES, ["SessionStart", "1", "4"], repo, env))
         assert "## R1. Pinned" in text
-    cached = tools / "cache" / "level" / "rules" / "level--v0.2.0"
+    cached = tools / "cache" / "level" / "rules" / "level--v1.2.0"
     assert (tools / "runs").read_text().splitlines() == [f"rules write {cached}"]
-    (repo / ".level.toml").write_text('[level]\nversion = "0.3.0"\n')
+    (repo / ".workbench.toml").write_text('[level]\nversion = "1.3.0"\n')
     run(RULES, ["SessionStart", "1", "4"], repo, env)
     assert len((tools / "runs").read_text().splitlines()) == 2
 
 
-def test_a_copy_an_earlier_level_wrote_still_loads(repo: Path) -> None:
-    (repo / ".level.toml").write_text('[level]\nversion = "0.1.0"\n')
+@pytest.mark.parametrize("text", [None, '[caliper]\nversion = "2.0.0"\n'])
+def test_a_repo_with_its_pin_in_the_old_file_is_told_to_move(repo: Path, text: str | None) -> None:
+    (repo / ".level.toml").write_text('[level]\nversion = "1.1.0"\n')
+    if text is not None:
+        (repo / ".workbench.toml").write_text(text)
+    for event in ("SessionStart", "SubagentStart"):
+        told = context(run(RULES, [event, "1", "4"], repo, {"LEVEL": "/nowhere"}))
+        assert "pins level in .level.toml, which level no longer reads" in told
+        assert "run level repo setup" in told
+    assert run(RULES, ["SessionStart", "2", "4"], repo) is None
+    assert run(CHECK, [], repo, {"LEVEL": "/nowhere"}) is None
+
+
+def test_an_old_file_left_behind_in_a_repo_that_moved_changes_nothing(repo: Path) -> None:
     rules(repo, {"a.md": rule(1, 10)})
+    (repo / ".level.toml").write_text('[level]\nversion = "9.9.9"\n')
+    assert "## R1. Rule 1" in context(run(RULES, ["SessionStart", "1", "4"], repo))
+
+
+def test_a_repo_that_uses_only_other_tools_hears_nothing(repo: Path) -> None:
+    (repo / ".workbench.toml").write_text('[caliper]\nversion = "2.0.0"\n[levels]\nversion = "1.1.0"\n')
+    assert run(RULES, ["SessionStart", "1", "4"], repo) is None
+    assert run(CHECK, [], repo, {"LEVEL": "/nowhere"}) is None
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        '[caliper]\nversion = "2.0.0"\n[caliper.release]\nversion = "3.0.0"\n[level]\nversion = "1.1.0"\n',
+        '[level]\nversion = "1.1.0"\n[blueprint]\nversion = "4.0.0"\n[caliper]\nversion = "2.0.0"\n',
+        '[blueprint]\nversion = "4.0.0"\n["level"] # ours\nversion = \'1.1.0\'\n[caliper]\nversion = "2.0.0"\n',
+        '# """\n[blueprint]\nnote = """\n[level]\nversion = "9.9.9"\n"""\n[level]\nversion = "1.1.0"\n',
+        '[blueprint]\r\nversion = "4.0.0"\r\n[level]\r\nversion = "1.1.0"\r\n',
+    ],
+)
+def test_the_pin_is_level_s_own_among_the_other_tools_sections(repo: Path, text: str) -> None:
+    rules(repo, {"a.md": rule(1, 10)})
+    (repo / ".workbench.toml").write_bytes(text.encode())
     assert "## R1. Rule 1" in context(run(RULES, ["SessionStart", "1", "4"], repo, {"LEVEL": "/nowhere"}))
 
 
 @pytest.mark.parametrize(
     ("pin", "why"),
     [
-        ('version = "0.2.0"', '"error": "environment"'),
+        ('version = "1.2.0"', '"error": "environment"'),
         ("", "pins no version of level"),
-        ('version = "0.1.0"', "older than 0.2.0"),
+        ('version = "0.3.1"', "older than 0.4.0"),
     ],
 )
 def test_the_first_slot_alone_says_when_the_rules_cannot_be_loaded(
     pin: str, why: str, repo: Path, tmp_path_factory: pytest.TempPathFactory
 ) -> None:
-    (repo / ".level.toml").write_text(f"[level]\n{pin}\n")
+    (repo / ".workbench.toml").write_text(f"[level]\n{pin}\n")
     tools = tmp_path_factory.mktemp("bin")
-    error = "usage" if "0.1.0" in pin else "environment"
-    env = {"LEVEL": fake_level(tools, f'{{"ok": false, "error": "{error}"}}'), "HOME": str(tools)}
+    env = {"LEVEL": fake_level(tools, '{"ok": false, "error": "environment"}'), "HOME": str(tools)}
+    old = tools / ".cache" / "level" / "rules" / "level--v0.3.1"
+    old.mkdir(parents=True)
+    (old / "CONTRACTS.md").write_text("# the rules of a version from before the shared file\n")
     text = context(run(RULES, ["SubagentStart", "1", "4"], repo, env))
     assert text.startswith("level's rules were not loaded in this repo")
     assert why in text
     assert run(RULES, ["SubagentStart", "2", "4"], repo, env) is None
 
 
+def test_the_first_version_that_reads_the_shared_file_loads(
+    repo: Path, tmp_path_factory: pytest.TempPathFactory
+) -> None:
+    (repo / ".workbench.toml").write_text('[level]\nversion = "0.4.0"\n')
+    tools = tmp_path_factory.mktemp("bin")
+    env = {"LEVEL": writing_level(tools), "HOME": str(tools)}
+    assert "## R1. Pinned" in context(run(RULES, ["SessionStart", "1", "4"], repo, env))
+    drift = {"LEVEL": fake_level(tools, '{"ok": false, "error": "drift"}'), "HOME": str(tools)}
+    assert "did not pass" in context(run(CHECK, [], repo, drift))
+
+
 def test_the_rules_level_ships_fit_the_slots(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
-    (repo / ".level.toml").write_text(f'[level]\nversion = "{cli.version()}"\n')
+    (repo / ".workbench.toml").write_text('[level]\nversion = "9.9.9"\n')
     cache = tmp_path_factory.mktemp("cache")
-    folder = cache / "level" / "rules" / f"level--v{cli.version()}"
+    folder = cache / "level" / "rules" / "level--v9.9.9"
     setup.write_rules(folder, cli.version())
     env = {"XDG_CACHE_HOME": str(cache)}
     texts = [context(r) for k in range(1, 5) if (r := run(RULES, ["SessionStart", str(k), "4"], repo, env))]
@@ -319,23 +395,10 @@ def test_the_rules_level_ships_fit_the_slots(repo: Path, tmp_path_factory: pytes
     assert [h for h in headings if loaded.count(h) != 1] == []
 
 
-def test_an_index_without_the_mark_is_the_repo_s_own_and_is_not_loaded(
-    repo: Path, tmp_path_factory: pytest.TempPathFactory
-) -> None:
-    (repo / ".level.toml").write_text('[level]\nversion = "0.2.0"\n')
-    rules(repo, {"a.md": rule(1, 10)})
-    (repo / ".level" / "CONTRACTS.md").write_text("# ours\n@contracts/a.md\n")
-    tools = tmp_path_factory.mktemp("bin")
-    env = {"LEVEL": writing_level(tools), "HOME": str(tools)}
-    text = context(run(RULES, ["SessionStart", "1", "4"], repo, env))
-    assert "## R1. Pinned" in text
-    assert "# ours" not in text
-
-
 def test_a_cache_with_a_missing_file_is_written_again(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
-    (repo / ".level.toml").write_text('[level]\nversion = "0.2.0"\n')
+    (repo / ".workbench.toml").write_text('[level]\nversion = "1.2.0"\n')
     tools = tmp_path_factory.mktemp("bin")
-    cached = tools / ".cache" / "level" / "rules" / "level--v0.2.0"
+    cached = tools / ".cache" / "level" / "rules" / "level--v1.2.0"
     cached.mkdir(parents=True)
     (cached / "CONTRACTS.md").write_text("# half\n@contracts/gone.md\n")
     env = {"LEVEL": writing_level(tools), "HOME": str(tools)}
@@ -345,19 +408,19 @@ def test_a_cache_with_a_missing_file_is_written_again(repo: Path, tmp_path_facto
 
 
 def test_the_hook_runs_the_plugin_s_own_launcher(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
-    (repo / ".level.toml").write_text('[level]\nversion = "0.1.0"\n')
+    (repo / ".workbench.toml").write_text('[level]\nversion = "1.1.0"\n')
     tools = tmp_path_factory.mktemp("bin")
     env = {"PATH": fake_tools(tools, '{"ok": false, "error": "made-up"}'), "HOME": str(tools)}
     git = shutil.which("git")
     (tools / "git").write_text(f'#!/bin/sh\n[ "$1" = ls-remote ] && exit 1\nexec {git} "$@"\n')
     assert "made-up" in context(run(RULES, ["SessionStart", "1", "4"], repo, env))
-    assert "level--v0.1.0 level rules write" in (tools / "uvx.args").read_text()
+    assert "level--v1.1.0 level rules write" in (tools / "uvx.args").read_text()
 
 
 def test_a_tool_s_output_that_is_not_utf8_never_breaks_the_json(
     repo: Path, tmp_path_factory: pytest.TempPathFactory
 ) -> None:
-    (repo / ".level.toml").write_text('[level]\nversion = "0.2.0"\n')
+    (repo / ".workbench.toml").write_text('[level]\nversion = "1.2.0"\n')
     tools = tmp_path_factory.mktemp("bin")
     level = tools / "level"
     level.write_text("#!/bin/sh\nprintf 'bad \\377\\376 bytes'\n")
@@ -381,7 +444,7 @@ def failing_level(folder: Path, *, body: str = """echo '{"ok": false, "error": "
 
 @pytest.fixture
 def pinned(repo: Path) -> Path:
-    (repo / ".level.toml").write_text('[level]\nversion = "0.2.0"\n')
+    (repo / ".workbench.toml").write_text('[level]\nversion = "1.2.0"\n')
     return repo
 
 
@@ -391,7 +454,7 @@ def test_a_failed_fetch_is_told_to_every_start_and_tried_again_only_minutes_late
 ) -> None:
     tools = tmp_path_factory.mktemp("bin")
     env = failing_level(tools)
-    failed = tools / "cache" / "level" / "rules" / "level--v0.2.0.failed"
+    failed = tools / "cache" / "level" / "rules" / "level--v1.2.0.failed"
     assert run(RULES, ["SessionStart", "2", "4"], pinned, env) is None  # any slot's failure counts for all
     writing_level(tools)
     for event in ("SessionStart", "SubagentStart"):
@@ -421,7 +484,7 @@ def test_rules_in_the_cache_load_whatever_failed_before(pinned: Path, tmp_path_f
     tools = tmp_path_factory.mktemp("bin")
     env = {"LEVEL": writing_level(tools), "HOME": str(tools)}
     run(RULES, ["SessionStart", "1", "4"], pinned, env)
-    failed = tools / ".cache" / "level" / "rules" / "level--v0.2.0.failed"
+    failed = tools / ".cache" / "level" / "rules" / "level--v1.2.0.failed"
     failed.write_text(f"{int(time.time())}\nwhy\n")
     drift = fake_level(tmp_path_factory.mktemp("drift"), '{"ok": false, "error": "drift"}')
     assert "did not pass" in context(run(CHECK, [], pinned, {**env, "LEVEL": drift}))
@@ -444,7 +507,7 @@ def test_a_damaged_note_of_a_failure_is_passed_over(
     pinned: Path, tmp_path_factory: pytest.TempPathFactory, damaged: str
 ) -> None:
     tools = tmp_path_factory.mktemp("bin")
-    failed = tools / ".cache" / "level" / "rules" / "level--v0.2.0.failed"
+    failed = tools / ".cache" / "level" / "rules" / "level--v1.2.0.failed"
     failed.parent.mkdir(parents=True)
     failed.write_text(damaged)
     env = {"LEVEL": writing_level(tools), "HOME": str(tools)}
