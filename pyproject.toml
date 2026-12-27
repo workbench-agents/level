@@ -44,7 +44,6 @@ include_namespace_packages = true
 # The user's own rule set (~/.config/ruff.toml), copied so the editor, the hook and CI agree.
 # The Python version comes from requires-python.
 [tool.ruff]
-src = ["src"]
 line-length = 120
 
 [tool.ruff.lint]
@@ -81,13 +80,3 @@ ignore = [
     "unsorted-imports",
     "zip-without-explicit-strict",
 ]
-extend-fixable = ["B"]
-
-[tool.ruff.lint.pylint]
-max-args = 5
-
-[tool.ruff.lint.mccabe]
-max-complexity = 7
-
-[tool.ty.environment]
-extra-paths = ["src"]
