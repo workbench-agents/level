@@ -29,7 +29,7 @@ Your agent now:
 - **Decides the small things itself**, and lists them.
 - **Has every PR reviewed** by a fresh agent before you see it or it merges.
 - **Splits work that grows too big**, one PR for each piece.
-- **Stops less where you say so.** An issue you mark `hands-off` runs to its merge, and still stops for what is critical.
+- **Stops less where you say so.** An issue you mark `hands-off` runs to its merge, and still stops for what is critical, a rule change or a release.
 
 Needs macOS or Linux, [uv](https://docs.astral.sh/uv/) and git. Works in any repo, with or without the other workbench tools.
 
