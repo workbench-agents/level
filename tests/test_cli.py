@@ -71,7 +71,7 @@ version = { file = "pyproject.toml", key = "project.version" }
 [blueprint]
 version = '4.0.0'
 """
-NOTE = 'note = """\n[level]\nversion = "9.9.9"\n"""\n'
+NOTE = '# """ opens nothing here\nnote = """\n[level]\nversion = "9.9.9"\n"""\n'
 ADDED = f"""# The release of level this repo runs on; level repo setup writes it.
 [level]
 version = "{cli.version()}"
