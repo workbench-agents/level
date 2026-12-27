@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 FILE = ".workbench.toml"
+SINCE = "0.4.0"  # the first version that reads FILE; the plugin's pin.sh has it too
 OLD = ".level.toml"  # where the pin was before; never read, only named to a repo that has not moved
 REPO_URL = "https://github.com/workbench-agents/level"
 MARK = "wrote this file (level repo setup); to keep your own copy, edit it and delete this line."
@@ -61,7 +62,7 @@ TABLE = re.compile(r"^[ \t]*\[", re.MULTILINE)
 VERSION_LINE = re.compile(r"""^[ \t]*version[ \t]*=[ \t]*("[^"\r\n]*"|'[^'\r\n]*')""", re.MULTILINE)
 # What a header can be mistaken in: a string, a comment, or an array's brackets.
 TOKEN = re.compile(
-    r'''"""(?:\\.|[^\\])*?"""|\'{3}.*?\'{3}|"(?:\\.|[^"\\\r\n])*"|\'[^\'\r\n]*\'|#[^\r\n]*|[\[\]]''', re.DOTALL
+    r'''"""(?:\\.|[^\\])*?"{3,5}|\'{3}.*?\'{3,5}|"(?:\\.|[^"\\\r\n])*"|\'[^\'\r\n]*\'|#[^\r\n]*|[\[\]]''', re.DOTALL
 )
 
 

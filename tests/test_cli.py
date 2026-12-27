@@ -127,6 +127,14 @@ def test_check_refuses_to_run_as_another_version_than_the_pin(repo: Path) -> Non
     assert not (repo / "rules").exists()
 
 
+@pytest.mark.parametrize(("pin", "says"), [("0.3.0", "Run `level repo setup`"), ("0.4.0", "Run the pinned one")])
+def test_a_pin_that_cannot_read_the_shared_file_is_told_to_repin(repo: Path, pin: str, says: str) -> None:
+    (repo / setup.FILE).write_text(f'[level]\nversion = "{pin}"\n')
+    reply = cli.execute(["repo", "check"], repo)
+    assert reply["error"] == "version_mismatch"
+    assert reply["hint"].startswith(says)
+
+
 @pytest.mark.parametrize("argv", [["repo", "check"], ["rules", "write", "rules"]])
 def test_a_repo_with_no_pin_is_refused(argv: list[str], repo: Path) -> None:
     assert cli.execute(argv, repo)["error"] == "no_pin"

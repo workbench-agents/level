@@ -11,6 +11,7 @@ level acts on the git repo it is run in, at its root. When .workbench.toml pins 
 """
 
 import json
+import re
 import subprocess
 import sys
 from importlib.metadata import version as installed_version
@@ -39,6 +40,10 @@ def git_root(cwd: Path) -> Path | None:
     return Path(result.stdout.strip()) if result.returncode == 0 else None
 
 
+def numbers(version: str) -> list[int]:
+    return [int(n) for n in version.split(".")]
+
+
 def pinned_root(cwd: Path, *, any_version: bool = False) -> Path | dict[str, Any]:
     """The repo's root, or a refusal when there is none or its .workbench.toml is bad or pins another version."""
     root = git_root(cwd)
@@ -58,6 +63,12 @@ def pinned_root(cwd: Path, *, any_version: bool = False) -> Path | dict[str, Any
             f"{setup.FILE}. If the repo's main branch has moved already, pull it instead."
             if (root / setup.OLD).is_file()
             else "Run `level repo setup` in it.",
+        )
+    if re.fullmatch(r"[0-9]+(\.[0-9]+){2}", pin) and numbers(pin) < numbers(setup.SINCE):
+        return setup.refusal(
+            "version_mismatch",
+            f"{setup.FILE} pins level {pin}, which does not read that file; this is level {version()}.",
+            "Run `level repo setup`, which pins this version, in a PR of its own.",
         )
     return setup.refusal(
         "version_mismatch",

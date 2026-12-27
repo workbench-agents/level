@@ -198,6 +198,9 @@ READ_ALIKE = {
     "quotes in a basic string": ('[other]\nx = "it\'\'\'s # \\" ["\n[level]\nversion = "9.9.9"\n', "9.9.9"),
     "the other quotes in a long string": ('[other]\nx = """\n\'\'\'\n"""\n[level]\nversion = "9.9.9"\n', "9.9.9"),
     "an escaped quote in a long string": ('[other]\nx = """a \\""" b"""\n[level]\nversion = "9.9.9"\n', "9.9.9"),
+    "a long string that ends in a quote": ('[other]\nx = ["""a"""", 1] # "[\n[level]\nversion = "9.9.9"\n', "9.9.9"),
+    "a literal one that ends in two": ("[other]\nx = ['''a''''', 1]\n[level]\nversion = \"9.9.9\"\n", "9.9.9"),
+    "a backslash after a long string": ('[other]\nx = ["""a""", \'c:\\\']\n[level]\nversion = "9.9.9"\n', "9.9.9"),
     "a header in a long string": ("[other]\nx = '''\n[level]\nversion = \"8.8.8\"\n'''\n", None),
     "a header in an array": ('[other]\nx = [\n["level"]\n]\nversion = "8.8.8"\n', None),
     "a header in an array, then one": ('[other]\nx = [ # [\n["level"],\n]\n[level]\nversion = "9.9.9"\n', "9.9.9"),
@@ -363,6 +366,17 @@ def test_the_first_slot_alone_says_when_the_rules_cannot_be_loaded(
     assert text.startswith("level's rules were not loaded in this repo")
     assert why in text
     assert run(RULES, ["SubagentStart", "2", "4"], repo, env) is None
+
+
+def test_the_first_version_that_reads_the_shared_file_loads(
+    repo: Path, tmp_path_factory: pytest.TempPathFactory
+) -> None:
+    (repo / ".workbench.toml").write_text('[level]\nversion = "0.4.0"\n')
+    tools = tmp_path_factory.mktemp("bin")
+    env = {"LEVEL": writing_level(tools), "HOME": str(tools)}
+    assert "## R1. Pinned" in context(run(RULES, ["SessionStart", "1", "4"], repo, env))
+    drift = {"LEVEL": fake_level(tools, '{"ok": false, "error": "drift"}'), "HOME": str(tools)}
+    assert "did not pass" in context(run(CHECK, [], repo, drift))
 
 
 def test_the_rules_level_ships_fit_the_slots(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
