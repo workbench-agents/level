@@ -37,10 +37,10 @@ not_loaded() {
   exit 0
 }
 
-# Every file the index in $base names is there to read: a cache some cleaner went through is written again.
+# The index in $base can be read, and every file it names is there: a cache some cleaner went through is written again.
 complete() {
-  [ -r "$base/$INDEX" ] || return 1
-  for path in $(sed -n 's/^@//p' "$base/$INDEX"); do [ -r "$base/$path" ] || return 1; done
+  [ -f "$base/$INDEX" ] && [ -r "$base/$INDEX" ] && [ -s "$base/$INDEX" ] || return 1
+  for path in $(sed -n 's/^@//p' "$base/$INDEX"); do [ -f "$base/$path" ] || return 1; done
 }
 
 if ! has_section "$root/$SETTINGS"; then
@@ -82,12 +82,14 @@ else
   complete || not_loaded "$(sed 1d "$failed") It is not tried again for $RETRY_MINUTES minutes from then; to try sooner, delete $failed and start a session."
 fi
 
-# The index, with each "@<path>" line replaced by that file. Carriage returns and control characters other than tab and
-# newline are dropped, so the text is always valid JSON once escaped.
+# The index, with each "@<path>" line replaced by that file, or by a line that says it could not be read. Carriage returns and
+# control characters other than tab and newline are dropped, so the text is always valid JSON once escaped.
 expand() {
-  while IFS= read -r line; do
+  while IFS= read -r line || [ -n "$line" ]; do
     case $line in
-      @*) cat "$base/${line#@}" && echo ;;
+      @*)
+        if [ -r "$base/${line#@}" ]; then cat "$base/${line#@}" && echo
+        else echo "(level: ${line#@}, named in $INDEX, could not be read and was not loaded.)"; fi ;;
       *) printf '%s\n' "$line" ;;
     esac
   done <"$base/$INDEX" | tr -d '\000-\010\013-\037'

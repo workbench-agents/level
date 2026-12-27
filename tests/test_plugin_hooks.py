@@ -132,6 +132,15 @@ def test_the_hooks_run_every_slot_for_sessions_and_subagents() -> None:
     assert hooks["SessionStart"][0]["matcher"] == "startup|resume|clear|compact|fork"
 
 
+def test_a_file_that_cannot_be_read_says_so_and_the_rest_loads(repo: Path) -> None:
+    index = "@contracts/closed.md\n@contracts/a.md"  # no newline at its end: the last line is loaded too
+    folder = raw_index(repo, index, {"a.md": b"## R1. One\n", "closed.md": b"CLOSED\n"})
+    (folder / "contracts" / "closed.md").chmod(0)
+    text = context(run(RULES, ["SessionStart", "1", "4"], repo))
+    assert "contracts/closed.md, named in CONTRACTS.md, could not be read" in text
+    assert "## R1. One" in text
+
+
 def test_control_characters_never_break_the_json(repo: Path) -> None:
     raw_index(repo, "@contracts/a.md\n", {"a.md": b"## R1\n- a\x0cb\x07c\x1bd\x0be\x08f\r\n"})
     assert context(run(RULES, ["SessionStart", "1", "4"], repo)).count("abcdef") == 1
