@@ -42,6 +42,7 @@ def test_outside_a_git_repo_it_refuses(tmp_path: Path) -> None:
         '[level]\nversion = "1"\nextra = 1\n',
         '[level]\nversion = "1"\n[level.rules]\nx = 1\n',
         "[level]\nversion = 3\n",
+        "level = 3\n",
         "[caliper\n",  # another tool's section, but the whole file cannot be read
     ],
 )
@@ -184,11 +185,6 @@ def test_a_crash_is_answered_as_internal(
     status, reply = run_main([], repo, monkeypatch, capsys)
     assert (status, reply["error"]) == (1, "internal")
     assert "RuntimeError: bad" in reply["message"]
-
-
-def test_a_level_key_that_is_not_a_table_is_refused(repo: Path) -> None:
-    (repo / setup.FILE).write_text("level = 3\n")
-    assert cli.execute(["repo", "check"], repo)["error"] == "bad_settings"
 
 
 def test_setup_moves_a_repo_pinned_to_another_version(repo: Path) -> None:
