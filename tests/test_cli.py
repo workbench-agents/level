@@ -71,6 +71,7 @@ version = { file = "pyproject.toml", key = "project.version" }
 [blueprint]
 version = '4.0.0'
 """
+NOTE = 'note = """\n[level]\nversion = "9.9.9"\n"""\n'
 ADDED = f"""# The release of level this repo runs on; level repo setup writes it.
 [level]
 version = "{cli.version()}"
@@ -87,6 +88,7 @@ version = "{cli.version()}"
         (f'{OTHERS}["level"]\nversion = "0.1.0"', f'{OTHERS}["level"]\nversion = "{V}"'),
         (f"[level]\n{OTHERS}", f'[level]\nversion = "{V}"\n{OTHERS}'),
         (OTHERS, f"{OTHERS}\n{ADDED}"),
+        (f"{NOTE}{OTHERS}", f"{NOTE}{OTHERS}\n{ADDED}"),  # what looks like the section is inside a string
         (OTHERS.rstrip("\n"), f"{OTHERS}\n{ADDED}"),
     ],
 )
@@ -106,14 +108,13 @@ def test_setup_changes_only_level_s_pin_in_a_file_other_tools_share(
         '[level]\n"version" = "0.1.0"\n',
         'level.version = "0.1.0"\n[caliper]\nx = 1\n',
         'level = { version = "0.1.0" }\n',
-        'note = """\n[level]\nversion = "9.9.9"\n"""\n',  # the header it would find is inside a string
     ],
 )
-def test_setup_refuses_a_file_whose_pin_it_cannot_place(repo: Path, text: str) -> None:
+def test_a_pin_the_plugin_cannot_read_is_refused(repo: Path, text: str) -> None:
     (repo / setup.FILE).write_text(text)
     reply = cli.execute(["repo", "setup"], repo)
     assert reply["error"] == "bad_settings"
-    assert "cannot tell where" in reply["message"]
+    assert "in a form the plugin cannot read" in reply["message"]
     assert (repo / setup.FILE).read_text() == text
 
 

@@ -71,6 +71,15 @@ def test_setup_never_removes_a_copy_with_uncommitted_changes(repo: Path) -> None
     assert run(repo, "repo", "check")["stale"] == [WORK]
 
 
+def test_setup_removes_nothing_when_it_cannot_write_the_pin(repo: Path) -> None:
+    old_copies(repo)
+    (repo / setup.FILE).chmod(0o444)
+    reply = run(repo, "repo", "setup")
+    assert reply["error"] == "bad_settings"
+    assert "cannot be written" in reply["message"]
+    assert (repo / INDEX).exists()
+
+
 def test_setup_leaves_links_alone(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
     old_copies(repo)
     outside = tmp_path_factory.mktemp("outside")

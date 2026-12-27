@@ -62,6 +62,7 @@ if ! has_section "$root/$SETTINGS"; then
 fi
 pin=$(pin_of "$root/$SETTINGS")
 [ -n "$pin" ] || not_loaded "$SETTINGS pins no version of level that the plugin can read: it needs a line version = \"<x.y.z>\" in its [level] table."
+older "$pin" "$SINCE" && not_loaded "$SETTINGS pins level $pin, which is older than $SINCE and does not read that file: run level repo setup, which pins a newer one, in a PR of its own."
 base=$(cache_dir)/rules/level--v$pin
 failed=$(failed_file "$pin")  # why the last fetch failed
 if complete; then
@@ -73,9 +74,6 @@ else
     if complete; then
       rm -f "$failed"
     else
-      case $reply in
-        *'"error": "usage"'* | *'"error": "no_pin"'*) not_loaded "level $pin is older than 0.4.0 and does not read $SETTINGS. Move the repo to a newer level (the skill level:init says how)." ;;
-      esac
       did="did not write them into $base"
       [ "$status" = 124 ] && did="$did within $FETCH_SECONDS seconds and was stopped, as on a network that hangs"
       why="at $(date -u +%Y-%m-%dT%H:%M:%SZ), level $pin $did. It printed: $(printf '%s' "${reply:-nothing}" | head -c 3000)."

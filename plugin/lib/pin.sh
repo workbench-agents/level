@@ -5,10 +5,17 @@
 # it, the pin was in OLD_SETTINGS, which nothing reads any more.
 SETTINGS=.workbench.toml
 OLD_SETTINGS=.level.toml
+SINCE=0.4.0  # the first version that reads SETTINGS; an earlier one finds no pin here
+
+# The start of the awk programs below: passes over comments and the inside of multi-line strings, where a line that
+# looks like a header is not one.
+SKIP='
+    !quoted && /^[ \t]*#/ { next }
+    { was = quoted; if (gsub(/"""|\047\047\047/, "&") % 2) quoted = !quoted; if (was) next }'
 
 # has_section <file>: whether it has the table [level], or one beneath it.
 has_section() {
-  [ -f "$1" ] && tr -d '\r' <"$1" | awk '
+  [ -f "$1" ] && tr -d '\r' <"$1" | awk "$SKIP"'
     /^[ \t]*\[[ \t]*["\047]?level["\047]?[ \t]*[].]/ { found = 1; exit }
     END { exit !found }'
 }
@@ -16,12 +23,15 @@ has_section() {
 # pin_of <file>: the version key of the file's [level] table, or nothing when it pins none. That of another table, such
 # as [caliper] or [caliper.release], is not it. level itself checks the file; this only picks the release. [ \t] rather than a character class, for old awks.
 pin_of() {
-  tr -d '\r' <"$1" | awk '
+  tr -d '\r' <"$1" | awk "$SKIP"'
     /^[ \t]*\[/ { inside = ($0 ~ /^[ \t]*\[[ \t]*["\047]?level["\047]?[ \t]*\][ \t]*(#.*)?$/); next }
     inside && /^[ \t]*version[ \t]*=/ {
       if (match($0, /["\047][0-9]+\.[0-9]+\.[0-9]+["\047]/)) { print substr($0, RSTART + 1, RLENGTH - 2); exit }
     }'
 }
+
+# older <version> <version>: whether the first comes before the second.
+older() { [ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -t . -k 1,1n -k 2,2n -k 3,3n | sed 1q)" = "$1" ]; }
 
 cache_dir() {
   case ${XDG_CACHE_HOME-} in

@@ -55,11 +55,29 @@ def read_text(path: Path) -> str:
         raise ValueError(message) from e
 
 
+# The [level] header, the start of the next table, and a version line, as they are in the file's text.
+HEADER = re.compile(r"""^[ \t]*\[[ \t]*["']?level["']?[ \t]*\][ \t]*(?:#[^\r\n]*)?(?=\r?$)""", re.MULTILINE)
+TABLE = re.compile(r"^[ \t]*\[", re.MULTILINE)
+VERSION_LINE = re.compile(r"""^[ \t]*version[ \t]*=[ \t]*("[^"\r\n]*"|'[^'\r\n]*')""", re.MULTILINE)
+LONG_STRING = re.compile(r'"""(?s:.*?)"""|\'\'\'(?s:.*?)\'\'\'')
+
+
+def find_pin(text: str) -> tuple[re.Match[str] | None, re.Match[str] | None]:
+    """The [level] header and its version line, where the plugin's shell reads them. The inside of a multi-line string
+    is blanked first, at the same length, so a line in it that looks like a header is not one."""
+    plain = LONG_STRING.sub(lambda m: re.sub(r"[^\r\n]", " ", m[0]), text)
+    if (header := HEADER.search(plain)) is None:
+        return None, None
+    after = TABLE.search(plain, header.end())
+    return header, VERSION_LINE.search(plain, header.end(), after.start() if after else len(plain))
+
+
 def read_pin(root: Path) -> str | None:
     """`[level] version` in .workbench.toml, or None when the file pins no level. Raises ValueError on a bad file."""
     path = root / FILE
+    text = read_text(path)
     try:
-        data = tomllib.loads(read_text(path))
+        data = tomllib.loads(text)
     except tomllib.TOMLDecodeError as e:
         message = f"{path} is not valid TOML: {e}."
         raise ValueError(message) from e
@@ -74,13 +92,14 @@ def read_pin(root: Path) -> str | None:
     if pin is not None and not isinstance(pin, str):
         message = f"{path}'s [level] version is not a string."
         raise ValueError(message)
+    _, line = find_pin(text)
+    if pin is not None and (line is None or line[1][1:-1] != pin):
+        message = (
+            f"{path} sets [level] version in a form the plugin cannot read: write [level] on a line of its own, "
+            f'with version = "{pin}" on a line below it.'
+        )
+        raise ValueError(message)
     return pin
-
-
-# The [level] header, the start of the next table, and a version line, as they are in the file's text.
-HEADER = re.compile(r"""^[ \t]*\[[ \t]*["']?level["']?[ \t]*\][ \t]*(?:#[^\r\n]*)?(?=\r?$)""", re.MULTILINE)
-TABLE = re.compile(r"^[ \t]*\[", re.MULTILINE)
-VERSION_LINE = re.compile(r"""^[ \t]*version[ \t]*=[ \t]*("[^"\r\n]*"|'[^'\r\n]*')""", re.MULTILINE)
 
 
 def with_pin(text: str, version: str) -> str:
@@ -89,9 +108,9 @@ def with_pin(text: str, version: str) -> str:
     back, and a file laid out in a way this does not follow, such as `level = {}`, raises ValueError."""
     end = "\r\n" if "\r\n" in text else "\n"
     line = f'version = "{version}"'
-    if header := HEADER.search(text):
-        after = TABLE.search(text, header.end())
-        if found := VERSION_LINE.search(text, header.end(), after.start() if after else len(text)):
+    header, found = find_pin(text)
+    if header:
+        if found:
             new = f'{text[: found.start(1)]}"{version}"{text[found.end(1) :]}'
         else:
             new = f"{text[: header.end()]}{end}{line}{text[header.end() :]}"
@@ -152,10 +171,14 @@ def copies(root: Path) -> tuple[list[str], list[str]]:
 def setup(root: Path, version: str) -> dict[str, Any]:
     before = read_pin(root)
     path = root / FILE
-    try:  # before anything is changed
+    try:  # before any copy is removed
         repinned = None if before == version else with_pin(read_text(path), version)
+        if repinned is not None:
+            path.write_bytes(repinned.encode("utf-8"))
     except ValueError as e:
         return refusal("bad_settings", str(e), "Then run `level repo setup` again.")
+    except OSError as e:
+        return refusal("bad_settings", f"{path} cannot be written: {e}.", "Make it a file level can write, then retry.")
     marks, rest = copies(root)
     removed = [target for target in marks if committed(root, target)]
     kept = sorted({*marks, *rest} - {*removed})
@@ -165,8 +188,6 @@ def setup(root: Path, version: str) -> dict[str, Any]:
         folder = root / place
         if folder.is_dir() and not folder.is_symlink() and not any(folder.iterdir()):
             folder.rmdir()
-    if repinned is not None:
-        path.write_bytes(repinned.encode("utf-8"))
     reply = {"ok": True, "version": version, "pinned": repinned is not None, "removed": removed, "kept": kept}
     if before not in {None, version}:
         reply["changes"] = f"{REPO_URL}/compare/level--v{before}...level--v{version}"
