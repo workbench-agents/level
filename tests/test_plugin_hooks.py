@@ -122,12 +122,12 @@ def test_check_says_nothing_when_the_rules_are_as_written(repo: Path, tmp_path_f
     assert run(CHECK, [], repo, {"LEVEL": level}) is None
 
 
-def test_check_warns_of_drift_with_the_reply(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
+def test_check_warns_with_the_reply(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
     (repo / ".workbench.toml").write_text('[level]\nversion = "1.1.0"\n')
-    level = fake_level(tmp_path_factory.mktemp("bin"), '{"ok": false, "error": "drift", "message": "1 file"}')
+    level = fake_level(tmp_path_factory.mktemp("bin"), '{"ok": false, "error": "bad_settings", "message": "extra"}')
     text = context(run(CHECK, [], repo, {"LEVEL": level}))
     assert "level repo check did not pass" in text
-    assert '"error": "drift"' in text
+    assert '"error": "bad_settings"' in text
 
 
 def test_the_hooks_run_every_slot_for_sessions_and_subagents() -> None:
@@ -375,8 +375,8 @@ def test_the_first_version_that_reads_the_shared_file_loads(
     tools = tmp_path_factory.mktemp("bin")
     env = {"LEVEL": writing_level(tools), "HOME": str(tools)}
     assert "## R1. Pinned" in context(run(RULES, ["SessionStart", "1", "4"], repo, env))
-    drift = {"LEVEL": fake_level(tools, '{"ok": false, "error": "drift"}'), "HOME": str(tools)}
-    assert "did not pass" in context(run(CHECK, [], repo, drift))
+    failing = {"LEVEL": fake_level(tools, '{"ok": false, "error": "bad_settings"}'), "HOME": str(tools)}
+    assert "did not pass" in context(run(CHECK, [], repo, failing))
 
 
 def test_the_rules_level_ships_fit_the_slots(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
@@ -486,8 +486,8 @@ def test_rules_in_the_cache_load_whatever_failed_before(pinned: Path, tmp_path_f
     run(RULES, ["SessionStart", "1", "4"], pinned, env)
     failed = tools / ".cache" / "level" / "rules" / "level--v1.2.0.failed"
     failed.write_text(f"{int(time.time())}\nwhy\n")
-    drift = fake_level(tmp_path_factory.mktemp("drift"), '{"ok": false, "error": "drift"}')
-    assert "did not pass" in context(run(CHECK, [], pinned, {**env, "LEVEL": drift}))
+    failing = fake_level(tmp_path_factory.mktemp("failing"), '{"ok": false, "error": "bad_settings"}')
+    assert "did not pass" in context(run(CHECK, [], pinned, {**env, "LEVEL": failing}))
     assert "## R1. Pinned" in context(run(RULES, ["SessionStart", "1", "4"], pinned, env))
     assert not failed.exists()
 

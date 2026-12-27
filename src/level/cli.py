@@ -1,8 +1,8 @@
 """level: the way-of-working rules for an AI coding agent (blueprint/level/cli).
 
     level                 lists the commands and the version
-    level repo setup      pins this version in .workbench.toml, and removes the rules' copies earlier versions wrote
-    level repo check      .workbench.toml pins this version, and no such copy is left
+    level repo setup      pins this version in .workbench.toml
+    level repo check      .workbench.toml pins this version, in a form level and its plugin can read
     level rules write     writes the rules into a new folder, for the plugin's hooks to load them from
 
 level acts on the git repo it is run in, at its root. When .workbench.toml pins `[level] version`, every command but
@@ -11,6 +11,7 @@ level acts on the git repo it is run in, at its root. When .workbench.toml pins 
 """
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -34,9 +35,14 @@ def usage(message: str) -> dict[str, Any]:
     }
 
 
+def git_env() -> dict[str, str]:
+    """The environment without git's location variables, so git finds the repo from the folder it runs in."""
+    return {k: v for k, v in os.environ.items() if k not in {"GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"}}
+
+
 def git_root(cwd: Path) -> Path | None:
     command = ["git", "rev-parse", "--show-toplevel"]
-    result = subprocess.run(command, cwd=cwd, env=setup.git_env(), capture_output=True, text=True, check=False)
+    result = subprocess.run(command, cwd=cwd, env=git_env(), capture_output=True, text=True, check=False)
     return Path(result.stdout.strip()) if result.returncode == 0 else None
 
 
@@ -86,7 +92,7 @@ def execute(argv: list[str], cwd: Path) -> dict[str, Any]:
             root = pinned_root(cwd, any_version=verb == "setup")
             if isinstance(root, dict):
                 return root
-            return (setup.setup if verb == "setup" else setup.check)(root, version())
+            return setup.setup(root, version()) if verb == "setup" else {"ok": True, "version": version()}
         case ["rules", "write", folder]:
             root = pinned_root(cwd)
             return root if isinstance(root, dict) else setup.write_rules(cwd / folder, version())
