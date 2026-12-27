@@ -8,6 +8,7 @@ cat >/dev/null  # the hook's input, not needed
 dir=${CLAUDE_PROJECT_DIR:-$(pwd)}
 root=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || exit 0
 . "$(dirname -- "$0")/../lib/pin.sh"
+. "$(dirname -- "$0")/../lib/reply.sh"
 has_section "$root/$SETTINGS" || exit 0  # rules.sh speaks up for a repo that has only the old file
 # The version could not be fetched a moment ago: rules.sh says so, and this would only try the network again.
 pin=$(pin_of "$root/$SETTINGS")
@@ -25,7 +26,4 @@ if [ -n "$ran" ]; then
 else
   text="level could not run in this repo, so it could not check the repo against its pinned version. Tell the user, and show them what it printed: ${reply:-nothing}"
 fi
-printf '%s' "$text" | tr -d '\000-\010\013-\037\200-\377' | awk -v RS='\001' '{
-  gsub(/\\/, "\\\\"); gsub(/"/, "\\\""); gsub(/\t/, "\\t"); gsub(/\n/, "\\n")
-  printf "{\"hookSpecificOutput\": {\"hookEventName\": \"SessionStart\", \"additionalContext\": \"%s\"}}\n", $0
-}'
+say SessionStart "$text"

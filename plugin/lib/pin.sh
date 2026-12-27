@@ -49,7 +49,8 @@ has_section() {
 }
 
 # pin_of <file>: the version key of the file's [level] table, or nothing when it pins none. That of another table, such
-# as [caliper] or [caliper.release], is not it. level itself checks the file; this only picks the release. [ \t] rather than a character class, for old awks.
+# as [caliper] or [caliper.release], is not it. level itself checks the file; this only picks the release. [ \t] rather
+# than a character class, for old awks.
 pin_of() {
   tr -d '\r' <"$1" | awk "$SKIP"'
     /^[ \t]*\[/ { inside = ($0 ~ /^[ \t]*\[[ \t]*["\047]?level["\047]?[ \t]*\][ \t]*(#.*)?$/); next }

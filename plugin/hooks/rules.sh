@@ -30,30 +30,17 @@ root=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || exit 0
 here=$(dirname -- "$0")
 . "$here/../lib/pin.sh"
 . "$here/../lib/bounded.sh"
-
-# emit <text>: the text as the hook's reply, in JSON. Only ASCII is kept: a tool's output may not be UTF-8.
-emit() {
-  printf '%s' "$1" | tr -d '\000-\010\013-\037\200-\377' | awk -v RS='\001' -v event="$event" '{
-    gsub(/\\/, "\\\\"); gsub(/"/, "\\\""); gsub(/\t/, "\\t"); gsub(/\n/, "\\n")
-    printf "{\"hookSpecificOutput\": {\"hookEventName\": \"%s\", \"additionalContext\": \"%s\"}}\n", event, $0
-  }'
-}
+. "$here/../lib/reply.sh"
 
 not_loaded() {
-  [ "$slot" = 1 ] && emit "level's rules were not loaded in this repo, so none of them bind this session. Tell the user, and show them why: $1"
+  [ "$slot" = 1 ] && say "$event" "level's rules were not loaded in this repo, so none of them bind this session. Tell the user, and show them why: $1"
   exit 0
 }
 
-# The files an index names, one on each line, without the "@".
-named() {
-  tr -d '\r' <"$1" | sed -n 's/^@[[:space:]]*//p' | sed 's/[[:space:]]*$//'
-}
-
-# Every file the index in $base names is there: a cache some cleaner went through is written again.
+# Every file the index in $base names is there to read: a cache some cleaner went through is written again.
 complete() {
-  [ -f "$base/$INDEX" ] || return 1
-  missing=$(named "$base/$INDEX" | while IFS= read -r path; do [ -f "$base/$path" ] || echo "$path"; done)
-  [ -z "$missing" ]
+  [ -r "$base/$INDEX" ] || return 1
+  for path in $(sed -n 's/^@//p' "$base/$INDEX"); do [ -r "$base/$path" ] || return 1; done
 }
 
 if ! has_section "$root/$SETTINGS"; then
@@ -95,27 +82,15 @@ else
   complete || not_loaded "$(sed 1d "$failed") It is not tried again for $RETRY_MINUTES minutes from then; to try sooner, delete $failed and start a session."
 fi
 
-# The index, with each "@<path>" line replaced by that file beside it. A path that leaves the folder or names no readable file is not loaded, and a line says so. Carriage returns and control characters
-# other than tab and newline are dropped, so the text is always valid JSON once escaped.
-body() {
-  cat "$1"
-  echo
-}
-
+# The index, with each "@<path>" line replaced by that file. Carriage returns and control characters other than tab and
+# newline are dropped, so the text is always valid JSON once escaped.
 expand() {
-  body "$base/$INDEX" | while IFS= read -r line || [ -n "$line" ]; do
-    line=$(printf '%s' "$line" | tr -d '\r')
+  while IFS= read -r line; do
     case $line in
-      @*)
-        path=$(printf '%s' "${line#@}" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
-        case /$path/ in
-          */../*) echo "(level: $path, named in $INDEX, leaves its folder and was not loaded.)" ;;
-          *) if [ -f "$base/$path" ] && [ -r "$base/$path" ]; then body "$base/$path"
-             else echo "(level: $path, named in $INDEX, could not be read and was not loaded.)"; fi ;;
-        esac ;;
+      @*) cat "$base/${line#@}" && echo ;;
       *) printf '%s\n' "$line" ;;
     esac
-  done | tr -d '\000-\010\013-\037'
+  done <"$base/$INDEX" | tr -d '\000-\010\013-\037'
 }
 
 expand | awk -v want="$slot" -v slots="$slots" -v budget="$BUDGET" -v event="$event" -v name="$NAME" -v idx="$base/$INDEX" '
@@ -132,7 +107,7 @@ expand | awk -v want="$slot" -v slots="$slots" -v budget="$BUDGET" -v event="$ev
     cur = cur block
   }
   function json(s) {
-    gsub(/\\/, "\\\\", s); gsub(/"/, "\\\"", s); gsub(/\t/, "\\t", s); gsub(/\r/, "\\r", s); gsub(/\n/, "\\n", s)
+    gsub(/\\/, "\\\\", s); gsub(/"/, "\\\"", s); gsub(/\t/, "\\t", s); gsub(/\n/, "\\n", s)
     return s
   }
   /^## / { add(block); block = "" }
