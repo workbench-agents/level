@@ -191,6 +191,34 @@ def test_the_check_runs_once_at_session_start_but_not_after_compact() -> None:
     assert [e["matcher"] for e in checks] == ["startup|resume|clear|fork"]
 
 
+# What the shell and the Python read of the same text: the pin, or None for no section, or for one Python refuses.
+READ_ALIKE = {
+    "a comment that ends with quotes": ('[other]\nversion = "8.8.8"  # see """\n[level]\nversion = "9.9.9"\n', "9.9.9"),
+    "quotes in a literal string": ('[other]\nx = \'say """hi\'\n[level]\nversion = "9.9.9"\n', "9.9.9"),
+    "quotes in a basic string": ('[other]\nx = "it\'\'\'s # \\" ["\n[level]\nversion = "9.9.9"\n', "9.9.9"),
+    "the other quotes in a long string": ('[other]\nx = """\n\'\'\'\n"""\n[level]\nversion = "9.9.9"\n', "9.9.9"),
+    "an escaped quote in a long string": ('[other]\nx = """a \\""" b"""\n[level]\nversion = "9.9.9"\n', "9.9.9"),
+    "a header in a long string": ("[other]\nx = '''\n[level]\nversion = \"8.8.8\"\n'''\n", None),
+    "a header in an array": ('[other]\nx = [\n["level"]\n]\nversion = "8.8.8"\n', None),
+    "a header in an array, then one": ('[other]\nx = [ # [\n["level"],\n]\n[level]\nversion = "9.9.9"\n', "9.9.9"),
+    "an array of tables before it": ('[[other]]\nx = [[1], [2]]\n[level]\nversion = "9.9.9"\n', "9.9.9"),
+    "a version in a comment": ('[level]\n# version = "8.8.8"\nversion = "9.9.9"  # "8.8.8"\n', "9.9.9"),
+}
+PIN = PLUGIN / "lib" / "pin.sh"
+
+
+@pytest.mark.parametrize(("text", "pin"), READ_ALIKE.values(), ids=READ_ALIKE.keys())
+def test_the_shell_and_the_python_read_the_same_pin(tmp_path: Path, text: str, pin: str | None) -> None:
+    path = tmp_path / ".workbench.toml"
+    path.write_text(text)
+
+    script = f'. "{PIN}"; pin_of "$1"; has_section "$1" && echo section'
+    told = subprocess.run(["sh", "-c", script, "sh", path], capture_output=True, text=True, check=False).stdout.split()
+
+    assert told == ([] if pin is None else [pin, "section"])
+    assert setup.read_pin(tmp_path) == pin
+
+
 def fake_tools(folder: Path, uvx_reply: str) -> str:
     (folder / "uvx").write_text(f"#!/bin/sh\necho \"$@\" > {folder}/uvx.args\nprintf '%s\\n' '{uvx_reply}'\n")
     (folder / "git").write_text("#!/bin/sh\nprintf 'abc1234def\\trefs/tags/level--v1.1.0\\n'\n")
