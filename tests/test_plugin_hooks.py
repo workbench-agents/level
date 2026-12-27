@@ -112,9 +112,7 @@ def fake_level(tmp_path: Path, reply: str) -> str:
 
 def test_check_says_nothing_when_the_rules_are_as_written(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
     (repo / ".workbench.toml").write_text('[level]\nversion = "1.1.0"\n')
-    level = fake_level(
-        tmp_path_factory.mktemp("bin"), json.dumps({"ok": True, "version": "1.1.0", "kept": []}, indent=2)
-    )
+    level = fake_level(tmp_path_factory.mktemp("bin"), json.dumps({"ok": True, "version": "1.1.0"}, indent=2))
     assert run(CHECK, [], repo, {"LEVEL": level}) is None
 
 
