@@ -128,7 +128,10 @@ def test_check_refuses_to_run_as_another_version_than_the_pin(repo: Path) -> Non
 
 
 @pytest.mark.parametrize(("pin", "says"), [("0.3.0", "Run `level repo setup`"), ("0.4.0", "Run the pinned one")])
-def test_a_pin_that_cannot_read_the_shared_file_is_told_to_repin(repo: Path, pin: str, says: str) -> None:
+def test_a_pin_that_cannot_read_the_shared_file_is_told_to_repin(
+    monkeypatch: pytest.MonkeyPatch, repo: Path, pin: str, says: str
+) -> None:
+    monkeypatch.setattr(cli, "version", lambda: "99.0.0")  # so that neither pin is ever the running version
     (repo / setup.FILE).write_text(f'[level]\nversion = "{pin}"\n')
     reply = cli.execute(["repo", "check"], repo)
     assert reply["error"] == "version_mismatch"
