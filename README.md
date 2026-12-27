@@ -4,4 +4,4 @@
 
 The way-of-working rules for an AI coding agent, kept apart from the tooling that runs them.
 
-`level repo setup` pins a version of level in a repo's `.level.toml`, and level's plugin loads the rules of that version into every session and subagent. The repo holds no copy of them.
+`level repo setup` pins a version of level in a repo's `.workbench.toml`, the file the workbench's tools share, and level's plugin loads the rules of that version into every session and subagent. The repo holds no copy of them.

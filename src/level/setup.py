@@ -1,9 +1,10 @@
 """`level repo setup`, `level repo check` and `level rules write` (blueprint/level/cli).
 
-level ships, under level/files, its rules and their index. A repo holds only the pin, in .level.toml: the plugin's
-hooks have `rules write` put the pinned version's rules in the user's cache and load them from there. `repo setup`
-pins this version and removes the copies that versions before 0.2.0 wrote into .level/, those that still carry their
-mark; a file without the mark is the repo's own and is kept. `repo check` refuses while a marked copy is left.
+level ships, under level/files, its rules and their index. A repo holds only the pin, [level] version in
+.workbench.toml, which the workbench's tools share: level reads and writes its own section and ignores the rest. The
+plugin's hooks have `rules write` put the pinned version's rules in the user's cache and load them from there. `repo
+setup` pins this version and removes the copies that versions before 0.2.0 wrote into .level/, those that still carry
+their mark; a file without the mark is the repo's own and is kept. `repo check` refuses while a marked copy is left.
 """
 
 import os
@@ -15,7 +16,8 @@ from importlib.resources import files
 from pathlib import Path
 from typing import Any
 
-FILE = ".level.toml"
+FILE = ".workbench.toml"
+OLD = ".level.toml"  # where the pin was before; never read, only named to a repo that has not moved
 REPO_URL = "https://github.com/workbench-agents/level"
 MARK = "wrote this file (level repo setup); to keep your own copy, edit it and delete this line."
 COPIES = (".level/contracts", ".level")  # where versions before 0.2.0 wrote the rules, the inner folder first
@@ -42,48 +44,73 @@ def marked(text: str) -> bool:
     return MARK in text.partition("\n")[0]
 
 
-def read_pin(root: Path) -> str | None:
-    """`[level] version` in .level.toml, or None when the file pins nothing. Raises ValueError on a bad file."""
-    path = root / FILE
+def read_text(path: Path) -> str:
+    """The settings file's text, its line endings as they are, or nothing when there is no file."""
     if not path.is_file():
-        return None
+        return ""
     try:
-        data = tomllib.loads(path.read_text(encoding="utf-8"))
+        return path.read_bytes().decode("utf-8")
+    except (OSError, UnicodeDecodeError) as e:
+        message = f"{path} cannot be read: {e}."
+        raise ValueError(message) from e
+
+
+def read_pin(root: Path) -> str | None:
+    """`[level] version` in .workbench.toml, or None when the file pins no level. Raises ValueError on a bad file."""
+    path = root / FILE
+    try:
+        data = tomllib.loads(read_text(path))
     except tomllib.TOMLDecodeError as e:
-        message = f"{FILE} is not valid TOML: {e}"
+        message = f"{path} is not valid TOML: {e}."
         raise ValueError(message) from e
     table = data.get("level", {})
     if not isinstance(table, dict):
-        message = f"{FILE}'s level is not a table; it holds only [level] version."
+        message = f"{path} sets 'level' to a value, where it must be the table [level]."
         raise TypeError(message)
-    unknown = sorted(set(data) - {"level"}) or sorted(set(table) - {"version"})
-    if unknown:
-        message = f"{FILE} has {unknown[0]!r}, which level does not know; it holds only [level] version."
+    if unknown := sorted(set(table) - {"version"}):
+        message = f"{path} has {unknown[0]!r} in [level], which level does not know; [level] holds only version."
         raise ValueError(message)
     pin = table.get("version")
     if pin is not None and not isinstance(pin, str):
-        message = f"{FILE}'s [level] version is not a string."
+        message = f"{path}'s [level] version is not a string."
         raise ValueError(message)
     return pin
 
 
-PIN_LINE = re.compile(r'^(\s*version\s*=\s*)"[^"]*"', re.MULTILINE)
+# The [level] header, the start of the next table, and a version line, as they are in the file's text.
+HEADER = re.compile(r"""^[ \t]*\[[ \t]*["']?level["']?[ \t]*\][ \t]*(?:#[^\r\n]*)?(?=\r?$)""", re.MULTILINE)
+TABLE = re.compile(r"^[ \t]*\[", re.MULTILINE)
+VERSION_LINE = re.compile(r"""^[ \t]*version[ \t]*=[ \t]*("[^"\r\n]*"|'[^'\r\n]*')""", re.MULTILINE)
 
 
-def write_pin(root: Path, version: str) -> bool:
-    """Pins this version, keeping the file's comments when it already pins one."""
-    if read_pin(root) == version:
-        return False
-    path = root / FILE
-    current = path.read_text(encoding="utf-8") if path.is_file() else ""
-    if PIN_LINE.search(current):
-        text = PIN_LINE.sub(lambda m: f'{m.group(1)}"{version}"', current, count=1)
+def with_pin(text: str, version: str) -> str:
+    """The text of .workbench.toml with `[level] version` set. Other tools' sections share the file, so it changes only
+    that value, or adds the line, or the section at the end, and keeps every other character. What it wrote is read
+    back, and a file laid out in a way this does not follow, such as `level = {}`, raises ValueError."""
+    end = "\r\n" if "\r\n" in text else "\n"
+    line = f'version = "{version}"'
+    if header := HEADER.search(text):
+        after = TABLE.search(text, header.end())
+        if found := VERSION_LINE.search(text, header.end(), after.start() if after else len(text)):
+            new = f'{text[: found.start(1)]}"{version}"{text[found.end(1) :]}'
+        else:
+            new = f"{text[: header.end()]}{end}{line}{text[header.end() :]}"
     else:
-        text = (
-            f'# The release of level this repo runs on; level repo setup writes it.\n[level]\nversion = "{version}"\n'
+        comment = "# The release of level this repo runs on; level repo setup writes it."
+        gap = "" if not text else end if text.endswith("\n") else end * 2
+        new = f"{text}{gap}{comment}{end}[level]{end}{line}{end}"
+    wanted = tomllib.loads(text)
+    wanted.setdefault("level", {})["version"] = version
+    try:
+        same = tomllib.loads(new) == wanted
+    except tomllib.TOMLDecodeError:
+        same = False
+    if not same:
+        message = (
+            f"level cannot tell where {FILE} sets [level] version. Write [level] on a line of its own with {line}."
         )
-    path.write_text(text, encoding="utf-8")
-    return True
+        raise ValueError(message)
+    return new
 
 
 def git_env() -> dict[str, str]:
@@ -124,6 +151,11 @@ def copies(root: Path) -> tuple[list[str], list[str]]:
 
 def setup(root: Path, version: str) -> dict[str, Any]:
     before = read_pin(root)
+    path = root / FILE
+    try:  # before anything is changed
+        repinned = None if before == version else with_pin(read_text(path), version)
+    except ValueError as e:
+        return refusal("bad_settings", str(e), "Then run `level repo setup` again.")
     marks, rest = copies(root)
     removed = [target for target in marks if committed(root, target)]
     kept = sorted({*marks, *rest} - {*removed})
@@ -133,7 +165,9 @@ def setup(root: Path, version: str) -> dict[str, Any]:
         folder = root / place
         if folder.is_dir() and not folder.is_symlink() and not any(folder.iterdir()):
             folder.rmdir()
-    reply = {"ok": True, "version": version, "pinned": write_pin(root, version), "removed": removed, "kept": kept}
+    if repinned is not None:
+        path.write_bytes(repinned.encode("utf-8"))
+    reply = {"ok": True, "version": version, "pinned": repinned is not None, "removed": removed, "kept": kept}
     if before not in {None, version}:
         reply["changes"] = f"{REPO_URL}/compare/level--v{before}...level--v{version}"
     return reply

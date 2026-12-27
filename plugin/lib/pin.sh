@@ -1,11 +1,23 @@
 # Sourced by bin/level and the hooks: the version of level a repo pins, where level's cache is, and
 # whether a fetch into it failed a moment ago.
 
-# pin_of <file>: the version key of the file's [level] table, or nothing when it pins none. level itself checks the
-# file; this only picks the release. [ \t] rather than a character class, for old awks.
+# The repo's settings, in one file with those of the workbench's other tools; level's are in the section [level]. Before
+# it, the pin was in OLD_SETTINGS, which nothing reads any more.
+SETTINGS=.workbench.toml
+OLD_SETTINGS=.level.toml
+
+# has_section <file>: whether it has the table [level], or one beneath it.
+has_section() {
+  [ -f "$1" ] && tr -d '\r' <"$1" | awk '
+    /^[ \t]*\[[ \t]*["\047]?level["\047]?[ \t]*[].]/ { found = 1; exit }
+    END { exit !found }'
+}
+
+# pin_of <file>: the version key of the file's [level] table, or nothing when it pins none. That of another table, such
+# as [caliper] or [caliper.release], is not it. level itself checks the file; this only picks the release. [ \t] rather than a character class, for old awks.
 pin_of() {
   tr -d '\r' <"$1" | awk '
-    /^[ \t]*\[/ { inside = ($0 ~ /^[ \t]*\[[ \t]*"?level"?[ \t]*\][ \t]*(#.*)?$/); next }
+    /^[ \t]*\[/ { inside = ($0 ~ /^[ \t]*\[[ \t]*["\047]?level["\047]?[ \t]*\][ \t]*(#.*)?$/); next }
     inside && /^[ \t]*version[ \t]*=/ {
       if (match($0, /["\047][0-9]+\.[0-9]+\.[0-9]+["\047]/)) { print substr($0, RSTART + 1, RLENGTH - 2); exit }
     }'

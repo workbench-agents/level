@@ -36,11 +36,85 @@ def test_outside_a_git_repo_it_refuses(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(
-    "text", ["[level", '[level]\nversion = "1"\nextra = 1\n', "[other]\n", "[level]\nversion = 3\n"]
+    "text",
+    [
+        "[level",
+        '[level]\nversion = "1"\nextra = 1\n',
+        '[level]\nversion = "1"\n[level.rules]\nx = 1\n',
+        "[level]\nversion = 3\n",
+        "[caliper\n",  # another tool's section, but the whole file cannot be read
+    ],
 )
 def test_a_bad_settings_file_is_refused(text: str, repo: Path) -> None:
     (repo / setup.FILE).write_text(text)
-    assert cli.execute(["repo", "setup"], repo)["error"] == "bad_settings"
+    reply = cli.execute(["repo", "setup"], repo)
+    assert reply["error"] == "bad_settings"
+    assert setup.FILE in reply["message"]
+    assert (repo / setup.FILE).read_text() == text
+
+
+def test_a_settings_file_that_is_not_text_is_named(repo: Path) -> None:
+    (repo / setup.FILE).write_bytes(b"\xff\xfe")
+    reply = cli.execute(["repo", "check"], repo)
+    assert reply["error"] == "bad_settings"
+    assert f"{setup.FILE} cannot be read" in reply["message"]
+
+
+V = cli.version()
+OTHERS = """# shared by the tools
+[caliper]
+version = "2.0.0"  # caliper's own
+
+[caliper.release]
+version = { file = "pyproject.toml", key = "project.version" }
+
+[blueprint]
+version = '4.0.0'
+"""
+ADDED = f"""# The release of level this repo runs on; level repo setup writes it.
+[level]
+version = "{cli.version()}"
+"""
+
+
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [
+        (
+            f"[level]  # ours\nversion='0.1.0' # pin\n{OTHERS}",
+            f'[level]  # ours\nversion="{V}" # pin\n{OTHERS}',
+        ),
+        (f'{OTHERS}["level"]\nversion = "0.1.0"', f'{OTHERS}["level"]\nversion = "{V}"'),
+        (f"[level]\n{OTHERS}", f'[level]\nversion = "{V}"\n{OTHERS}'),
+        (OTHERS, f"{OTHERS}\n{ADDED}"),
+        (OTHERS.rstrip("\n"), f"{OTHERS}\n{ADDED}"),
+    ],
+)
+@pytest.mark.parametrize("end", ["\n", "\r\n"])
+def test_setup_changes_only_level_s_pin_in_a_file_other_tools_share(
+    repo: Path, before: str, after: str, end: str
+) -> None:
+    (repo / setup.FILE).write_bytes(before.replace("\n", end).encode())
+    assert cli.execute(["repo", "setup"], repo)["pinned"] is True
+    assert (repo / setup.FILE).read_bytes() == after.replace("\n", end).encode()
+    assert cli.execute(["repo", "check"], repo)["ok"] is True
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        '[level]\n"version" = "0.1.0"\n',
+        'level.version = "0.1.0"\n[caliper]\nx = 1\n',
+        'level = { version = "0.1.0" }\n',
+        'note = """\n[level]\nversion = "9.9.9"\n"""\n',  # the header it would find is inside a string
+    ],
+)
+def test_setup_refuses_a_file_whose_pin_it_cannot_place(repo: Path, text: str) -> None:
+    (repo / setup.FILE).write_text(text)
+    reply = cli.execute(["repo", "setup"], repo)
+    assert reply["error"] == "bad_settings"
+    assert "cannot tell where" in reply["message"]
+    assert (repo / setup.FILE).read_text() == text
 
 
 def test_check_refuses_to_run_as_another_version_than_the_pin(repo: Path) -> None:
@@ -55,6 +129,12 @@ def test_check_refuses_to_run_as_another_version_than_the_pin(repo: Path) -> Non
 @pytest.mark.parametrize("argv", [["repo", "check"], ["rules", "write", "rules"]])
 def test_a_repo_with_no_pin_is_refused(argv: list[str], repo: Path) -> None:
     assert cli.execute(argv, repo)["error"] == "no_pin"
+    (repo / setup.FILE).write_text('[caliper]\nversion = "2.0.0"\n')
+    assert cli.execute(argv, repo)["error"] == "no_pin"
+    (repo / setup.OLD).write_text(f'[level]\nversion = "{cli.version()}"\n')
+    reply = cli.execute(argv, repo)
+    assert reply["error"] == "no_pin"
+    assert "no longer reads .level.toml" in reply["hint"]
 
 
 def test_it_acts_on_the_root_of_the_repo_from_a_subfolder(repo: Path) -> None:
