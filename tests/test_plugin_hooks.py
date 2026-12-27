@@ -1,8 +1,10 @@
 """The plugin's hooks, run as Claude Code runs them: a command with its args, the hook's input on stdin."""
 
 import json
+import re
 import shutil
 import subprocess
+import time
 from pathlib import Path
 from typing import Any
 
@@ -362,3 +364,128 @@ def test_a_tool_s_output_that_is_not_utf8_never_breaks_the_json(
     level.chmod(0o755)
     env = {"LEVEL": str(level), "HOME": str(tools)}
     assert "bad  bytes" in context(run(RULES, ["SessionStart", "1", "4"], repo, env))
+
+
+def failing_level(folder: Path, *, body: str = """echo '{"ok": false, "error": "environment"}'""") -> dict[str, str]:
+    """The environment of a level that cannot write its rules and counts its runs, with a uvx on the PATH."""
+    for name, text in (("level", f'echo "$*" >>{folder}/runs\n{body}'), ("uvx", "exit 1")):
+        (folder / name).write_text(f"#!/bin/sh\n{text}\n")
+        (folder / name).chmod(0o755)
+    return {
+        "LEVEL": str(folder / "level"),
+        "HOME": str(folder),
+        "XDG_CACHE_HOME": str(folder / "cache"),
+        "PATH": f"{folder}:/usr/bin:/bin",
+    }
+
+
+@pytest.fixture
+def pinned(repo: Path) -> Path:
+    (repo / ".level.toml").write_text('[level]\nversion = "0.2.0"\n')
+    return repo
+
+
+@pytest.mark.parametrize("minutes", [6, -60])  # a time still to come, from a clock set back, is no recent failure
+def test_a_failed_fetch_is_told_to_every_start_and_tried_again_only_minutes_later(
+    pinned: Path, tmp_path_factory: pytest.TempPathFactory, minutes: int
+) -> None:
+    tools = tmp_path_factory.mktemp("bin")
+    env = failing_level(tools)
+    failed = tools / "cache" / "level" / "rules" / "level--v0.2.0.failed"
+    assert run(RULES, ["SessionStart", "2", "4"], pinned, env) is None  # any slot's failure counts for all
+    writing_level(tools)
+    for event in ("SessionStart", "SubagentStart"):
+        text = context(run(RULES, [event, "1", "4"], pinned, env))
+        assert '"error": "environment"' in text
+        assert f"not tried again for 5 minutes from then; to try sooner, delete {failed}" in text
+    assert run(CHECK, [], pinned, env) is None
+    assert len((tools / "runs").read_text().splitlines()) == 1
+    assert [f.name for f in failed.parent.iterdir()] == [failed.name]
+
+    failed.write_text(f"{int(time.time()) - minutes * 60}\nwhy\n")
+    assert "## R1. Pinned" in context(run(RULES, ["SessionStart", "1", "4"], pinned, env))
+    assert not failed.exists()
+
+
+def test_a_slot_whose_fetch_fails_loads_what_another_fetched(
+    pinned: Path, tmp_path_factory: pytest.TempPathFactory
+) -> None:
+    good = tmp_path_factory.mktemp("good")
+    # The other slot, a moment behind: it writes the files after this one's fetch has failed.
+    behind = f"(sleep 0.3; {writing_level(good)} rules write $3) >/dev/null 2>&1 &\nexit 1"
+    env = failing_level(tmp_path_factory.mktemp("bin"), body=behind)
+    assert "## R1. Pinned" in context(run(RULES, ["SessionStart", "1", "4"], pinned, env))
+
+
+def test_rules_in_the_cache_load_whatever_failed_before(pinned: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
+    tools = tmp_path_factory.mktemp("bin")
+    env = {"LEVEL": writing_level(tools), "HOME": str(tools)}
+    run(RULES, ["SessionStart", "1", "4"], pinned, env)
+    failed = tools / ".cache" / "level" / "rules" / "level--v0.2.0.failed"
+    failed.write_text(f"{int(time.time())}\nwhy\n")
+    drift = fake_level(tmp_path_factory.mktemp("drift"), '{"ok": false, "error": "drift"}')
+    assert "did not pass" in context(run(CHECK, [], pinned, {**env, "LEVEL": drift}))
+    assert "## R1. Pinned" in context(run(RULES, ["SessionStart", "1", "4"], pinned, env))
+    assert not failed.exists()
+
+
+def test_a_refusal_about_one_repo_is_not_told_to_the_others(
+    pinned: Path, tmp_path_factory: pytest.TempPathFactory
+) -> None:
+    tools = tmp_path_factory.mktemp("bin")
+    env = failing_level(tools, body="""echo '{"ok": false, "error": "bad_settings"}'""")
+    assert "bad_settings" in context(run(RULES, ["SessionStart", "1", "4"], pinned, env))
+    writing_level(tools)
+    assert "## R1. Pinned" in context(run(RULES, ["SessionStart", "1", "4"], pinned, env))
+
+
+@pytest.mark.parametrize("damaged", ["", "why\n", "0179\nwhy\n"])
+def test_a_damaged_note_of_a_failure_is_passed_over(
+    pinned: Path, tmp_path_factory: pytest.TempPathFactory, damaged: str
+) -> None:
+    tools = tmp_path_factory.mktemp("bin")
+    failed = tools / ".cache" / "level" / "rules" / "level--v0.2.0.failed"
+    failed.parent.mkdir(parents=True)
+    failed.write_text(damaged)
+    env = {"LEVEL": writing_level(tools), "HOME": str(tools)}
+    assert "## R1. Pinned" in context(run(RULES, ["SessionStart", "1", "4"], pinned, env))
+
+
+def test_without_uv_the_next_start_tries_again(pinned: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
+    tools = tmp_path_factory.mktemp("bin")
+    env = {**failing_level(tools), "PATH": "/usr/bin:/bin"}
+    assert "were not loaded" in context(run(RULES, ["SessionStart", "1", "4"], pinned, env))
+    writing_level(tools)
+    assert "## R1. Pinned" in context(run(RULES, ["SessionStart", "1", "4"], pinned, env))
+
+
+def test_a_cache_that_cannot_be_written_still_says_why(pinned: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
+    tools = tmp_path_factory.mktemp("bin")
+    env = failing_level(tools)
+    (tools / "cache").write_text("a file, so no folder can be made in it\n")
+    text = context(run(RULES, ["SessionStart", "1", "4"], pinned, env))
+    assert '"error": "environment"' in text
+    assert "not tried again" not in text
+
+
+def test_a_launcher_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up(
+    pinned: Path, tmp_path_factory: pytest.TempPathFactory
+) -> None:
+    # The hook as shipped, but with a limit of 1 second, so the test need not wait it out.
+    text = RULES.read_text()
+    [limit] = re.findall(r"^FETCH_SECONDS=(\d+)$", text, re.MULTILINE)
+    assert int(limit) <= 50  # of the 60 that hooks.json gives
+    plugin = tmp_path_factory.mktemp("plugin")
+    shutil.copytree(PLUGIN, plugin, dirs_exist_ok=True)
+    hook = plugin / "hooks" / "rules.sh"
+    hook.write_text(text.replace(f"FETCH_SECONDS={limit}", "FETCH_SECONDS=1"))
+    tools = tmp_path_factory.mktemp("bin")
+    env = failing_level(tools, body="echo fetching >&2\nsleep 30\nsleep 30")
+
+    started = time.monotonic()
+    told = context(run(hook, ["SessionStart", "1", "4"], pinned, env))
+    assert time.monotonic() - started < 10
+    assert "within 1 seconds and was stopped, as on a network that hangs. It printed: fetching" in told
+    assert "Tell the user" in told
+    assert told.partition("at 20")[2] in context(run(hook, ["SubagentStart", "1", "4"], pinned, env))
+    assert len((tools / "runs").read_text().splitlines()) == 1

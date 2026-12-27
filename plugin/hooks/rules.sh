@@ -12,13 +12,16 @@
 # version, so only the first session on a version fetches anything (blueprint/level/plugin D007). A repo that still
 # holds the copy a level before 0.2.0 wrote, .level/CONTRACTS.md with its mark, loads that copy. The index's "@<path>" lines are
 # replaced by the files they name. Outside a repo with .level.toml or that copy it prints nothing.
-# When the rules cannot be loaded, the first slot says so and the others are silent.
+# When the rules cannot be loaded, the first slot says so and the others are silent. Fetching them is given
+# FETCH_SECONDS, less than the 60 hooks.json gives the hook, and a fetch that fails is not tried again by any session or
+# subagent for a few minutes (failed_lately in lib/pin.sh), which are told why meanwhile (D010).
 # It needs only sh, git and awk once the version is in the cache.
 export LC_ALL=C
 INDEX=CONTRACTS.md
 MARK="wrote this file (level repo setup)"
 NAME="level's rules"
 BUDGET=9000
+FETCH_SECONDS=45
 
 event=$1 slot=$2 slots=$3
 cat >/dev/null  # the hook's input, not needed
@@ -27,6 +30,7 @@ dir=${CLAUDE_PROJECT_DIR:-$(pwd)}
 root=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || exit 0
 here=$(dirname -- "$0")
 . "$here/../lib/pin.sh"
+. "$here/../lib/bounded.sh"
 
 # emit <text>: the text as the hook's reply, in JSON. Only ASCII is kept: a tool's output may not be UTF-8.
 emit() {
@@ -59,14 +63,38 @@ elif [ -f "$root/.level.toml" ]; then
   pin=$(pin_of "$root/.level.toml")
   [ -n "$pin" ] || not_loaded ".level.toml pins no version of level that the plugin can read: it needs a line version = \"<x.y.z>\" in its [level] table."
   base=$(cache_dir)/rules/level--v$pin
-  if ! complete; then
-    reply=$(cd "$root" && "${LEVEL:-$here/../bin/level}" rules write "$base" 2>&1)
-    complete || {
-      case $reply in
-        *'"error": "usage"'*) reply="level $pin is older than 0.2.0 and cannot give its rules to this plugin. Move the repo to a newer level (the skill level:init says how)." ;;
-      esac
-      not_loaded "${reply:-level printed nothing.}"
-    }
+  failed=$(failed_file "$pin")  # why the last fetch failed
+  if complete; then
+    [ ! -f "$failed" ] || rm -f "$failed"
+  else
+    if ! failed_lately "$pin"; then
+      reply=$(cd "$root" && bounded "$FETCH_SECONDS" "${LEVEL:-$here/../bin/level}" rules write "$base" 2>&1)
+      status=$?
+      if complete; then
+        rm -f "$failed"
+      else
+        case $reply in
+          *'"error": "usage"'*) not_loaded "level $pin is older than 0.2.0 and cannot give its rules to this plugin. Move the repo to a newer level (the skill level:init says how)." ;;
+        esac
+        did="did not write them into $base"
+        [ "$status" = 124 ] && did="$did within $FETCH_SECONDS seconds and was stopped, as on a network that hangs"
+        why="at $(date -u +%Y-%m-%dT%H:%M:%SZ), level $pin $did. It printed: $(printf '%s' "${reply:-nothing}" | head -c 3000)."
+        # Only a failed fetch is remembered. Without uv nothing was fetched, and a refusal of level's own, such as
+        # bad_settings, is about this repo, while the file is read in every repo on the version.
+        command -v uvx >/dev/null 2>&1 || not_loaded "$why"
+        case $reply in *'"error": "environment"'*) ;; *'"ok": false'*) not_loaded "$why" ;; esac
+        # The slots run side by side, and one that fetched may be about to finish: its files serve them all. Each writes
+        # a file of its own and moves it into place, so none reads half a reason.
+        sleep 2
+        if complete; then
+          rm -f "$failed"
+        else
+          { mkdir -p "$(dirname -- "$failed")" && printf '%s\n%s\n' "$(date +%s)" "$why" >"$failed.$$" && mv -f "$failed.$$" "$failed"; } 2>/dev/null ||
+            not_loaded "$why"
+        fi
+      fi
+    fi
+    complete || not_loaded "$(sed 1d "$failed") It is not tried again for $RETRY_MINUTES minutes from then; to try sooner, delete $failed and start a session."
   fi
 else
   exit 0
