@@ -166,35 +166,70 @@ def test_the_check_runs_once_at_session_start_but_not_after_compact() -> None:
     assert [e["matcher"] for e in checks] == ["startup|resume|clear|fork"]
 
 
-# What the shell and the Python read of the same text: the pin, or None for no section, or for one Python refuses.
-READ_ALIKE = {
-    "a comment that ends with quotes": ('[other]\nversion = "8.8.8"  # see """\n[level]\nversion = "9.9.9"\n', "9.9.9"),
-    "quotes in a literal string": ('[other]\nx = \'say """hi\'\n[level]\nversion = "9.9.9"\n', "9.9.9"),
-    "quotes in a basic string": ('[other]\nx = "it\'\'\'s # \\" ["\n[level]\nversion = "9.9.9"\n', "9.9.9"),
-    "the other quotes in a long string": ('[other]\nx = """\n\'\'\'\n"""\n[level]\nversion = "9.9.9"\n', "9.9.9"),
-    "an escaped quote in a long string": ('[other]\nx = """a \\""" b"""\n[level]\nversion = "9.9.9"\n', "9.9.9"),
-    "a long string that ends in a quote": ('[other]\nx = ["""a"""", 1] # "[\n[level]\nversion = "9.9.9"\n', "9.9.9"),
-    "a literal one that ends in two": ("[other]\nx = ['''a''''', 1]\n[level]\nversion = \"9.9.9\"\n", "9.9.9"),
-    "a backslash after a long string": ('[other]\nx = ["""a""", \'c:\\\']\n[level]\nversion = "9.9.9"\n', "9.9.9"),
-    "a header in a long string": ("[other]\nx = '''\n[level]\nversion = \"8.8.8\"\n'''\n", None),
-    "a header in an array": ('[other]\nx = [\n["level"]\n]\nversion = "8.8.8"\n', None),
-    "a header in an array, then one": ('[other]\nx = [ # [\n["level"],\n]\n[level]\nversion = "9.9.9"\n', "9.9.9"),
-    "an array of tables before it": ('[[other]]\nx = [[1], [2]]\n[level]\nversion = "9.9.9"\n', "9.9.9"),
-    "a version in a comment": ('[level]\n# version = "8.8.8"\nversion = "9.9.9"  # "8.8.8"\n', "9.9.9"),
-}
 PIN = PLUGIN / "lib" / "pin.sh"
 
 
-@pytest.mark.parametrize(("text", "pin"), READ_ALIKE.values(), ids=READ_ALIKE.keys())
-def test_the_shell_and_the_python_read_the_same_pin(tmp_path: Path, text: str, pin: str | None) -> None:
+def read_by_the_shell(path: Path) -> list[str]:
+    script = f'. "{PIN}"; pin_of level <"$1"; has_section level <"$1" && echo section'
+    return subprocess.run(["sh", "-c", script, "sh", path], capture_output=True, text=True, check=False).stdout.split()
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        '[other]\nx = \'say """hi\'  # see """\n[level]\nversion = "9.9.9"\n',
+        '[other]\nx = """\na [level] b\n"""\n[level]\nversion = "9.9.9"\n',
+        '[other]\nx = [\n["level"],\n]\nversion = "8.8.8"\n[level]\nversion = "9.9.9"\n',
+        '[[other]]\nx = [[1], [2]]\n[level]\nversion = "9.9.9"\n',
+        '[level]\n# version = "8.8.8"\nversion = "9.9.9"  # "8.8.8"\n',
+        '  [level]\nversion = "9.9.9"\n',
+    ],
+)
+def test_the_shell_and_the_python_read_the_same_pin(tmp_path: Path, text: str) -> None:
     path = tmp_path / ".workbench.toml"
     path.write_text(text)
 
-    script = f'. "{PIN}"; pin_of "$1"; has_section "$1" && echo section'
-    told = subprocess.run(["sh", "-c", script, "sh", path], capture_output=True, text=True, check=False).stdout.split()
+    assert read_by_the_shell(path) == ["9.9.9", "section"]
+    assert setup.read_pin(tmp_path) == "9.9.9"
 
-    assert told == ([] if pin is None else [pin, "section"])
-    assert setup.read_pin(tmp_path) == pin
+
+# TOML the shell reads otherwise, or not at all: the shell still finds the section, and Python refuses the file.
+@pytest.mark.parametrize(
+    ("text", "shell"),
+    [
+        ('["level"]\nversion = "9.9.9"\n', None),
+        ('[ level ]\nversion = "9.9.9"\n', None),
+        ("[level]\nversion = '9.9.9'\n", None),
+        ('[level]\nversion="9.9.9"\n', None),
+        ('[level]\n  version = "9.9.9"\n', None),
+        ('[level]# ours\nversion = "9.9.9"\n', None),
+        ('[other]\nx = """\n[level]\nversion = "8.8.8"\n"""\n[level]\nversion = "9.9.9"\n', "8.8.8"),
+        ('[other]\nx = """\n[level]\n"""\n[level]\nversion = "9.9.9"\n', "9.9.9"),
+    ],
+)
+def test_a_pin_in_a_form_the_shell_does_not_follow_is_refused(tmp_path: Path, text: str, shell: str | None) -> None:
+    path = tmp_path / ".workbench.toml"
+    path.write_text(text)
+
+    assert read_by_the_shell(path) == [*([shell] if shell else []), "section"]
+    with pytest.raises(ValueError, match=r'version = "9\.9\.9"'):
+        setup.read_pin(tmp_path)
+
+
+def test_a_pin_only_the_shell_reads_is_refused(tmp_path: Path) -> None:
+    path = tmp_path / ".workbench.toml"
+    path.write_text('[other]\nx = """\n[level]\nversion = "8.8.8"\n"""\n')
+
+    assert read_by_the_shell(path) == ["8.8.8", "section"]
+    with pytest.raises(ValueError, match="inside a string"):
+        setup.read_pin(tmp_path)
+
+
+def test_a_list_that_names_the_tool_is_not_its_section(tmp_path: Path) -> None:
+    path = tmp_path / ".workbench.toml"
+    path.write_text('[other]\nx = [\n["level"],\n]\nversion = "8.8.8"\n')
+
+    assert read_by_the_shell(path) == []
 
 
 def fake_tools(folder: Path, uvx_reply: str) -> str:
@@ -304,25 +339,6 @@ def test_a_damaged_cache_that_the_pinned_version_leaves_is_told_with_the_folder_
     assert f"delete {folder}.failed and {folder} and start a session" in text
 
 
-@pytest.mark.parametrize("text", [None, '[caliper]\nversion = "2.0.0"\n'])
-def test_a_repo_with_its_pin_in_the_old_file_is_told_to_move(repo: Path, text: str | None) -> None:
-    (repo / ".level.toml").write_text('[level]\nversion = "1.1.0"\n')
-    if text is not None:
-        (repo / ".workbench.toml").write_text(text)
-    for event in ("SessionStart", "SubagentStart"):
-        told = context(run(RULES, [event, "1", "4"], repo, {"LEVEL": "/nowhere"}))
-        assert "pins level in .level.toml, which level no longer reads" in told
-        assert "run level repo setup" in told
-    assert run(RULES, ["SessionStart", "2", "4"], repo) is None
-    assert run(CHECK, [], repo, {"LEVEL": "/nowhere"}) is None
-
-
-def test_an_old_file_left_behind_in_a_repo_that_moved_changes_nothing(repo: Path) -> None:
-    rules(repo, {"a.md": rule(1, 10)})
-    (repo / ".level.toml").write_text('[level]\nversion = "9.9.9"\n')
-    assert "## R1. Rule 1" in context(run(RULES, ["SessionStart", "1", "4"], repo))
-
-
 def test_a_repo_that_uses_only_other_tools_hears_nothing(repo: Path) -> None:
     (repo / ".workbench.toml").write_text('[caliper]\nversion = "2.0.0"\n[levels]\nversion = "1.1.0"\n')
     assert run(RULES, ["SessionStart", "1", "4"], repo) is None
@@ -334,8 +350,7 @@ def test_a_repo_that_uses_only_other_tools_hears_nothing(repo: Path) -> None:
     [
         '[caliper]\nversion = "2.0.0"\n[caliper.release]\nversion = "3.0.0"\n[level]\nversion = "1.1.0"\n',
         '[level]\nversion = "1.1.0"\n[blueprint]\nversion = "4.0.0"\n[caliper]\nversion = "2.0.0"\n',
-        '[blueprint]\nversion = "4.0.0"\n["level"] # ours\nversion = \'1.1.0\'\n[caliper]\nversion = "2.0.0"\n',
-        '# """\n[blueprint]\nnote = """\n[level]\nversion = "9.9.9"\n"""\n[level]\nversion = "1.1.0"\n',
+        '[blueprint]\nversion = "4.0.0"\n[level] # ours\nversion = "1.1.0"  # the pin\n[caliper]\nversion = "2.0.0"\n',
         '[blueprint]\r\nversion = "4.0.0"\r\n[level]\r\nversion = "1.1.0"\r\n',
     ],
 )
@@ -350,7 +365,6 @@ def test_the_pin_is_level_s_own_among_the_other_tools_sections(repo: Path, text:
     [
         ('version = "1.2.0"', '"error": "environment"'),
         ("", "pins no version of level"),
-        ('version = "0.3.1"', "older than 0.4.0"),
     ],
 )
 def test_the_first_slot_alone_says_when_the_rules_cannot_be_loaded(
@@ -359,24 +373,10 @@ def test_the_first_slot_alone_says_when_the_rules_cannot_be_loaded(
     (repo / ".workbench.toml").write_text(f"[level]\n{pin}\n")
     tools = tmp_path_factory.mktemp("bin")
     env = {"LEVEL": fake_level(tools, '{"ok": false, "error": "environment"}'), "HOME": str(tools)}
-    old = tools / ".cache" / "level" / "rules" / "level--v0.3.1"
-    old.mkdir(parents=True)
-    (old / "CONTRACTS.md").write_text("# the rules of a version from before the shared file\n")
     text = context(run(RULES, ["SubagentStart", "1", "4"], repo, env))
     assert text.startswith("level's rules were not loaded in this repo")
     assert why in text
     assert run(RULES, ["SubagentStart", "2", "4"], repo, env) is None
-
-
-def test_the_first_version_that_reads_the_shared_file_loads(
-    repo: Path, tmp_path_factory: pytest.TempPathFactory
-) -> None:
-    (repo / ".workbench.toml").write_text('[level]\nversion = "0.4.0"\n')
-    tools = tmp_path_factory.mktemp("bin")
-    env = {"LEVEL": writing_level(tools), "HOME": str(tools)}
-    assert "## R1. Pinned" in context(run(RULES, ["SessionStart", "1", "4"], repo, env))
-    failing = {"LEVEL": fake_level(tools, '{"ok": false, "error": "bad_settings"}'), "HOME": str(tools)}
-    assert "did not pass" in context(run(CHECK, [], repo, failing))
 
 
 def test_the_rules_level_ships_fit_the_slots(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:

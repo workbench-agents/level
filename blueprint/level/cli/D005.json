@@ -1,7 +1,7 @@
 {
   "id": "D005.01",
   "title": "The pin is [level] version in .workbench.toml",
-  "statement": ".workbench.toml at the repo's root has a section per workbench tool. level reads and writes [level] alone, which holds version, refuses another key in it, and ignores the other sections. .level.toml is not read.",
-  "why": "One settings file for all the workbench's tools, and no migration path from the old ones, are the user's decisions (workbench-agents/caliper#88).",
+  "statement": ".workbench.toml at the repo's root has a section per workbench tool. level reads and writes [level] alone, which holds version, refuses another key in it, and ignores the other sections. The plugin's shell reads one form of the pin, the one repo setup writes; level refuses a file whose pin is in another.",
+  "why": "One settings file for all the workbench's tools, and no migration path from the old ones, are the user's decisions (workbench-agents/caliper#88). One form keeps the shell's reader to a few lines, where following all of TOML took a parser in each language.",
   "topic": "data"
 }

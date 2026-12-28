@@ -13,8 +13,6 @@ from pathlib import Path
 from typing import Any
 
 FILE = ".workbench.toml"
-SINCE = "0.4.0"  # the first version that reads FILE; the plugin's pin.sh has it too
-OLD = ".level.toml"  # where the pin was before; never read, only named to a repo that has not moved
 REPO_URL = "https://github.com/workbench-agents/level"
 
 
@@ -46,40 +44,19 @@ def read_text(path: Path) -> str:
         raise ValueError(message) from e
 
 
-# The [level] header, the start of the next table, and a version line, as they are in the file's text.
-HEADER = re.compile(r"""^[ \t]*\[[ \t]*["']?level["']?[ \t]*\][ \t]*(?:#[^\r\n]*)?(?=\r?$)""", re.MULTILINE)
+# The [level] header, the start of the next table, and the version line, in the one form the plugin's shell reads.
+HEADER = re.compile(r"^[ \t]*\[level\](?:[ \t][^\r\n]*)?(?=\r?$)", re.MULTILINE)
 TABLE = re.compile(r"^[ \t]*\[", re.MULTILINE)
-VERSION_LINE = re.compile(r"""^[ \t]*version[ \t]*=[ \t]*("[^"\r\n]*"|'[^'\r\n]*')""", re.MULTILINE)
-# What a header can be mistaken in: a string, a comment, or an array's brackets.
-TOKEN = re.compile(
-    r'''"""(?:\\.|[^\\])*?"{3,5}|\'{3}.*?\'{3,5}|"(?:\\.|[^"\\\r\n])*"|\'[^\'\r\n]*\'|#[^\r\n]*|[\[\]]''', re.DOTALL
-)
-
-
-def code_of(text: str) -> str:
-    """The text at the same length, with multi-line strings and what is within an array blanked: a line in them that
-    looks like a header is not one."""
-    out, depth = [], 0
-    at = 0
-    for m in TOKEN.finditer(text):
-        within = depth > 0
-        if m[0] == "[" and (within or text[text.rfind("\n", 0, m.start()) + 1 : m.start()].strip()):
-            depth += 1
-        elif m[0] == "]":
-            depth = max(0, depth - 1)
-        blank = within or m[0].startswith(('"""', "'''"))
-        out += [text[at : m.start()], re.sub(r"[^\r\n]", " ", m[0]) if blank else m[0]]
-        at = m.end()
-    return "".join([*out, text[at:]])
+VERSION_LINE = re.compile(r'^version = "([0-9]+\.[0-9]+\.[0-9]+)"', re.MULTILINE)
 
 
 def find_pin(text: str) -> tuple[re.Match[str] | None, re.Match[str] | None]:
-    """The [level] header and its version line, where the plugin's shell reads them."""
-    plain = code_of(text)
-    if (header := HEADER.search(plain)) is None:
+    """The [level] header and its version line, where the plugin's pin.sh reads them. Neither knows TOML, so a header
+    inside a string misleads both; what is read here is only trusted when tomllib reads the same."""
+    if (header := HEADER.search(text)) is None:
         return None, None
-    after = TABLE.search(plain, header.end())
-    return header, VERSION_LINE.search(plain, header.end(), after.start() if after else len(plain))
+    after = TABLE.search(text, header.end())
+    return header, VERSION_LINE.search(text, header.end(), after.start() if after else len(text))
 
 
 def read_pin(root: Path) -> str | None:
@@ -103,10 +80,16 @@ def read_pin(root: Path) -> str | None:
         message = f"{path}'s [level] version is not a string."
         raise ValueError(message)
     _, line = find_pin(text)
-    if pin is not None and (line is None or line[1][1:-1] != pin):
+    if pin is None and line is not None:
+        message = (
+            f"{path} pins no version of level, but the plugin takes a line inside a string for [level] version. "
+            "Change that string, so that no line of it is [level]."
+        )
+        raise ValueError(message)
+    if pin is not None and (line is None or line[1] != pin):
         message = (
             f"{path} sets [level] version in a form the plugin cannot read: write [level] on a line of its own, "
-            f'with version = "{pin}" on a line below it.'
+            f'and below it a line that starts version = "{pin}", just so.'
         )
         raise ValueError(message)
     return pin
@@ -121,7 +104,7 @@ def with_pin(text: str, version: str) -> str:
     header, found = find_pin(text)
     if header:
         if found:
-            new = f'{text[: found.start(1)]}"{version}"{text[found.end(1) :]}'
+            new = f"{text[: found.start(1)]}{version}{text[found.end(1) :]}"
         else:
             new = f"{text[: header.end()]}{end}{line}{text[header.end() :]}"
     else:
