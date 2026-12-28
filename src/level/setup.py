@@ -1,15 +1,11 @@
-"""`level repo setup`, `level repo check` and `level rules write` (blueprint/level/cli).
+"""`level repo setup` and `level rules write` (blueprint/level/cli).
 
 level ships, under level/files, its rules and their index. A repo holds only the pin, [level] version in
 .workbench.toml, which the workbench's tools share: level reads and writes its own section and ignores the rest. The
-plugin's hooks have `rules write` put the pinned version's rules in the user's cache and load them from there. `repo
-setup` pins this version and removes the copies that versions before 0.2.0 wrote into .level/, those that still carry
-their mark; a file without the mark is the repo's own and is kept. `repo check` refuses while a marked copy is left.
+plugin's hooks have `rules write` put the pinned version's rules in the user's cache and load them from there.
 """
 
-import os
 import re
-import subprocess
 import tempfile
 import tomllib
 from importlib.resources import files
@@ -20,8 +16,6 @@ FILE = ".workbench.toml"
 SINCE = "0.4.0"  # the first version that reads FILE; the plugin's pin.sh has it too
 OLD = ".level.toml"  # where the pin was before; never read, only named to a repo that has not moved
 REPO_URL = "https://github.com/workbench-agents/level"
-MARK = "wrote this file (level repo setup); to keep your own copy, edit it and delete this line."
-COPIES = (".level/contracts", ".level")  # where versions before 0.2.0 wrote the rules, the inner folder first
 
 
 def refusal(error: str, message: str, hint: str) -> dict[str, Any]:
@@ -39,10 +33,6 @@ def shipped() -> dict[str, str]:
     index = {"CONTRACTS.md": root.joinpath("CONTRACTS.md").read_text(encoding="utf-8")}
     rules = sorted(root.joinpath("contracts").iterdir(), key=lambda e: e.name)
     return index | {f"contracts/{entry.name}": entry.read_text(encoding="utf-8") for entry in rules}
-
-
-def marked(text: str) -> bool:
-    return MARK in text.partition("\n")[0]
 
 
 def read_text(path: Path) -> str:
@@ -152,46 +142,10 @@ def with_pin(text: str, version: str) -> str:
     return new
 
 
-def git_env() -> dict[str, str]:
-    """The environment without git's location variables, so git finds the repo from the folder it runs in."""
-    return {k: v for k, v in os.environ.items() if k not in {"GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"}}
-
-
-def committed(root: Path, target: str) -> bool:
-    """git has the file as it is now, so removing it loses nothing."""
-
-    def git(*args: str) -> bool:
-        command = ["git", *args, "--", target]
-        return subprocess.run(command, cwd=root, env=git_env(), capture_output=True, check=False).returncode == 0
-
-    return git("ls-files", "--error-unmatch") and git("diff", "--quiet", "HEAD")
-
-
-def first_line(path: Path) -> str:
-    try:
-        with path.open(encoding="utf-8") as file:
-            return file.readline()
-    except (OSError, UnicodeDecodeError):
-        return ""  # not a file level wrote
-
-
-def copies(root: Path) -> tuple[list[str], list[str]]:
-    """The files in .level/: those that carry level's mark, and the rest, which are the repo's own."""
-    marks, rest = [], []
-    for place in COPIES:
-        folder = root / place
-        for path in sorted(folder.iterdir()) if folder.is_dir() and not folder.is_symlink() else []:
-            target = path.relative_to(root).as_posix()
-            if path.is_dir() and not path.is_symlink():
-                continue
-            (marks if not path.is_symlink() and marked(first_line(path)) else rest).append(target)
-    return marks, rest
-
-
 def setup(root: Path, version: str) -> dict[str, Any]:
     before = read_pin(root)
     path = root / FILE
-    try:  # before any copy is removed
+    try:
         repinned = None if before == version else with_pin(read_text(path), version)
         if repinned is not None:
             path.write_bytes(repinned.encode("utf-8"))
@@ -199,32 +153,10 @@ def setup(root: Path, version: str) -> dict[str, Any]:
         return refusal("bad_settings", str(e), "Then run `level repo setup` again.")
     except OSError as e:
         return refusal("bad_settings", f"{path} cannot be written: {e}.", "Make it a file level can write, then retry.")
-    marks, rest = copies(root)
-    removed = [target for target in marks if committed(root, target)]
-    kept = sorted({*marks, *rest} - {*removed})
-    for target in removed:
-        (root / target).unlink()
-    for place in COPIES if removed else ():
-        folder = root / place
-        if folder.is_dir() and not folder.is_symlink() and not any(folder.iterdir()):
-            folder.rmdir()
-    reply = {"ok": True, "version": version, "pinned": repinned is not None, "removed": removed, "kept": kept}
+    reply = {"ok": True, "version": version, "pinned": repinned is not None}
     if before not in {None, version}:
         reply["changes"] = f"{REPO_URL}/compare/level--v{before}...level--v{version}"
     return reply
-
-
-def check(root: Path, version: str) -> dict[str, Any]:
-    marks, kept = copies(root)
-    if marks:
-        reply = refusal(
-            "drift",
-            f"{len(marks)} file(s) an earlier level wrote are still in .level/; level {version} keeps no copy there.",
-            "Run `level repo setup` and commit what it removes. It leaves one with uncommitted changes: commit or drop "
-            "them first. To keep a file as the repo's own, delete its first line, the mark; level then never loads it.",
-        )
-        return {**reply, "stale": marks}
-    return {"ok": True, "version": version, "kept": kept}
 
 
 def swap_in(folder: Path, rules: dict[str, str]) -> None:

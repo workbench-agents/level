@@ -1,7 +1,0 @@
-{
-  "id": "D008.01",
-  "title": "A copy of the rules left in .level/ is not loaded",
-  "statement": "The hooks load only the pinned version's rules, from the cache. What a level before 0.2.0 wrote into .level/ is not loaded; repo check names it and repo setup removes it. Delegated (U4).",
-  "why": "No level that reads .workbench.toml wrote a copy, so a repo that holds one and has a pin the plugin can read has moved past it (workbench-agents/caliper#88).",
-  "of": "D001"
-}

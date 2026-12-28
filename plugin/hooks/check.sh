@@ -1,8 +1,7 @@
 #!/bin/sh
 # At the start of a session in a repo set up with level, runs `level repo check` at the pinned version and, when it
-# does not pass, such as with a copy of the rules an earlier level left in .level/, tells the agent so
-# (blueprint/level/cli D003). level ships no git hook, so this is where it shows. Says nothing when all is well, or
-# outside such a repo.
+# does not pass, such as with a key in [level] that level does not know, tells the agent so (blueprint/level/cli D003).
+# level ships no git hook, so this is where it shows. Says nothing when all is well, or outside such a repo.
 export LC_ALL=C
 cat >/dev/null  # the hook's input, not needed
 dir=${CLAUDE_PROJECT_DIR:-$(pwd)}
@@ -22,7 +21,7 @@ case $reply in
   *) ran= ;;
 esac
 if [ -n "$ran" ]; then
-  text="level repo check did not pass in this repo, so the rules loaded may not be the ones its pinned version ships. Tell the user, and show them its reply: $reply"
+  text="level repo check did not pass in this repo. Tell the user, and show them its reply: $reply"
 else
   text="level could not run in this repo, so it could not check the repo against its pinned version. Tell the user, and show them what it printed: ${reply:-nothing}"
 fi
