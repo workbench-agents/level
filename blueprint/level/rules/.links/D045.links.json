@@ -11,20 +11,6 @@
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 29,
-      "end": 29,
-      "name": "W3: two re-reviews in a row still critical or high stop for the user",
-      "fingerprint": "eab218fe1ae03264"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 48,
-      "end": 48,
-      "name": "W5: dropping or weakening the ask is the user's",
-      "fingerprint": "804ebd1b4c4006b0"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
       "start": 80,
       "end": 90,
       "name": "W9: two modes and the table of where each stops",

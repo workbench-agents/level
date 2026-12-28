@@ -32,6 +32,13 @@
     },
     {
       "file": "src/level/setup.py",
+      "start": 47,
+      "end": 59,
+      "name": "the form of the pin the plugin can read",
+      "fingerprint": "6590f1c435fcdc14"
+    },
+    {
+      "file": "src/level/setup.py",
       "start": 62,
       "end": 95,
       "name": "read_pin: [level] holds only version, in the form the plugin reads",

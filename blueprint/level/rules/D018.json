@@ -1,7 +1,7 @@
 {
   "id": "D018.01",
   "title": "A changed diff is graded, and the agent decides on another review",
-  "statement": "A clean merge of main or a reopen needs no review. Any other change is graded by what a defect would cost; for critical or high the agent reviews what changed, without asking, and below that it judges. After two such reviews that still led to a critical or high change, it goes to the user.",
+  "statement": "A clean merge of main or an empty reopen needs no review. Any other change is graded by what a defect would cost; for critical or high the agent reviews what changed, without asking, and below that it judges. After two such reviews that still led to a critical or high change, it goes to the user.",
   "why": "The user left it to the agent's best judgement (#20). Fixing and reviewing can loop and use up the user's budget, so the rounds are bounded (delegated, U4); most small changes need none, and what a clean merge brings in was reviewed on main.",
   "topic": "flow",
   "section": "issues-and-prs"

@@ -24,14 +24,6 @@
       "fingerprint": "a1ad510a6f5640ed"
     }
   ],
-  "proofs": [
-    {
-      "file": "tests/test_setup.py",
-      "start": 96,
-      "end": 99,
-      "name": "the index names every rules file it ships",
-      "fingerprint": "8ecd3389174f111d"
-    }
-  ],
+  "proofs": [],
   "references": {}
 }
