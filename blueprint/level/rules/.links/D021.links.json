@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 47,
+      "end": 48,
+      "name": "W5: grown ask said and placed by the agent in three ways, user can move it; dropping part is the user's",
+      "fingerprint": "d744e2d8ebcd5655"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

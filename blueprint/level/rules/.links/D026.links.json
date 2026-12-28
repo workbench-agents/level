@@ -1,7 +1,22 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 30,
+      "end": 30,
+      "name": "U4: summary before building, its contents and order; waits on normal, not hands-off; with none, says so and builds",
+      "fingerprint": "2953455dbd05d43e"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 85,
+      "end": 85,
+      "name": "W9 table: the summary stops a normal issue, is shown and not waited for on a hands-off one",
+      "fingerprint": "c5d333f755c50787"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

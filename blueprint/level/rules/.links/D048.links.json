@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 95,
+      "end": 95,
+      "name": "W9: merges after checks, settled findings and W3 review; report names decisions, findings, fixes, merge",
+      "fingerprint": "0908ac9775fce07b"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

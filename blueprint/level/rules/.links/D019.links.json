@@ -1,7 +1,22 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 32,
+      "end": 32,
+      "name": "E6 title: a pushed branch merges main, never rebases",
+      "fingerprint": "bab16162d1f0c892"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 34,
+      "end": 34,
+      "name": "rebase before first push; then fetch and merge origin/main, no force-push; Dependabot's branches its own",
+      "fingerprint": "13c345b4333ae186"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 25,
+      "end": 28,
+      "name": "U4: critical goes to the user, delegated the agent makes",
+      "fingerprint": "4779b2f3fb38c927"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

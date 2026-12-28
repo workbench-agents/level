@@ -1,7 +1,22 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 33,
+      "end": 33,
+      "name": "U4: mid-build critical decision goes to the user and stops dependants; delegated one listed and reported",
+      "fingerprint": "0a9d3bc7ee5cad9e"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 34,
+      "end": 34,
+      "name": "U4 departs from handing a mid-build design question to a subagent",
+      "fingerprint": "980e3d2c8fd44be2"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

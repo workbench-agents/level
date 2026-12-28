@@ -1,7 +1,22 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 39,
+      "end": 39,
+      "name": "U5: solution written first to a file outside the repo, only its existence told, left unchanged",
+      "fingerprint": "2a1a24e5ac45287a"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 42,
+      "end": 42,
+      "name": "U5: the solution is shown as it was written when compared with the sketch",
+      "fingerprint": "a42eaea42278e79b"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

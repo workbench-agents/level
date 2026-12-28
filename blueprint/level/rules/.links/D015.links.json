@@ -1,7 +1,29 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 11,
+      "end": 11,
+      "name": "W1 title: one session discusses and implements an issue",
+      "fingerprint": "a838046fb434087d"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 13,
+      "end": 13,
+      "name": "no handoff to a subagent or model; reviews go to a reviewer agent",
+      "fingerprint": "df4de17b81f9791c"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 14,
+      "end": 14,
+      "name": "may go on to a related issue; suggests /clear or /compact, user decides",
+      "fingerprint": "0395451ed3e649e9"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

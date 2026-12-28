@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/CONTRACTS.md",
+      "start": 3,
+      "end": 3,
+      "name": "rules bind the agent in a repo that installs level; the repo's own rules stay",
+      "fingerprint": "b6ae3816354551cd"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 3,
+      "end": 3,
+      "name": "decides with the user, writes decisions down, talks to the user",
+      "fingerprint": "b67bda7f3532c331"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 3,
+      "end": 3,
+      "name": "works an issue through to a merged PR; conventions of the code it writes",
+      "fingerprint": "a1ad510a6f5640ed"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/test_setup.py",
+      "start": 96,
+      "end": 99,
+      "name": "the index names every rules file it ships",
+      "fingerprint": "8ecd3389174f111d"
+    }
+  ],
   "references": {}
 }

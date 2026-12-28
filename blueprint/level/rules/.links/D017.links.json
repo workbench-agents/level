@@ -1,7 +1,22 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 22,
+      "end": 22,
+      "name": "W2: confirmed findings fixed without asking; every finding listed in the PR",
+      "fingerprint": "028c8a9187929ced"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 23,
+      "end": 23,
+      "name": "W2: a finding either grades critical stops the PR for the user, even overturned; the four criteria",
+      "fingerprint": "45132aa3e468902b"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

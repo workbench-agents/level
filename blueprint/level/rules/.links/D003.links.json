@@ -1,7 +1,65 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 5,
+      "end": 49,
+      "name": "rules loaded on every session start, compact included",
+      "fingerprint": "02d875e567592be8"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 62,
+      "end": 106,
+      "name": "rules loaded at the start of every subagent",
+      "fingerprint": "466917ece392c0d6"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 48,
+      "end": 48,
+      "name": "nothing loaded outside a repo set up with level",
+      "fingerprint": "f3be2c8b6dbf78f1"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 61,
+      "end": 63,
+      "name": "a repo without level hears nothing",
+      "fingerprint": "0ad3fea20acf94ba"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 127,
+      "end": 132,
+      "name": "sessions (compact too) and subagents run every slot",
+      "fingerprint": "b5c106c6f87280f1"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 301,
+      "end": 314,
+      "name": "the pinned rules load into a session",
+      "fingerprint": "cce4b13eac044db1"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 342,
+      "end": 345,
+      "name": "a repo with only other tools hears nothing",
+      "fingerprint": "b459bf01a1800735"
+    },
+    {
+      "file": "tests/test_setup.py",
+      "start": 16,
+      "end": 20,
+      "name": "setup writes the pin alone, no copy of the rules",
+      "fingerprint": "5a3e211eb4e7e805"
+    }
+  ],
   "references": {}
 }

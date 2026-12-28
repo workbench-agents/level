@@ -1,7 +1,29 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 5,
+      "end": 5,
+      "name": "I1 title: an issue is a frozen snapshot of the ask",
+      "fingerprint": "817b14d35b5ebe62"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 7,
+      "end": 7,
+      "name": "what is wanted and test of done; design belongs in the record, linked",
+      "fingerprint": "8c4194c201572953"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 8,
+      "end": 8,
+      "name": "ask edited only for an addition or a user's drop (W5)",
+      "fingerprint": "512538387aebc84e"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

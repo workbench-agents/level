@@ -1,7 +1,29 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 70,
+      "end": 70,
+      "name": "W8: normal issue, after U4 summary, the agent offers the design discussion",
+      "fingerprint": "603c96a0df9ff75d"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 71,
+      "end": 71,
+      "name": "W8: one at a time; user explains each, agent fills in what was missed",
+      "fingerprint": "c3f329b50b71b348"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 73,
+      "end": 73,
+      "name": "W8: a decision that does not hold up is reopened",
+      "fingerprint": "8d9947e45b8bcbe1"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 96,
+      "end": 96,
+      "name": "W9: question also on the issue; what each stop holds back",
+      "fingerprint": "c863d69ee804b4d2"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

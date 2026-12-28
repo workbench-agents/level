@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 34,
+      "end": 34,
+      "name": "U4 Departs from: questions up front, options for every choice, subagent mid-build",
+      "fingerprint": "980e3d2c8fd44be2"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

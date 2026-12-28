@@ -1,7 +1,169 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/CONTRACTS.md",
+      "start": 5,
+      "end": 5,
+      "name": "Departs from line named; a rule's reason is in the design records",
+      "fingerprint": "08a3b4bd9e6b72ff"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 3,
+      "end": 3,
+      "name": "each rule: claim and how it is enforced (agreements)",
+      "fingerprint": "b67bda7f3532c331"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 7,
+      "end": 7,
+      "name": "caliper id kept: U1",
+      "fingerprint": "0b45afb60949bb0e"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 12,
+      "end": 12,
+      "name": "caliper id kept: U2",
+      "fingerprint": "56cc5042b4867786"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 19,
+      "end": 19,
+      "name": "caliper id kept: U3",
+      "fingerprint": "c060bd64b5aea179"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 25,
+      "end": 25,
+      "name": "caliper id kept: U4",
+      "fingerprint": "fb7fefb81a7b3fb2"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 37,
+      "end": 37,
+      "name": "caliper id kept: U5",
+      "fingerprint": "8bff80ddd24d1c16"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 48,
+      "end": 48,
+      "name": "caliper id kept: U6",
+      "fingerprint": "cd4d4aed5d8496c5"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 53,
+      "end": 53,
+      "name": "caliper id kept: U7",
+      "fingerprint": "b52d3eb6c4aee21d"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 59,
+      "end": 59,
+      "name": "caliper id kept: U8",
+      "fingerprint": "5215bb278e6e4f15"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 3,
+      "end": 3,
+      "name": "each rule: claim and how it is enforced (work)",
+      "fingerprint": "a1ad510a6f5640ed"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 5,
+      "end": 5,
+      "name": "caliper id kept: I1",
+      "fingerprint": "817b14d35b5ebe62"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 11,
+      "end": 11,
+      "name": "W id: W1",
+      "fingerprint": "a838046fb434087d"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 18,
+      "end": 18,
+      "name": "W id: W2",
+      "fingerprint": "507b2ab664390ad8"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 26,
+      "end": 26,
+      "name": "W id: W3",
+      "fingerprint": "9a298742997df9ec"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 32,
+      "end": 32,
+      "name": "caliper id kept: E6",
+      "fingerprint": "bab16162d1f0c892"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 37,
+      "end": 37,
+      "name": "W id: W4",
+      "fingerprint": "c9ff0afbb5db119f"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 45,
+      "end": 45,
+      "name": "W id: W5",
+      "fingerprint": "e95933277a5512e4"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 51,
+      "end": 51,
+      "name": "W id: W6",
+      "fingerprint": "45be37afef665ab7"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 56,
+      "end": 56,
+      "name": "W id: W7",
+      "fingerprint": "6f5c6a22b3625e71"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 68,
+      "end": 68,
+      "name": "W id: W8",
+      "fingerprint": "e309cb808a16c0d6"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 78,
+      "end": 78,
+      "name": "W id: W9",
+      "fingerprint": "16d140e9f5b013b0"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 101,
+      "end": 101,
+      "name": "caliper id kept: C7",
+      "fingerprint": "3e026b209a53aedf"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

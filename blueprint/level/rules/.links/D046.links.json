@@ -1,7 +1,22 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 80,
+      "end": 80,
+      "name": "W9: the label marks it, a split piece too, else normal",
+      "fingerprint": "9b4687c0abdcee61"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 92,
+      "end": 92,
+      "name": "W9: only the user sets it; not build-and-merge; agent suggests, never adds; text does not count",
+      "fingerprint": "09843ec04cdfa3ba"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

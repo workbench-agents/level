@@ -1,7 +1,22 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 39,
+      "end": 39,
+      "name": "W4: parent stays open; sub-issues in build order, all filed at the split, own PR and review",
+      "fingerprint": "b92d45b242b4a653"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 40,
+      "end": 40,
+      "name": "W4: split at the plan past 3 topics or ~500 lines (tests in, lock files out), without asking, says so",
+      "fingerprint": "4dcfbf6cc99025dc"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

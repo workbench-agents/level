@@ -1,7 +1,29 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 14,
+      "end": 14,
+      "name": "U2: PR quotes old and new wording, user approves there, none merges without it in either mode",
+      "fingerprint": "8ecbb6fa85b5d8b5"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 15,
+      "end": 15,
+      "name": "U2: old text binds until merge; permissions/hooks approved before the edit",
+      "fingerprint": "ccff64db71bc4c9f"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 89,
+      "end": 89,
+      "name": "W9: a rule-changing PR stops for the user in both modes",
+      "fingerprint": "06f32b5409d6bd09"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

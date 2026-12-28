@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 22,
+      "end": 22,
+      "name": "U3's Departs from line: a push within the request's scope needs no further ask",
+      "fingerprint": "64002ae4ed44368a"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

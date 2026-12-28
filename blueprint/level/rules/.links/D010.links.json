@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 48,
+      "end": 50,
+      "name": "U6: check others first, cite [1] with sources, say why it departs",
+      "fingerprint": "914f9a393bedb77e"
+    }
+  ],
   "proofs": [],
   "references": {}
 }
