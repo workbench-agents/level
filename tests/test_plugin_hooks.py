@@ -216,6 +216,22 @@ def test_a_pin_in_a_form_the_shell_does_not_follow_is_refused(tmp_path: Path, te
         setup.read_pin(tmp_path)
 
 
+def test_a_pin_only_the_shell_reads_is_refused(tmp_path: Path) -> None:
+    path = tmp_path / ".workbench.toml"
+    path.write_text('[other]\nx = """\n[level]\nversion = "8.8.8"\n"""\n')
+
+    assert read_by_the_shell(path) == ["8.8.8", "section"]
+    with pytest.raises(ValueError, match="inside a string"):
+        setup.read_pin(tmp_path)
+
+
+def test_a_list_that_names_the_tool_is_not_its_section(tmp_path: Path) -> None:
+    path = tmp_path / ".workbench.toml"
+    path.write_text('[other]\nx = [\n["level"],\n]\nversion = "8.8.8"\n')
+
+    assert read_by_the_shell(path) == []
+
+
 def fake_tools(folder: Path, uvx_reply: str) -> str:
     (folder / "uvx").write_text(f"#!/bin/sh\necho \"$@\" > {folder}/uvx.args\nprintf '%s\\n' '{uvx_reply}'\n")
     (folder / "git").write_text("#!/bin/sh\nprintf 'abc1234def\\trefs/tags/level--v1.1.0\\n'\n")

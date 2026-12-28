@@ -80,6 +80,12 @@ def read_pin(root: Path) -> str | None:
         message = f"{path}'s [level] version is not a string."
         raise ValueError(message)
     _, line = find_pin(text)
+    if pin is None and line is not None:
+        message = (
+            f"{path} pins no version of level, but the plugin takes a line inside a string for [level] version. "
+            "Change that string, so that no line of it is [level]."
+        )
+        raise ValueError(message)
     if pin is not None and (line is None or line[1] != pin):
         message = (
             f"{path} sets [level] version in a form the plugin cannot read: write [level] on a line of its own, "

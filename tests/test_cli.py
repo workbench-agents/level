@@ -124,7 +124,7 @@ def test_setup_refuses_to_pin_inside_a_string(repo: Path) -> None:
     (repo / setup.FILE).write_text(NOTE + OTHERS)
     reply = cli.execute(["repo", "setup"], repo)
     assert reply["error"] == "bad_settings"
-    assert "cannot tell where" in reply["message"]
+    assert "inside a string" in reply["message"]
     assert (repo / setup.FILE).read_text() == NOTE + OTHERS
 
 
