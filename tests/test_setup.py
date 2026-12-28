@@ -54,6 +54,18 @@ def test_rules_write_leaves_a_complete_folder_and_repairs_one_that_is_not(repo: 
     assert not list(repo.glob(".rules.*"))
 
 
+@pytest.mark.parametrize("name", ["CONTRACTS.md", "contracts/work.md"])
+@pytest.mark.parametrize("damage", ["", "# half"])
+def test_rules_write_repairs_a_file_that_is_not_as_shipped(repo: Path, name: str, damage: str) -> None:
+    run(repo, "repo", "setup")
+    run(repo, "rules", "write", "rules")
+    file = repo / "rules" / name
+    file.write_text(damage)
+    assert run(repo, "rules", "write", "rules")["written"] is True
+    assert file.read_text() == setup.shipped()[name]
+    assert not list(repo.glob(".rules.*"))
+
+
 def test_rules_write_refuses_a_folder_of_other_files(repo: Path) -> None:
     run(repo, "repo", "setup")
     (repo / "docs").mkdir()
