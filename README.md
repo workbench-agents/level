@@ -4,7 +4,7 @@
 
 [![Tests](https://github.com/workbench-agents/level/actions/workflows/tests.yml/badge.svg?branch=main&event=push)](https://github.com/workbench-agents/level/actions/workflows/tests.yml?query=branch%3Amain) [![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fworkbench-agents%2Flevel%2Fbadges%2Fcoverage.json)](https://github.com/workbench-agents/level/actions/workflows/tests.yml?query=branch%3Amain) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/workbench-agents/level/badge)](https://scorecard.dev/viewer/?uri=github.com/workbench-agents/level) [![License](https://img.shields.io/github/license/workbench-agents/level)](LICENSE)
 
-level is a Claude Code plugin that loads one set of working rules into every session, so your agent behaves the same way each time.
+level is a Claude Code plugin that loads one set of working rules into every session, so you don't explain them again each time.
 
 ## Try it
 
@@ -27,9 +27,9 @@ Your agent now:
 - **Decides the small things itself**, and lists them.
 - **Has every PR reviewed** by a fresh agent before you see it.
 - **Splits work that grows too big**, one PR for each piece.
-- **Runs an issue through to its merge** when you mark it `hands-off`, and still stops for what is critical.
+- **Runs an issue through to its merge** when you give it the label `hands-off`, and still stops for what is critical, a rule change or a release.
 
-Your repo holds one line, the version it uses. New rules reach it only when you change that line.
+Your repo holds only the version it uses, in `.workbench.toml`. New rules reach it when you change that version.
 
 Needs macOS or Linux, [uv](https://docs.astral.sh/uv/) and git. Works in any repo, with or without the other workbench tools.
 
