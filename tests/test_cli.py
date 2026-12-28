@@ -83,13 +83,12 @@ version = "{cli.version()}"
     ("before", "after"),
     [
         (
-            f"[level]  # ours\nversion='0.1.0' # pin\n{OTHERS}",
-            f'[level]  # ours\nversion="{V}" # pin\n{OTHERS}',
+            f'[level]  # ours\nversion = "0.1.0" # pin\n{OTHERS}',
+            f'[level]  # ours\nversion = "{V}" # pin\n{OTHERS}',
         ),
-        (f'{OTHERS}["level"]\nversion = "0.1.0"', f'{OTHERS}["level"]\nversion = "{V}"'),
+        (f'{OTHERS}[level]\nversion = "0.1.0"', f'{OTHERS}[level]\nversion = "{V}"'),
         (f"[level]\n{OTHERS}", f'[level]\nversion = "{V}"\n{OTHERS}'),
         (OTHERS, f"{OTHERS}\n{ADDED}"),
-        (f"{NOTE}{OTHERS}", f"{NOTE}{OTHERS}\n{ADDED}"),  # what looks like the section is inside a string
         (OTHERS.rstrip("\n"), f"{OTHERS}\n{ADDED}"),
     ],
 )
@@ -109,6 +108,8 @@ def test_setup_changes_only_level_s_pin_in_a_file_other_tools_share(
         '[level]\n"version" = "0.1.0"\n',
         'level.version = "0.1.0"\n[caliper]\nx = 1\n',
         'level = { version = "0.1.0" }\n',
+        '["level"]\nversion = "0.1.0"\n',
+        NOTE + '[level]\nversion = "0.1.0"\n',  # what looks like the section first is inside a string
     ],
 )
 def test_a_pin_the_plugin_cannot_read_is_refused(repo: Path, text: str) -> None:
@@ -117,6 +118,14 @@ def test_a_pin_the_plugin_cannot_read_is_refused(repo: Path, text: str) -> None:
     assert reply["error"] == "bad_settings"
     assert "in a form the plugin cannot read" in reply["message"]
     assert (repo / setup.FILE).read_text() == text
+
+
+def test_setup_refuses_to_pin_inside_a_string(repo: Path) -> None:
+    (repo / setup.FILE).write_text(NOTE + OTHERS)
+    reply = cli.execute(["repo", "setup"], repo)
+    assert reply["error"] == "bad_settings"
+    assert "cannot tell where" in reply["message"]
+    assert (repo / setup.FILE).read_text() == NOTE + OTHERS
 
 
 def test_check_refuses_to_run_as_another_version_than_the_pin(repo: Path) -> None:
@@ -128,26 +137,11 @@ def test_check_refuses_to_run_as_another_version_than_the_pin(repo: Path) -> Non
     assert not (repo / "rules").exists()
 
 
-@pytest.mark.parametrize(("pin", "says"), [("0.3.0", "Run `level repo setup`"), ("0.4.0", "Run the pinned one")])
-def test_a_pin_that_cannot_read_the_shared_file_is_told_to_repin(
-    monkeypatch: pytest.MonkeyPatch, repo: Path, pin: str, says: str
-) -> None:
-    monkeypatch.setattr(cli, "version", lambda: "99.0.0")  # so that neither pin is ever the running version
-    (repo / setup.FILE).write_text(f'[level]\nversion = "{pin}"\n')
-    reply = cli.execute(["repo", "check"], repo)
-    assert reply["error"] == "version_mismatch"
-    assert reply["hint"].startswith(says)
-
-
 @pytest.mark.parametrize("argv", [["repo", "check"], ["rules", "write", "rules"]])
 def test_a_repo_with_no_pin_is_refused(argv: list[str], repo: Path) -> None:
     assert cli.execute(argv, repo)["error"] == "no_pin"
     (repo / setup.FILE).write_text('[caliper]\nversion = "2.0.0"\n')
     assert cli.execute(argv, repo)["error"] == "no_pin"
-    (repo / setup.OLD).write_text(f'[level]\nversion = "{cli.version()}"\n')
-    reply = cli.execute(argv, repo)
-    assert reply["error"] == "no_pin"
-    assert "no longer reads .level.toml" in reply["hint"]
 
 
 def test_it_acts_on_the_root_of_the_repo_from_a_subfolder(repo: Path) -> None:

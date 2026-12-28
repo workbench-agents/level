@@ -10,11 +10,10 @@
 #
 # The rules are those of the version the repo pins in .workbench.toml, [level] version, kept in the user's cache, a folder
 # for each version, so only the first session on a version fetches anything (blueprint/level/plugin D007). The index's
-# "@<path>" lines are replaced by the files they name. In a repo that still has its pin in .level.toml, the first slot
-# says that the repo needs to move. In a repo with neither it prints nothing.
+# "@<path>" lines are replaced by the files they name. In a repo that does not use level it prints nothing.
 # When the rules cannot be loaded, the first slot says so and the others are silent. Fetching them is given
 # FETCH_SECONDS, less than the 60 hooks.json gives the hook, and a fetch that fails is not tried again by any session or
-# subagent for a few minutes (failed_lately in lib/pin.sh), which are told why meanwhile (D010).
+# subagent for a few minutes (lib/failed.sh), which are told why meanwhile (D010).
 # It needs only sh, git and awk once the version is in the cache.
 export LC_ALL=C
 INDEX=CONTRACTS.md
@@ -29,6 +28,7 @@ dir=${CLAUDE_PROJECT_DIR:-$(pwd)}
 root=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || exit 0
 here=$(dirname -- "$0")
 . "$here/../lib/pin.sh"
+. "$here/../lib/failed.sh"
 . "$here/../lib/bounded.sh"
 . "$here/../lib/reply.sh"
 
@@ -43,14 +43,10 @@ complete() {
   for path in $(sed -n 's/^@//p' "$base/$INDEX"); do [ -f "$base/$path" ] || return 1; done
 }
 
-if ! has_section "$root/$SETTINGS"; then
-  [ -f "$root/$OLD_SETTINGS" ] || exit 0
-  not_loaded "this repo pins level in $OLD_SETTINGS, which level no longer reads: the pin goes in $SETTINGS at the repo's root, one file for the workbench's tools, as version in [level]. If the repo's main branch has $SETTINGS already, bring it in. If not, the repo needs to move, in a PR of its own and when the user says so: delete $OLD_SETTINGS and run level repo setup, which writes [level]."
-fi
-pin=$(pin_of "$root/$SETTINGS")
+[ -f "$root/$SETTINGS" ] && has_section level <"$root/$SETTINGS" || exit 0
+pin=$(pin_of level <"$root/$SETTINGS")
 [ -n "$pin" ] || not_loaded "$SETTINGS pins no version of level that the plugin can read: it needs a line version = \"<x.y.z>\" in its [level] table."
-older "$pin" "$SINCE" && not_loaded "$SETTINGS pins level $pin, which is older than $SINCE and does not read that file: run level repo setup, which pins a newer one, in a PR of its own."
-base=$(cache_dir)/rules/level--v$pin
+base=$(cache_dir level)/rules/level--v$pin
 failed=$(failed_file "$pin")  # why the last fetch failed
 if complete; then
   [ ! -f "$failed" ] || rm -f "$failed"

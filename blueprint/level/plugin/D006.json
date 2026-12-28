@@ -1,7 +1,7 @@
 {
   "id": "D006.01",
   "title": "Says nothing when there is nothing to load",
-  "statement": "In a repo with no [level] in .workbench.toml and no .level.toml, the hooks print nothing and exit 0.",
+  "statement": "In a repo with no [level] in .workbench.toml, the hooks print nothing and exit 0.",
   "why": "A hook that speaks in every repo is noise in the ones that do not use level.",
   "topic": "conventions"
 }
