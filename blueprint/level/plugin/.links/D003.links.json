@@ -1,0 +1,114 @@
+{
+  "state": "implemented",
+  "wording": "bd6a32478aa37c36",
+  "anchors": [
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 4,
+      "end": 49,
+      "name": "SessionStart slots: each hook runs a fixed number of slot commands",
+      "fingerprint": "cb36c7c394a73089"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 62,
+      "end": 107,
+      "name": "SubagentStart slots: each hook runs a fixed number of slot commands",
+      "fingerprint": "988a36cc5eef93d4"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 21,
+      "end": 21,
+      "name": "BUDGET: each part is under 9,500 characters",
+      "fingerprint": "1266d86360ed55c3"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 85,
+      "end": 94,
+      "name": "expand: each slot prints one part of the expanded rules",
+      "fingerprint": "dadd0b0a03c4bac8"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 97,
+      "end": 108,
+      "name": "flush and add: a part is cut at a rule's boundary",
+      "fingerprint": "24ee245d8f6fdac6"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 113,
+      "end": 114,
+      "name": "a rule starts at ## : a part is cut at a rule's boundary",
+      "fingerprint": "86fced38751c4cf5"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 115,
+      "end": 121,
+      "name": "the slot's part: each slot prints one part of the expanded rules",
+      "fingerprint": "283b877168f04db6"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 118,
+      "end": 118,
+      "name": "the part's heading: each part is marked part k of n",
+      "fingerprint": "c4935cf09d680521"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 119,
+      "end": 120,
+      "name": "parts left out: when parts outnumber slots, the last names those left out and the index",
+      "fingerprint": "e741d9e888ed5bfb"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 66,
+      "end": 76,
+      "name": "test_small_rules_come_whole_in_the_first_slot: each slot prints one part of the expanded rules",
+      "fingerprint": "bd2c11804ecdd1d2"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 79,
+      "end": 88,
+      "name": "test_large_rules_are_cut_at_rule_boundaries_under_the_budget: a part is cut at a rule's boundary; test_large_rules_are_cut_at_rule_boundaries_under_the_budget: each part is marked part k of n; test_large_rules_are_cut_at_rule_boundaries_under_the_budget: each part is under 9,500 characters",
+      "fingerprint": "41309f4a577c4094"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 91,
+      "end": 95,
+      "name": "test_a_rule_larger_than_the_budget_is_cut_into_pieces: each part is under 9,500 characters",
+      "fingerprint": "6032d948cf324e1d"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 98,
+      "end": 103,
+      "name": "test_parts_beyond_the_slots_are_named_in_the_last_slot: when parts outnumber slots, the last names those left out and the index",
+      "fingerprint": "9b4521bb9495e1ae"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 127,
+      "end": 132,
+      "name": "test_the_hooks_run_every_slot_for_sessions_and_subagents: each hook runs a fixed number of slot commands",
+      "fingerprint": "b5c106c6f87280f1"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 382,
+      "end": 395,
+      "name": "test_the_rules_level_ships_fit_the_slots: each part is under 9,500 characters",
+      "fingerprint": "7fa896dff6d3d4cc"
+    }
+  ],
+  "references": {}
+}

@@ -1,0 +1,44 @@
+{
+  "state": "implemented",
+  "wording": "aff44782c808d6d1",
+  "anchors": [
+    {
+      "file": "src/level/files/CONTRACTS.md",
+      "start": 3,
+      "end": 3,
+      "name": "the index of the shipped rules: level ships the rules for how an AI coding agent works with its user",
+      "fingerprint": "b6ae3816354551cd"
+    },
+    {
+      "file": "src/level/setup.py",
+      "start": 28,
+      "end": 33,
+      "name": "shipped: level ships the rules for how an AI coding agent works with its user",
+      "fingerprint": "0474395d05c17c80"
+    },
+    {
+      "file": "src/level/setup.py",
+      "start": 128,
+      "end": 142,
+      "name": "setup: they are pinned by version in a repo",
+      "fingerprint": "818e12341740f049"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/test_setup.py",
+      "start": 16,
+      "end": 20,
+      "name": "test_setup_writes_the_pin_and_nothing_else: they are pinned by version in a repo",
+      "fingerprint": "5a3e211eb4e7e805"
+    },
+    {
+      "file": "tests/test_setup.py",
+      "start": 36,
+      "end": 42,
+      "name": "test_rules_write_fills_a_new_folder_as_shipped: level ships the rules for how an AI coding agent works with its user",
+      "fingerprint": "f7fef1f838ad4c43"
+    }
+  ],
+  "references": {}
+}

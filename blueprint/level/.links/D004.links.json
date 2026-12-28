@@ -1,0 +1,51 @@
+{
+  "state": "implemented",
+  "wording": "a370ddb405b788d0",
+  "anchors": [
+    {
+      "file": ".workbench.toml",
+      "start": 14,
+      "end": 17,
+      "name": "[caliper.release]: released by caliper's flow",
+      "fingerprint": "8058da93c050a113"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 1,
+      "end": 8,
+      "name": "the skill init: with an init skill",
+      "fingerprint": "f1a101f8d9c3695c"
+    },
+    {
+      "file": "pyproject.toml",
+      "start": 10,
+      "end": 11,
+      "name": "project.scripts: level is a Python package with one CLI",
+      "fingerprint": "ae2988bd570491fd"
+    },
+    {
+      "file": "src/level/cli.py",
+      "start": 48,
+      "end": 70,
+      "name": "pinned_root: pinned by version",
+      "fingerprint": "0f3a7b1528ca2a32"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/test_cli.py",
+      "start": 11,
+      "end": 14,
+      "name": "test_no_arguments_lists_the_commands: level is a Python package with one CLI",
+      "fingerprint": "ae1724f177a681f6"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 131,
+      "end": 137,
+      "name": "test_check_refuses_to_run_as_another_version_than_the_pin: pinned by version",
+      "fingerprint": "2520520dd33a49ce"
+    }
+  ],
+  "references": {}
+}
