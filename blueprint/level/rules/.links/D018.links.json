@@ -1,7 +1,29 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 26,
+      "end": 26,
+      "name": "W3 title: a changed PR is graded before another review",
+      "fingerprint": "9a298742997df9ec"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 28,
+      "end": 28,
+      "name": "clean merge or reopen needs none; any other change graded by defect cost",
+      "fingerprint": "e043124ab6ae7658"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 29,
+      "end": 29,
+      "name": "critical/high reviewed without asking, else judgement; after two such rounds to the user",
+      "fingerprint": "eab218fe1ae03264"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

@@ -1,7 +1,86 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/cli.py",
+      "start": 82,
+      "end": 84,
+      "name": "rules write <folder>",
+      "fingerprint": "072abfae4634efd0"
+    },
+    {
+      "file": "src/level/setup.py",
+      "start": 28,
+      "end": 33,
+      "name": "the index and the rules files as shipped",
+      "fingerprint": "0474395d05c17c80"
+    },
+    {
+      "file": "src/level/setup.py",
+      "start": 145,
+      "end": 156,
+      "name": "filled beside its place, then renamed in",
+      "fingerprint": "d04dd8e2560a6904"
+    },
+    {
+      "file": "src/level/setup.py",
+      "start": 159,
+      "end": 163,
+      "name": "a file is as shipped, byte for byte",
+      "fingerprint": "a0593a50820b0d8f"
+    },
+    {
+      "file": "src/level/setup.py",
+      "start": 166,
+      "end": 195,
+      "name": "leaves a complete folder, rewrites one, refuses other files",
+      "fingerprint": "a7bb06f5ef9d649a"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/test_setup.py",
+      "start": 36,
+      "end": 42,
+      "name": "a new folder is filled, nothing left beside it",
+      "fingerprint": "f7fef1f838ad4c43"
+    },
+    {
+      "file": "tests/test_setup.py",
+      "start": 45,
+      "end": 54,
+      "name": "a complete folder is left, an incomplete one written",
+      "fingerprint": "2ac3dfab092926cd"
+    },
+    {
+      "file": "tests/test_setup.py",
+      "start": 57,
+      "end": 66,
+      "name": "a file not as shipped is written again",
+      "fingerprint": "18b3b945141fa15c"
+    },
+    {
+      "file": "tests/test_setup.py",
+      "start": 69,
+      "end": 75,
+      "name": "a folder with other files is refused",
+      "fingerprint": "2a07d25c1b6e864b"
+    },
+    {
+      "file": "tests/test_setup.py",
+      "start": 84,
+      "end": 93,
+      "name": "the rename in: another hook's folder is found",
+      "fingerprint": "afeec4a71f2d79fd"
+    },
+    {
+      "file": "tests/test_setup.py",
+      "start": 96,
+      "end": 99,
+      "name": "the index names every rules file",
+      "fingerprint": "8ecd3389174f111d"
+    }
+  ],
   "references": {}
 }

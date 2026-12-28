@@ -1,7 +1,36 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 18,
+      "end": 18,
+      "name": "W2 title: every PR reviewed by a reviewer agent first",
+      "fingerprint": "507b2ab664390ad8"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 20,
+      "end": 20,
+      "name": "fresh-context review, findings settled before handover or merge; cannot merge until then",
+      "fingerprint": "2ebd9eca4a2e67ea"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 21,
+      "end": 21,
+      "name": "Dependabot PR: its checks are its review",
+      "fingerprint": "da6d4701cf8610ac"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 22,
+      "end": 22,
+      "name": "settled: fixed, overturned with reason, filed if unverified, critical by the user",
+      "fingerprint": "028c8a9187929ced"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

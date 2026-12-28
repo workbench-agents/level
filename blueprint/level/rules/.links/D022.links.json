@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 53,
+      "end": 53,
+      "name": "W6: finding fixed; exception marked on its line with rule and reason",
+      "fingerprint": "2ee516ba2f318693"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

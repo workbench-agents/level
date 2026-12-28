@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 15,
+      "end": 15,
+      "name": "W1 Departs from: planning on one model, implementing on another",
+      "fingerprint": "8a528fa8e876b990"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

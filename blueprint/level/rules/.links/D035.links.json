@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 41,
+      "end": 41,
+      "name": "W4: split before a PR past a mark or incoherent; rename may stay whole; report size, topics, why whole",
+      "fingerprint": "b6ce37114bb67b6c"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

@@ -1,7 +1,22 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 63,
+      "end": 63,
+      "name": "W7: merge or a request with it skips, merges on W9's terms; fixes end it and return the PR; rule change waits (U2)",
+      "fingerprint": "d958b31062a92538"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 64,
+      "end": 64,
+      "name": "W7: held once; Dependabot, release, hands-off and no-decision changes get none",
+      "fingerprint": "537600cedeba3012"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

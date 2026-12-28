@@ -1,7 +1,36 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 40,
+      "end": 40,
+      "name": "U5: problem explained with no options or hints; user gives three questions and a sketch; \"I don't know\" is a good answer",
+      "fingerprint": "c15fde186be9e142"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 41,
+      "end": 41,
+      "name": "U5: then the agent's framing questions and which the user missed",
+      "fingerprint": "4881009e24cdc3b3"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 42,
+      "end": 42,
+      "name": "U5: last, the agent's solution compared with the sketch; the user decides",
+      "fingerprint": "a42eaea42278e79b"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 44,
+      "end": 44,
+      "name": "U5: the user can skip any step",
+      "fingerprint": "9231b3f05d9ef0a8"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

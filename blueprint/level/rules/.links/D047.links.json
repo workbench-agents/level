@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 94,
+      "end": 94,
+      "name": "W9: read at start, before build, before merge; removed means normal from next step",
+      "fingerprint": "bb951153f0a17931"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

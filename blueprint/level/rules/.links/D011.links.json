@@ -1,7 +1,29 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 53,
+      "end": 53,
+      "name": "U7 title: a rule lands with what enforces it",
+      "fingerprint": "b52d3eb6c4aee21d"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 55,
+      "end": 55,
+      "name": "rule and check in one PR; else only what is true, follow-up issue named in Enforced line",
+      "fingerprint": "a6db17fc4ebdab72"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 56,
+      "end": 56,
+      "name": "Nothing (judgement) is a complete Enforced line",
+      "fingerprint": "3c47ec4a42803374"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

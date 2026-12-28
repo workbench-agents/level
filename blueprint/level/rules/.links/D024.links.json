@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/CONTRACTS.md",
+      "start": 5,
+      "end": 5,
+      "name": "index: the rules add to usual practice and personal config and win; a departure is named on its Departs from line",
+      "fingerprint": "08a3b4bd9e6b72ff"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

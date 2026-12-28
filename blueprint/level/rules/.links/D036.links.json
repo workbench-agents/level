@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 42,
+      "end": 42,
+      "name": "W4: sub-issues start from main, parent's work copied by content, no parent commits or PR",
+      "fingerprint": "94bdede81dcd8672"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

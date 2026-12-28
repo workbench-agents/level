@@ -1,7 +1,29 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 92,
+      "end": 92,
+      "name": "the agent never adds the label on its own",
+      "fingerprint": "09843ec04cdfa3ba"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 93,
+      "end": 93,
+      "name": "a piece takes its mode from the issues above it",
+      "fingerprint": "b9e54b578cd1aae8"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 94,
+      "end": 94,
+      "name": "the agent reads the label of the issues above",
+      "fingerprint": "bb951153f0a17931"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

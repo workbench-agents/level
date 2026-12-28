@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 29,
+      "end": 29,
+      "name": "U4: a decision the agent cannot sort is critical",
+      "fingerprint": "db95cf4c0e7e08fe"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

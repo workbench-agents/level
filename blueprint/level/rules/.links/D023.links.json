@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 103,
+      "end": 105,
+      "name": "C7: ISO-8601 UTC to the second, converted before comparing; LC_ALL=C and TZ=UTC; English only, untested",
+      "fingerprint": "0c4d0e05b268fa89"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

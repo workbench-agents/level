@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/CONTRACTS.md",
+      "start": 3,
+      "end": 3,
+      "name": "how the agent works with its user, whatever tooling the repo uses",
+      "fingerprint": "b6ae3816354551cd"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

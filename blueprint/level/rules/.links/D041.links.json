@@ -1,7 +1,22 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 70,
+      "end": 70,
+      "name": "W8: \"just build\" skips the discussion, at the start or midway, no asking again",
+      "fingerprint": "603c96a0df9ff75d"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 74,
+      "end": 74,
+      "name": "W8: skipping it does not skip the PR review (W7), skipped on its own",
+      "fingerprint": "bb38189fcea84385"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 5,
+      "end": 5,
+      "name": "a message that explains, weighs or asks opens with a plain-language summary",
+      "fingerprint": "14e064b495c07a68"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

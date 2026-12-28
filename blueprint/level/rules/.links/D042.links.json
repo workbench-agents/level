@@ -1,7 +1,22 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 30,
+      "end": 30,
+      "name": "U4: the suggested entry is shown in the summary without its solution",
+      "fingerprint": "2953455dbd05d43e"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 72,
+      "end": 72,
+      "name": "W8: at most one worth practising, no solution shown, decline gives it, picked follows U5 and stays delegated",
+      "fingerprint": "dde3b5c8bc8cc97c"
+    }
+  ],
   "proofs": [],
   "references": {}
 }
