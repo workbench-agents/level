@@ -1,7 +1,7 @@
 {
   "id": "D045.01",
   "title": "An issue is normal or hands-off, which says where the agent stops (W9)",
-  "statement": "Critical decisions, critical findings, rule changes, and releases, new dependencies and what a revert does not undo stop for the user in both modes. A normal issue also stops at the decision summary and at the finished PR; on a hands-off one the agent goes on, merges and reports.",
+  "statement": "Both modes stop for critical decisions and findings, rule changes, releases, new dependencies, what a revert cannot undo, dropping part of the ask, re-reviews that keep finding high changes and blocked acts. A normal issue stops at the summary and finished PR too; a hands-off one merges and reports.",
   "why": "With one way of working for every issue, several agents all wait for the user, who set the level in chat, where it was lost with the session. The two modes and their stops were settled with the user (#20).",
   "topic": "flow",
   "section": "issues-and-prs"
