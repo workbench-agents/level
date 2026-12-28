@@ -314,6 +314,31 @@ def test_the_pinned_rules_are_fetched_once_and_loaded_from_the_cache(
     assert len((tools / "runs").read_text().splitlines()) == 2
 
 
+@pytest.mark.parametrize("empty", ["CONTRACTS.md", "contracts/a.md"])
+def test_a_cache_with_an_empty_file_is_written_again(
+    repo: Path, tmp_path_factory: pytest.TempPathFactory, empty: str
+) -> None:
+    folder = rules(repo, {"a.md": rule(1, 10)})
+    (folder / empty).write_text("")
+    env = {"LEVEL": writing_level(tmp_path_factory.mktemp("bin"))}
+    assert "## R1. Pinned" in context(run(RULES, ["SessionStart", "1", "4"], repo, env))
+
+
+def test_a_damaged_cache_that_the_pinned_version_leaves_is_told_with_the_folder_to_delete(
+    repo: Path, tmp_path_factory: pytest.TempPathFactory
+) -> None:
+    folder = rules(repo, {"a.md": rule(1, 10)})
+    (folder / "contracts" / "a.md").write_text("")
+    # As the versions before the repair do: every file is there, so the folder counts as written.
+    tools = tmp_path_factory.mktemp("bin")
+    for name, text in {"level": 'echo \'{"ok": true, "written": false}\'', "uvx": "exit 1"}.items():
+        (tools / name).write_text(f"#!/bin/sh\n{text}\n")
+        (tools / name).chmod(0o755)
+    env = {"LEVEL": str(tools / "level"), "PATH": f"{tools}:/usr/bin:/bin"}
+    text = context(run(RULES, ["SessionStart", "1", "4"], repo, env))
+    assert f"delete {folder}.failed and {folder} and start a session" in text
+
+
 def test_a_repo_that_uses_only_other_tools_hears_nothing(repo: Path) -> None:
     (repo / ".workbench.toml").write_text('[caliper]\nversion = "2.0.0"\n[levels]\nversion = "1.1.0"\n')
     assert run(RULES, ["SessionStart", "1", "4"], repo) is None

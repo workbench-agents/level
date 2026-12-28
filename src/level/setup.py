@@ -156,15 +156,23 @@ def swap_in(folder: Path, rules: dict[str, str]) -> None:
         new.rename(folder)
 
 
+def holds(path: Path, text: str) -> bool:
+    try:
+        return path.read_bytes() == text.encode("utf-8")
+    except OSError:  # it is missing, or cannot be read
+        return False
+
+
 def write_rules(folder: Path, version: str) -> dict[str, Any]:
-    """Writes the rules into a folder that is not there yet, or that lacks some of them. It is filled beside its place
-    and then renamed, so hooks that run at the same time never read half of it; the first one wins, and the others
-    find it there. A folder with other files in it is not level's, and is refused."""
+    """Writes the rules into a folder that is not there yet, or whose files are not all as shipped, as when one was
+    emptied. It is filled beside its place and then renamed, so hooks that run at the same time never read half of it;
+    the first one wins, and the others find it there. A folder with other files in it is not level's, and is
+    refused."""
     reply = {"ok": True, "version": version, "folder": str(folder)}
     rules = shipped()
 
     def complete() -> bool:
-        return all((folder / name).is_file() for name in rules)
+        return all(holds(folder / name, text) for name, text in rules.items())
 
     if complete():
         return {**reply, "written": False}

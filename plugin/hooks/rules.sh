@@ -37,10 +37,12 @@ not_loaded() {
   exit 0
 }
 
-# The index in $base can be read, and every file it names is there: a cache some cleaner went through is written again.
+# The index in $base can be read, every file it names is there, and none is empty: a cache some cleaner went through, or
+# a full disk left empty, is written again. A file cut short but not empty is not noticed here; only the writer compares
+# texts.
 complete() {
   [ -f "$base/$INDEX" ] && [ -r "$base/$INDEX" ] && [ -s "$base/$INDEX" ] || return 1
-  for path in $(sed -n 's/^@//p' "$base/$INDEX"); do [ -f "$base/$path" ] || return 1; done
+  for path in $(sed -n 's/^@//p' "$base/$INDEX"); do [ -f "$base/$path" ] && [ -s "$base/$path" ] || return 1; done
 }
 
 [ -f "$root/$SETTINGS" ] && has_section level <"$root/$SETTINGS" || exit 0
@@ -75,7 +77,7 @@ else
       fi
     fi
   fi
-  complete || not_loaded "$(sed 1d "$failed") It is not tried again for $RETRY_MINUTES minutes from then; to try sooner, delete $failed and start a session."
+  complete || not_loaded "$(sed 1d "$failed") It is not tried again for $RETRY_MINUTES minutes from then; to try sooner, delete $failed and $base and start a session."
 fi
 
 # The index, with each "@<path>" line replaced by that file, or by a line that says it could not be read. Carriage returns and
