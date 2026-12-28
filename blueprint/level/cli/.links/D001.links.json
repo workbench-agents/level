@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "8b49c5696b5cc54b",
   "anchors": [
     {
       "file": "src/level/setup.py",

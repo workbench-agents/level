@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "b6db45308d8ed4b2",
   "anchors": [
     {
       "file": "plugin/lib/pin.sh",

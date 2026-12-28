@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "e5e6b7d94213d02d",
   "anchors": [
     {
       "file": "plugin/hooks/check.sh",
