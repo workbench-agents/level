@@ -37,10 +37,11 @@ not_loaded() {
   exit 0
 }
 
-# The index in $base can be read, and every file it names is there: a cache some cleaner went through is written again.
+# The index in $base can be read, every file it names is there, and none is empty: a cache some cleaner went through, or
+# a full disk cut short, is written again.
 complete() {
   [ -f "$base/$INDEX" ] && [ -r "$base/$INDEX" ] && [ -s "$base/$INDEX" ] || return 1
-  for path in $(sed -n 's/^@//p' "$base/$INDEX"); do [ -f "$base/$path" ] || return 1; done
+  for path in $(sed -n 's/^@//p' "$base/$INDEX"); do [ -f "$base/$path" ] && [ -s "$base/$path" ] || return 1; done
 }
 
 if ! has_section "$root/$SETTINGS"; then

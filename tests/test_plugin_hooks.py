@@ -279,6 +279,16 @@ def test_the_pinned_rules_are_fetched_once_and_loaded_from_the_cache(
     assert len((tools / "runs").read_text().splitlines()) == 2
 
 
+@pytest.mark.parametrize("empty", ["CONTRACTS.md", "contracts/a.md"])
+def test_a_cache_with_an_empty_file_is_written_again(
+    repo: Path, tmp_path_factory: pytest.TempPathFactory, empty: str
+) -> None:
+    folder = rules(repo, {"a.md": rule(1, 10)})
+    (folder / empty).write_text("")
+    env = {"LEVEL": writing_level(tmp_path_factory.mktemp("bin"))}
+    assert "## R1. Pinned" in context(run(RULES, ["SessionStart", "1", "4"], repo, env))
+
+
 @pytest.mark.parametrize("text", [None, '[caliper]\nversion = "2.0.0"\n'])
 def test_a_repo_with_its_pin_in_the_old_file_is_told_to_move(repo: Path, text: str | None) -> None:
     (repo / ".level.toml").write_text('[level]\nversion = "1.1.0"\n')
