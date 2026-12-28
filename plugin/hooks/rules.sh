@@ -38,7 +38,8 @@ not_loaded() {
 }
 
 # The index in $base can be read, every file it names is there, and none is empty: a cache some cleaner went through, or
-# a full disk cut short, is written again.
+# a full disk left empty, is written again. A file cut short but not empty is not noticed here; only the writer compares
+# texts.
 complete() {
   [ -f "$base/$INDEX" ] && [ -r "$base/$INDEX" ] && [ -s "$base/$INDEX" ] || return 1
   for path in $(sed -n 's/^@//p' "$base/$INDEX"); do [ -f "$base/$path" ] && [ -s "$base/$path" ] || return 1; done
@@ -80,7 +81,7 @@ else
       fi
     fi
   fi
-  complete || not_loaded "$(sed 1d "$failed") It is not tried again for $RETRY_MINUTES minutes from then; to try sooner, delete $failed and start a session."
+  complete || not_loaded "$(sed 1d "$failed") It is not tried again for $RETRY_MINUTES minutes from then; to try sooner, delete $failed and $base and start a session."
 fi
 
 # The index, with each "@<path>" line replaced by that file, or by a line that says it could not be read. Carriage returns and
