@@ -1,0 +1,58 @@
+{
+  "state": "implemented",
+  "wording": "c169903c79c0a5a9",
+  "anchors": [
+    {
+      "file": ".github/workflows/shared-shell.yml",
+      "start": 21,
+      "end": 31,
+      "name": "Refuse a copy that differs from caliper's: level copies what it needs of caliper's setup machinery",
+      "fingerprint": "13d209c59bcfb773"
+    },
+    {
+      "file": "plugin/bin/level",
+      "start": 14,
+      "end": 16,
+      "name": "refuses without uv: it needs git and uv",
+      "fingerprint": "2d3884a56d6b23dd"
+    },
+    {
+      "file": "plugin/lib/pin.sh",
+      "start": 1,
+      "end": 3,
+      "name": "the copy's note: level copies what it needs of caliper's setup machinery",
+      "fingerprint": "c8c66420ec408e8c"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 12,
+      "end": 13,
+      "name": "What level needs: it needs git and uv",
+      "fingerprint": "1cbaf5a3490ef920"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 13,
+      "end": 13,
+      "name": "the plugin, installed: it needs Claude Code with level's plugin",
+      "fingerprint": "bce06e205831ea3b"
+    },
+    {
+      "file": "pyproject.toml",
+      "start": 8,
+      "end": 8,
+      "name": "dependencies: level depends on no other workbench tool and installs alone",
+      "fingerprint": "8bfea17e6b2d7883"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 271,
+      "end": 281,
+      "name": "test_the_launcher_refuses_without_uv: it needs git and uv",
+      "fingerprint": "86c9193b21e252a6"
+    }
+  ],
+  "references": {}
+}

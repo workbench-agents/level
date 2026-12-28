@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "870907fb33e65ef1",
   "anchors": [
     {
       "file": "src/level/cli.py",

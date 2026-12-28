@@ -1,0 +1,30 @@
+{
+  "state": "implemented",
+  "wording": "adeb23d0d7d96722",
+  "anchors": [
+    {
+      "file": "plugin/bin/level",
+      "start": 20,
+      "end": 52,
+      "name": "the launcher: bin/level runs, through uvx, the release .workbench.toml pins",
+      "fingerprint": "e720c6f9d54770bd"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 243,
+      "end": 268,
+      "name": "test_the_launcher_runs_the_pinned_release_by_its_commit: bin/level runs, through uvx, the release .workbench.toml pins",
+      "fingerprint": "e8e7d616cb3d91c8"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 410,
+      "end": 417,
+      "name": "test_the_hook_runs_the_plugin_s_own_launcher: bin/level runs, through uvx, the release .workbench.toml pins",
+      "fingerprint": "777febd7806ff1ee"
+    }
+  ],
+  "references": {}
+}

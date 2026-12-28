@@ -1,0 +1,51 @@
+{
+  "state": "implemented",
+  "wording": "97f19ca6eef34506",
+  "anchors": [
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 35,
+      "end": 38,
+      "name": "not_loaded: when the version cannot be fetched, the first slot says the rules bind nothing, why, and to tell the user",
+      "fingerprint": "55e4636067fafe31"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 36,
+      "end": 37,
+      "name": "only slot 1 speaks: the other slots stay silent",
+      "fingerprint": "d0d00995a02057a1"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 50,
+      "end": 50,
+      "name": "no readable pin: and when [level] pins no version that can be read",
+      "fingerprint": "4029d275d42ee97b"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 62,
+      "end": 68,
+      "name": "why the fetch failed: when the version cannot be fetched, the first slot says the rules bind nothing, why, and to tell the user",
+      "fingerprint": "26831a9feabd472c"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 363,
+      "end": 379,
+      "name": "test_the_first_slot_alone_says_when_the_rules_cannot_be_loaded: when the version cannot be fetched, the first slot says the rules bind nothing, why, and to tell the user; test_the_first_slot_alone_says_when_the_rules_cannot_be_loaded: and when [level] pins no version that can be read; test_the_first_slot_alone_says_when_the_rules_cannot_be_loaded: the other slots stay silent",
+      "fingerprint": "42081f1b71e18e0f"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 534,
+      "end": 554,
+      "name": "test_a_launcher_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: when the version cannot be fetched, the first slot says the rules bind nothing, why, and to tell the user",
+      "fingerprint": "5291b70b9a446f40"
+    }
+  ],
+  "references": {}
+}

@@ -1,0 +1,107 @@
+{
+  "state": "implemented",
+  "wording": "ea691b876a0485c5",
+  "anchors": [
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 8,
+      "end": 17,
+      "name": "the first slot, with its timeout: within the hook's 60 seconds",
+      "fingerprint": "dcc67a4636d56078"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 22,
+      "end": 22,
+      "name": "FETCH_SECONDS: the write is stopped after 45 seconds",
+      "fingerprint": "89b60dd53ada103c"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 43,
+      "end": 46,
+      "name": "complete: unless a file is missing or empty",
+      "fingerprint": "abffcb69f29cfbbf"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 51,
+      "end": 51,
+      "name": "the version's folder: the first session on a version has bin/level write the rules to level/rules/level--v<version> in the cache",
+      "fingerprint": "af6a46ea03c16631"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 53,
+      "end": 54,
+      "name": "complete: load from the cache: later sessions read that folder and run nothing",
+      "fingerprint": "eee357b88dabe466"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 57,
+      "end": 57,
+      "name": "rules write through bin/level: the first session on a version has bin/level write the rules to level/rules/level--v<version> in the cache",
+      "fingerprint": "f85de47e4fa585e2"
+    },
+    {
+      "file": "plugin/lib/bounded.sh",
+      "start": 8,
+      "end": 31,
+      "name": "bounded: the write is stopped after 45 seconds",
+      "fingerprint": "0755b9879d155451"
+    },
+    {
+      "file": "plugin/lib/pin.sh",
+      "start": 30,
+      "end": 35,
+      "name": "cache_dir: the first session on a version has bin/level write the rules to level/rules/level--v<version> in the cache",
+      "fingerprint": "f696540b2f95c06d"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/test_bounded.py",
+      "start": 30,
+      "end": 40,
+      "name": "test_a_hanging_command_is_stopped_with_all_it_started: the write is stopped after 45 seconds",
+      "fingerprint": "cb245e4a5ff967f1"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 301,
+      "end": 314,
+      "name": "test_the_pinned_rules_are_fetched_once_and_loaded_from_the_cache: the first session on a version has bin/level write the rules to level/rules/level--v<version> in the cache; test_the_pinned_rules_are_fetched_once_and_loaded_from_the_cache: later sessions read that folder and run nothing",
+      "fingerprint": "cce4b13eac044db1"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 317,
+      "end": 324,
+      "name": "test_a_cache_with_an_empty_file_is_written_again: unless a file is missing or empty",
+      "fingerprint": "f16f23d8ef629741"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 398,
+      "end": 407,
+      "name": "test_a_cache_with_a_missing_file_is_written_again: unless a file is missing or empty",
+      "fingerprint": "8fab1fbd90a4f4c0"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 410,
+      "end": 417,
+      "name": "test_the_hook_runs_the_plugin_s_own_launcher: the first session on a version has bin/level write the rules to level/rules/level--v<version> in the cache",
+      "fingerprint": "777febd7806ff1ee"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 534,
+      "end": 554,
+      "name": "test_a_launcher_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: within the hook's 60 seconds",
+      "fingerprint": "5291b70b9a446f40"
+    }
+  ],
+  "references": {}
+}
