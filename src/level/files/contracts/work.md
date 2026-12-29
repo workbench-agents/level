@@ -100,10 +100,10 @@ How the agent works an issue through to a merged PR, and the conventions of the 
 
 ## W10. Anything taken from outside goes to the user before it is used
 
-- That is a dependency, tool, plugin, skill, repo, container image or copied code that the repo does not use yet. The agent does not install, run or add it before the user says yes. What it brings in with it, and a new version of what the user already accepted, need no new yes.
-- The agent shows what it is for, its stars, the dates of its last release and last commit, its license, and the alternatives, building it in the repo among them.
+- That is a dependency, tool, plugin, skill, repo, container image or copied code that the repo does not use yet. The agent does not install, run or add it before the user says yes; the user asking for it by name is that yes. What is already installed on the user's machine may be run, but adding it to the repo is asked. What a thing brings in with it, and a new version of what the repo already uses, need no new yes under this rule.
+- The agent shows what it is for, its stars, the dates of its last release and last commit, its license, and the alternatives, building it in the repo among them. For a decision worked out as U5 says, this comes with the agent's solution.
 - It does not propose something unmaintained or with few stars unless nothing better exists, and then says so. No number decides either: the agent judges case by case, and the user sees the figures.
-- The user's answer, yes or no, is written where the repo keeps its decisions (U4), so it is asked once.
+- The user's answer, yes or no, is written where the repo keeps its decisions (U4), and the agent looks there before it asks.
 - **Departs from:** adding a package because it is well known or convenient.
 - **Enforced by:** nothing (judgement).
 
