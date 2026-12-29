@@ -56,16 +56,23 @@
     {
       "file": "tests/test_cli.py",
       "start": 16,
-      "end": 29,
+      "end": 30,
       "name": "test_help_lists_the_commands_that_start_with_the_words_before_it: --help last lists those that start with the noun and the verb before it; test_help_lists_the_commands_that_start_with_the_words_before_it: --help works in any folder and runs nothing",
-      "fingerprint": "189f24fa62a0ead4"
+      "fingerprint": "9ffb3a7cb6e2aba5"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 32,
-      "end": 52,
+      "start": 33,
+      "end": 51,
       "name": "test_an_unknown_command_is_refused_with_the_list: an unknown command is refused with the whole list",
-      "fingerprint": "f9f034bb6699d01e"
+      "fingerprint": "3e1cb57628ed6eda"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 54,
+      "end": 58,
+      "name": "test_help_after_an_unknown_command_is_refused_with_the_list: an unknown command is refused with the whole list",
+      "fingerprint": "cdf0d3aa2ab107fc"
     }
   ],
   "references": {}
