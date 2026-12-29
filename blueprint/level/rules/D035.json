@@ -1,5 +1,5 @@
 {
-  "id": "D035.01",
+  "id": "D035",
   "title": "Before a PR, the agent splits what passes the marks, and states its size",
   "statement": "Before opening a PR that passes either mark, or whose parts do not hang together, the agent splits it without asking; a large change simple to review, such as a rename, may stay whole. It states the size and the topics when it reports the PR, and why a change past a mark stays whole.",
   "why": "The user wants no stop for a split (#20), and needs the size to judge what is asked of the review (W4).",

@@ -1,5 +1,5 @@
 {
-  "id": "D017.01",
+  "id": "D017",
   "title": "Review findings are fixed without asking, unless one is critical",
   "statement": "The agent fixes the confirmed findings and lists all in the PR. One it or the reviewer grades critical stops the PR for the user, even if overturned: it could lose data, opens a security hole, breaks the main use, or contradicts a settled decision.",
   "why": "Waiting on every finding held each agent up; the user wants to be stopped only for a critical one (#20). The author alone must not dismiss one on a PR no person reads. What counts as critical is delegated (U4).",

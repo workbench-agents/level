@@ -1,5 +1,5 @@
 {
-  "id": "R003.01",
+  "id": "R003",
   "title": "Three levels, the freest one making critical decisions too",
   "statement": "The agent's proposal: together (every stop kept), decisions (critical ones and the merge stop), and handed over, where the agent also makes the critical decisions.",
   "why": "The user dropped the minor stops for every issue, which made the middle level the normal mode, and never hands over a critical decision, the mistake that costs most to undo (#20).",

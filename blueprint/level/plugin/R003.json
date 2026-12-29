@@ -1,5 +1,5 @@
 {
-  "id": "R003.01",
+  "id": "R003",
   "title": "The rules shipped in the plugin",
   "statement": "The plugin would hold the rules of its own version, and the hooks would print them from there.",
   "why": "One plugin serves every repo on the machine, so a repo pinned to another version would get rules it did not take (the user, workbench-agents/caliper#243).",
