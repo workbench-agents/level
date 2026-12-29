@@ -2,7 +2,8 @@
 
 **Rules for how an AI coding agent works with you: when it decides, when it asks, and how its work is reviewed.**
 
-[![Tests](https://github.com/workbench-agents/level/actions/workflows/tests.yml/badge.svg?branch=main&event=push)](https://github.com/workbench-agents/level/actions/workflows/tests.yml?query=branch%3Amain) [![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fworkbench-agents%2Flevel%2Fbadges%2Fcoverage.json)](https://github.com/workbench-agents/level/actions/workflows/tests.yml?query=branch%3Amain) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/workbench-agents/level/badge)](https://scorecard.dev/viewer/?uri=github.com/workbench-agents/level) [![License](https://img.shields.io/github/license/workbench-agents/level)](LICENSE)
+[![Tests](https://github.com/workbench-agents/level/actions/workflows/tests.yml/badge.svg?branch=main&event=push)](https://github.com/workbench-agents/level/actions/workflows/tests.yml?query=branch%3Amain) [![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fworkbench-agents%2Flevel%2Fbadges%2Fcoverage.json)](https://github.com/workbench-agents/level/actions/workflows/tests.yml?query=branch%3Amain) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/workbench-agents/level/badge)](https://scorecard.dev/viewer/?uri=github.com/workbench-agents/level) [![License](https://img.shields.io/github/license/workbench-agents/level)](LICENSE)<br>
+[![Units](https://github.com/workbench-agents/level/raw/badges/units.svg)](blueprint) [![Spec coverage](https://github.com/workbench-agents/level/raw/badges/spec.svg)](blueprint)
 
 level is a Claude Code plugin that loads one set of working rules into every session, so you don't explain them again each time.
 
