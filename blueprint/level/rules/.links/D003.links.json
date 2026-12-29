@@ -5,16 +5,16 @@
     {
       "file": "plugin/hooks/hooks.json",
       "start": 4,
-      "end": 47,
+      "end": 46,
       "name": "rules loaded on every session start, compact included",
-      "fingerprint": "58a9d20cd1133e99"
+      "fingerprint": "0afac277bfc3c277"
     },
     {
       "file": "plugin/hooks/hooks.json",
       "start": 47,
-      "end": 56,
+      "end": 88,
       "name": "rules loaded at the start of every subagent",
-      "fingerprint": "b348f1f998afb7ad"
+      "fingerprint": "c1e7f62af8b52ad6"
     },
     {
       "file": "plugin/hooks/rules.sh",

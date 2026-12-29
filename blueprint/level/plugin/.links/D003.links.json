@@ -5,9 +5,16 @@
     {
       "file": "plugin/hooks/hooks.json",
       "start": 4,
-      "end": 47,
-      "name": "four hooks, one for each part",
-      "fingerprint": "58a9d20cd1133e99"
+      "end": 46,
+      "name": "four hooks for a session, one for each part",
+      "fingerprint": "0afac277bfc3c277"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 47,
+      "end": 88,
+      "name": "four hooks for a subagent, one for each part",
+      "fingerprint": "c1e7f62af8b52ad6"
     },
     {
       "file": "src/level/rules.py",
