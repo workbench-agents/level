@@ -52,7 +52,7 @@ VERSION_LINE = re.compile(r'^version = "([0-9]+\.[0-9]+\.[0-9]+)"', re.MULTILINE
 
 def find_pin(text: str) -> tuple[re.Match[str] | None, re.Match[str] | None]:
     """The [level] header and its version line, where the plugin's pin.sh reads them. Neither knows TOML, so a header
-    inside a string misleads both; what is read here is only trusted when tomllib reads the same."""
+    inside a string misleads both; a pin is only trusted when tomllib reads the same."""
     if (header := HEADER.search(text)) is None:
         return None, None
     after = TABLE.search(text, header.end())
@@ -80,12 +80,6 @@ def read_pin(root: Path) -> str | None:
         message = f"{path}'s [level] version is not a string."
         raise ValueError(message)
     _, line = find_pin(text)
-    if pin is None and line is not None:
-        message = (
-            f"{path} pins no version of level, but the plugin takes a line inside a string for [level] version. "
-            "Change that string, so that no line of it is [level]."
-        )
-        raise ValueError(message)
     if pin is not None and (line is None or line[1] != pin):
         message = (
             f"{path} sets [level] version in a form the plugin cannot read: write [level] on a line of its own, "

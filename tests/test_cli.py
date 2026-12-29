@@ -32,7 +32,7 @@ def test_an_unknown_command_is_refused_with_the_list(argv: list[str], repo: Path
 
 
 def test_outside_a_git_repo_it_refuses(tmp_path: Path) -> None:
-    assert cli.execute(["repo", "check"], tmp_path)["error"] == "no_git"
+    assert cli.execute(["repo", "setup"], tmp_path)["error"] == "no_git"
 
 
 @pytest.mark.parametrize(
@@ -56,7 +56,7 @@ def test_a_bad_settings_file_is_refused(text: str, repo: Path) -> None:
 
 def test_a_settings_file_that_is_not_text_is_named(repo: Path) -> None:
     (repo / setup.FILE).write_bytes(b"\xff\xfe")
-    reply = cli.execute(["repo", "check"], repo)
+    reply = cli.execute(["rules", "write", "rules"], repo)
     assert reply["error"] == "bad_settings"
     assert f"{setup.FILE} cannot be read" in reply["message"]
 
@@ -99,7 +99,7 @@ def test_setup_changes_only_level_s_pin_in_a_file_other_tools_share(
     (repo / setup.FILE).write_bytes(before.replace("\n", end).encode())
     assert cli.execute(["repo", "setup"], repo)["pinned"] is True
     assert (repo / setup.FILE).read_bytes() == after.replace("\n", end).encode()
-    assert cli.execute(["repo", "check"], repo)["ok"] is True
+    assert setup.read_pin(repo) == cli.version()
 
 
 @pytest.mark.parametrize(
@@ -124,21 +124,20 @@ def test_setup_refuses_to_pin_inside_a_string(repo: Path) -> None:
     (repo / setup.FILE).write_text(NOTE + OTHERS)
     reply = cli.execute(["repo", "setup"], repo)
     assert reply["error"] == "bad_settings"
-    assert "inside a string" in reply["message"]
+    assert "cannot tell where" in reply["message"]
     assert (repo / setup.FILE).read_text() == NOTE + OTHERS
 
 
-def test_check_refuses_to_run_as_another_version_than_the_pin(repo: Path) -> None:
+def test_a_command_refuses_to_run_as_another_version_than_the_pin(repo: Path) -> None:
     (repo / setup.FILE).write_text('[level]\nversion = "9.9.9"\n')
-    for argv in (["repo", "check"], ["rules", "write", "rules"]):
-        reply = cli.execute(argv, repo)
-        assert reply["error"] == "version_mismatch"
-        assert "level--v9.9.9" in reply["hint"]
+    reply = cli.execute(["rules", "write", "rules"], repo)
+    assert reply["error"] == "version_mismatch"
+    assert "level--v9.9.9" in reply["hint"]
     assert not (repo / "rules").exists()
 
 
-@pytest.mark.parametrize("argv", [["repo", "check"], ["rules", "write", "rules"]])
-def test_a_repo_with_no_pin_is_refused(argv: list[str], repo: Path) -> None:
+def test_a_repo_with_no_pin_is_refused(repo: Path) -> None:
+    argv = ["rules", "write", "rules"]
     assert cli.execute(argv, repo)["error"] == "no_pin"
     (repo / setup.FILE).write_text('[caliper]\nversion = "2.0.0"\n')
     assert cli.execute(argv, repo)["error"] == "no_pin"

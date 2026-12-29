@@ -23,7 +23,7 @@ def test_setup_writes_the_pin_and_nothing_else(repo: Path) -> None:
 def test_a_second_setup_changes_nothing(repo: Path) -> None:
     run(repo, "repo", "setup")
     assert run(repo, "repo", "setup")["pinned"] is False
-    assert run(repo, "repo", "check") == {"ok": True, "version": cli.version()}
+    assert setup.read_pin(repo) == cli.version()
 
 
 def test_setup_refuses_when_it_cannot_write_the_pin(repo: Path) -> None:
