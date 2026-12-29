@@ -1,0 +1,36 @@
+{
+  "state": "implemented",
+  "wording": "59e9eb522df4d50f",
+  "anchors": [
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 13,
+      "end": 13,
+      "name": "what level needs, the plugin installed among it",
+      "fingerprint": "bce06e205831ea3b"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 17,
+      "end": 17,
+      "name": "running level repo setup, and reading the rules it pins",
+      "fingerprint": "b482b9d97ca10d0b"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 23,
+      "end": 23,
+      "name": "committing what it wrote",
+      "fingerprint": "93f7aaa0b483c043"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 27,
+      "end": 27,
+      "name": "checking that a new session loads the rules",
+      "fingerprint": "72df00a0a46a5e61"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}
