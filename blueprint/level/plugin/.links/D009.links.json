@@ -4,45 +4,45 @@
   "anchors": [
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 1,
-      "end": 1,
-      "name": "| fail \"$SETTINGS|no version that can be read",
-      "fingerprint": "a8076d3d28d21e02"
-    },
-    {
-      "file": "plugin/hooks/rules.sh",
       "start": 31,
       "end": 35,
       "name": "says so, and why",
-      "fingerprint": "dbbcb0f5033c400f"
+      "fingerprint": "c3ac2cdc149b4b72"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 47,
-      "end": 49,
+      "start": 41,
+      "end": 41,
+      "name": "no version that can be read",
+      "fingerprint": "66a78d51e17dd21e"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 48,
+      "end": 51,
       "name": "level did not print the rules",
-      "fingerprint": "d1d84b5a5ed40234"
+      "fingerprint": "adbf9635ba47e67c"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
       "start": 206,
-      "end": 224,
+      "end": 225,
       "name": "test_a_part_level_does_not_print_is_told_with_the_reason",
-      "fingerprint": "4a16673654400aa9"
+      "fingerprint": "4cb111c2ed746756"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 227,
-      "end": 230,
+      "start": 228,
+      "end": 232,
       "name": "test_with_no_pin_the_first_part_alone_says_so",
-      "fingerprint": "a9c7c311e8c6d3a9"
+      "fingerprint": "6f2cb49bed12d612"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 238,
-      "end": 255,
+      "start": 240,
+      "end": 257,
       "name": "test_a_level_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up",
       "fingerprint": "e6ed80eaf1588655"
     }
