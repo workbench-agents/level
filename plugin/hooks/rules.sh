@@ -26,10 +26,10 @@ say() {
   exit 0
 }
 
-# Says that this part of the rules was not loaded, and why. Only ASCII is kept: a tool's output may not be UTF-8, or
-# may be cut inside a character.
+# fail <what> <why>: says that rules were not loaded. Only ASCII is kept: a tool's output may not be UTF-8, or may be
+# cut inside a character.
 fail() {
-  say "$(printf '%s' "Part $part of level's rules was not loaded into this session: $1 Tell the user." |
+  say "$(printf '%s' "$1 not loaded into this session: $2 Tell the user." |
     tr -d '\000-\010\013-\037\200-\377' | awk -v RS='\001' '{
       gsub(/\\/, "\\\\"); gsub(/"/, "\\\""); gsub(/\t/, "\\t"); gsub(/\n/, "\\n"); print
     }')"
@@ -37,13 +37,15 @@ fail() {
 
 pin=$(pin_of level <"$root/$SETTINGS")
 [ -n "$pin" ] || [ "$part" = 1 ] || exit 0  # the same for every part, so it is told once
-[ -n "$pin" ] || fail "$SETTINGS pins no version of level that the plugin can read; level repo setup writes the pin."
+[ -n "$pin" ] || fail "level's rules were" \
+  "$SETTINGS pins no version of level that the plugin can read; level repo setup writes the pin."
 reply=$(cd "$root" && bounded "$SECONDS_TO_ANSWER" "${LEVEL:-$here/../bin/level}" rules part "$part" 2>&1)
 status=$?
 # level's reply is JSON with a field on each line, so the text is taken as it is, escaped.
 text=$(printf '%s\n' "$reply" | sed -n 's/^  "text": "\(.*\)",\{0,1\}$/\1/p')
 [ -z "$text" ] || say "$text"
-case $reply in *'"text": ""'*) exit 0 ;; esac  # there are fewer parts than hooks
+case $reply in *'"ok": true'*'"text": ""'*) exit 0 ;; esac  # there are fewer parts than hooks
 did="did not print it"
 [ "$status" = 124 ] && did="$did within $SECONDS_TO_ANSWER seconds and was stopped, as on a network that hangs"
-fail "level $pin $did. It printed: $(printf '%s' "${reply:-nothing}" | head -c 1000). A new session tries again. When the error is usage, that version is too old for this plugin: the repo has to move to a newer one."
+# How many parts there are is not known here, so the hook past the last part speaks too.
+fail "Part $part of level's rules, if there is one, was" "level $pin $did. It printed: $(printf '%s' "${reply:-nothing}" | head -c 1000). A new session tries again. When the error is usage, that version is too old for this plugin: the repo has to move to a newer one."

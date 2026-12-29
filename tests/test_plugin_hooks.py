@@ -210,6 +210,7 @@ def test_each_part_is_what_the_pinned_level_prints_run_in_the_repo(repo: Path, t
         ("printf 'bad \\377 byte'", "It printed: bad  byte."),
         ("exit 3", "It printed: nothing."),
         ("""echo '{"ok": true, "text": "on one line"}'""", '"ok": true'),
+        ("""echo 'error: "text": ""'; exit 2""", "It printed: error:"),
     ],
 )
 def test_a_part_level_does_not_print_is_told_with_the_reason(repo: Path, tools: Path, script: str, told: str) -> None:
@@ -218,7 +219,7 @@ def test_a_part_level_does_not_print_is_told_with_the_reason(repo: Path, tools: 
     for part in ("1", "3"):
         text = context(run(RULES, ["SubagentStart", part], repo, env))
         assert text.startswith(
-            f"Part {part} of level's rules was not loaded into this session: level 1.1.0 did not print"
+            f"Part {part} of level's rules, if there is one, was not loaded into this session: level 1.1.0 did"
         )
         assert told in text
         assert text.endswith("Tell the user.")
@@ -226,7 +227,8 @@ def test_a_part_level_does_not_print_is_told_with_the_reason(repo: Path, tools: 
 
 def test_with_no_pin_the_first_part_alone_says_so(repo: Path) -> None:
     (repo / ".workbench.toml").write_text("[level]\n")
-    assert "pins no version of level" in context(run(RULES, ["SessionStart", "1"], repo))
+    text = context(run(RULES, ["SessionStart", "1"], repo))
+    assert text.startswith("level's rules were not loaded into this session: .workbench.toml pins no version of level")
     assert run(RULES, ["SessionStart", "2"], repo) is None
 
 

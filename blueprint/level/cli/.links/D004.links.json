@@ -62,8 +62,8 @@
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 169,
-      "end": 179,
+      "start": 170,
+      "end": 180,
       "name": "the launcher's refusal is JSON, exit 1",
       "fingerprint": "86c9193b21e252a6"
     }

@@ -13,15 +13,15 @@
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 63,
-      "end": 64,
+      "start": 64,
+      "end": 65,
       "name": "test_in_a_repo_without_level_it_says_nothing: with no [level] in .workbench.toml, the hooks print nothing and exit 0",
       "fingerprint": "ef5561c152d2e6ec"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 188,
-      "end": 190,
+      "start": 189,
+      "end": 191,
       "name": "test_a_repo_that_uses_only_other_tools_hears_nothing: with no [level] in .workbench.toml, the hooks print nothing and exit 0",
       "fingerprint": "5d2574166ad2bce2"
     }

@@ -19,9 +19,9 @@
     {
       "file": "plugin/hooks/rules.sh",
       "start": 38,
-      "end": 45,
+      "end": 46,
       "name": "the rules of the version .workbench.toml pins, into the context",
-      "fingerprint": "a48753fd74e5153f"
+      "fingerprint": "fe7d560c6f086bab"
     }
   ],
   "proofs": [

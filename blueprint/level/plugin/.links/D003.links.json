@@ -34,8 +34,8 @@
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 67,
-      "end": 73,
+      "start": 68,
+      "end": 74,
       "name": "as many hooks as level cuts parts",
       "fingerprint": "95e0b600c3628d8e"
     },

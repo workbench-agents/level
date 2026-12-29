@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 41,
-      "end": 45,
+      "start": 42,
+      "end": 46,
       "name": "runs the pinned level through bin/level, and puts the text into the context",
       "fingerprint": "1a8ccab46ea621a3"
     }
@@ -27,8 +27,8 @@
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 238,
-      "end": 255,
+      "start": 240,
+      "end": 257,
       "name": "stopped within the hook's 60 seconds",
       "fingerprint": "e6ed80eaf1588655"
     }

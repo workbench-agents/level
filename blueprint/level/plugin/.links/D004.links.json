@@ -13,15 +13,15 @@
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 141,
-      "end": 166,
+      "start": 142,
+      "end": 167,
       "name": "test_the_launcher_runs_the_pinned_release_by_its_commit: bin/level runs, through uvx, the release .workbench.toml pins",
       "fingerprint": "970fa8f05c9cf0aa"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 231,
-      "end": 233,
+      "start": 235,
+      "end": 237,
       "name": "the hook runs the plugin's own launcher",
       "fingerprint": "eb312967f28fa3af"
     }
