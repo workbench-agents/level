@@ -21,8 +21,10 @@ def test_no_arguments_lists_the_commands() -> None:
         ["repo", "build"],
         ["repo", "check"],
         ["repo", "setup", "--force"],
-        ["rules", "write"],
-        ["rules", "write", "a", "b"],
+        ["rules", "part"],
+        ["rules", "part", "0"],
+        ["rules", "part", "5"],
+        ["rules", "part", "1", "2"],
     ],
 )
 def test_an_unknown_command_is_refused_with_the_list(argv: list[str], repo: Path) -> None:
@@ -57,7 +59,7 @@ def test_a_bad_settings_file_is_refused(text: str, repo: Path) -> None:
 
 def test_a_settings_file_that_is_not_text_is_named(repo: Path) -> None:
     (repo / setup.FILE).write_bytes(b"\xff\xfe")
-    reply = cli.execute(["rules", "write", "rules"], repo)
+    reply = cli.execute(["rules", "part", "1"], repo)
     assert reply["error"] == "bad_settings"
     assert f"{setup.FILE} cannot be read" in reply["message"]
 
@@ -131,14 +133,13 @@ def test_setup_refuses_to_pin_inside_a_string(repo: Path) -> None:
 
 def test_a_command_refuses_to_run_as_another_version_than_the_pin(repo: Path) -> None:
     (repo / setup.FILE).write_text('[level]\nversion = "9.9.9"\n')
-    reply = cli.execute(["rules", "write", "rules"], repo)
+    reply = cli.execute(["rules", "part", "1"], repo)
     assert reply["error"] == "version_mismatch"
     assert "level--v9.9.9" in reply["hint"]
-    assert not (repo / "rules").exists()
 
 
 def test_a_repo_with_no_pin_is_refused(repo: Path) -> None:
-    argv = ["rules", "write", "rules"]
+    argv = ["rules", "part", "1"]
     assert cli.execute(argv, repo)["error"] == "no_pin"
     (repo / setup.FILE).write_text('[caliper]\nversion = "2.0.0"\n')
     assert cli.execute(argv, repo)["error"] == "no_pin"

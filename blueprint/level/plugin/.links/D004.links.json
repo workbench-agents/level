@@ -13,17 +13,17 @@
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 204,
-      "end": 229,
+      "start": 141,
+      "end": 166,
       "name": "test_the_launcher_runs_the_pinned_release_by_its_commit: bin/level runs, through uvx, the release .workbench.toml pins",
-      "fingerprint": "a133c638b3fb1ebd"
+      "fingerprint": "970fa8f05c9cf0aa"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 370,
-      "end": 377,
-      "name": "test_the_hook_runs_the_plugin_s_own_launcher: bin/level runs, through uvx, the release .workbench.toml pins",
-      "fingerprint": "777febd7806ff1ee"
+      "start": 231,
+      "end": 233,
+      "name": "the hook runs the plugin's own launcher",
+      "fingerprint": "eb312967f28fa3af"
     }
   ],
   "references": {}

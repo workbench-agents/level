@@ -14,7 +14,7 @@ Walk the user through these steps in order, one at a time, saying what each does
 
 ## 2. `level repo setup`
 
-It pins its version, `[level] version` in `.workbench.toml` at the repo's root, and writes nothing else. The workbench's tools share that file, and level leaves the other sections as they are. From then on the plugin loads the rules of that version, from a copy it keeps in the user's cache. Run `level rules write <a new temporary folder>` and read what it wrote with the user: these rules will bind every session and subagent in the repo, and win over the agent's usual practice where they disagree.
+It pins its version, `[level] version` in `.workbench.toml` at the repo's root, and writes nothing else. The workbench's tools share that file, and level leaves the other sections as they are. From then on the plugin loads the rules of that version, which level prints. Run `level rules part 1`, then the next numbers up to `parts` in its reply, and read them with the user: these rules will bind every session and subagent in the repo, and win over the agent's usual practice where they disagree.
 
 The repo's own rules stay wherever it keeps them, such as `CLAUDE.md` or `.claude/rules/`.
 

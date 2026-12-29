@@ -3,16 +3,9 @@
   "wording": "88f4c13a2e32a76d",
   "anchors": [
     {
-      "file": "plugin/hooks/check.sh",
-      "start": 12,
-      "end": 12,
-      "name": "no [level]: with no [level] in .workbench.toml, the hooks print nothing and exit 0",
-      "fingerprint": "f3be2c8b6dbf78f1"
-    },
-    {
       "file": "plugin/hooks/rules.sh",
-      "start": 48,
-      "end": 48,
+      "start": 21,
+      "end": 21,
       "name": "no [level]: with no [level] in .workbench.toml, the hooks print nothing and exit 0",
       "fingerprint": "f3be2c8b6dbf78f1"
     }
@@ -20,17 +13,17 @@
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 61,
-      "end": 63,
+      "start": 63,
+      "end": 64,
       "name": "test_in_a_repo_without_level_it_says_nothing: with no [level] in .workbench.toml, the hooks print nothing and exit 0",
-      "fingerprint": "0ad3fea20acf94ba"
+      "fingerprint": "ef5561c152d2e6ec"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 342,
-      "end": 345,
+      "start": 188,
+      "end": 190,
       "name": "test_a_repo_that_uses_only_other_tools_hears_nothing: with no [level] in .workbench.toml, the hooks print nothing and exit 0",
-      "fingerprint": "b459bf01a1800735"
+      "fingerprint": "5d2574166ad2bce2"
     }
   ],
   "references": {}
