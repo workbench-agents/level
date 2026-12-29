@@ -1,26 +1,26 @@
 {
   "state": "implemented",
-  "wording": "5073f0a2efeb146a",
+  "wording": "bc204e48817f8128",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
       "start": 30,
       "end": 30,
-      "name": "U4: normal waits after the summary, hands-off builds",
+      "name": "normal waits after the summary, hands-off builds",
       "fingerprint": "2953455dbd05d43e"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 80,
       "end": 90,
-      "name": "W9: two modes and the table of where each stops",
-      "fingerprint": "c1837a62857f11ee"
+      "name": "two modes and the table of where each stops",
+      "fingerprint": "9d1b5ac47368a7d7"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 97,
       "end": 97,
-      "name": "W9: an act the tool blocks goes to the user",
+      "name": "an act the tool blocks goes to the user",
       "fingerprint": "59f8ffb63e500774"
     }
   ],

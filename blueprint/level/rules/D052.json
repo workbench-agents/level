@@ -1,0 +1,7 @@
+{
+  "id": "D052",
+  "title": "Few stars and unmaintained are judged case by case, with no number",
+  "statement": "The agent does not propose something unmaintained or with few stars unless nothing better exists, and then says so. No number of stars or months decides: the agent judges case by case and shows the user the figures.",
+  "why": "Stars can be bought and a niche tool has few, so a fixed number would refuse good tools and pass bad ones; the user sees the figures and decides anyway.",
+  "of": "D051"
+}

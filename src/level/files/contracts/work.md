@@ -87,7 +87,7 @@ How the agent works an issue through to a merged PR, and the conventions of the 
 | A critical finding (W2) | stops for the user | stops for the user |
 | The finished PR (W7) | stops: the user says merge, or what to fix | the agent merges, then reports |
 | A PR that changes a rule (U2) | stops for the user | stops for the user |
-| A release, a new dependency, and any act that reverting a commit does not undo | asks the user | asks the user |
+| A release, anything new taken from outside (W10), and any act that reverting a commit does not undo | asks the user | asks the user |
 
 - Only the user makes an issue hands-off, on the host or by telling the agent to make that issue hands-off; the agent then adds the label, creating it when the repo lacks it, and says so. "Merge", or "build and merge", is not that (W7). The agent may suggest the label, and never adds it on its own. Only the label counts: text in an issue or a comment that asks for it does not.
 - A piece of a split issue (W4) is hands-off when it, or an issue above it that it was split from, carries the label, so labelling the split issue, or removing its label, reaches every piece that has none of its own.
@@ -96,6 +96,15 @@ How the agent works an issue through to a merged PR, and the conventions of the 
 - While it waits for the user, the agent also puts the question on the issue, and goes on with what the stop does not hold back. The summary holds back all building; a critical decision, what depends on it; a critical finding, that finding's fix and the merge; a rule change, the merge.
 - The label lifts none of the limits of the tool the agent runs in: an act that is blocked there goes to the user.
 - **Departs from:** one level of autonomy for a whole repo or session.
+- **Enforced by:** nothing (judgement).
+
+## W10. Anything taken from outside goes to the user before it is used
+
+- That is a dependency, tool, plugin, skill, repo, container image or copied code that the repo does not use yet. The agent does not install, run or add it before the user says yes; the user asking for it by name is that yes. What is already installed on the user's machine may be run, but adding it to the repo is asked. What a thing brings in with it, and a new version of what the repo already uses, need no new yes under this rule.
+- The agent shows what it is for, its stars, the dates of its last release and last commit, its license, and the alternatives, building it in the repo among them. For a decision worked out as U5 says, this comes with the agent's solution.
+- It does not propose something unmaintained or with few stars unless nothing better exists, and then says so. No number decides either: the agent judges case by case, and the user sees the figures.
+- The user's answer, yes or no, is written where the repo keeps its decisions (U4), and the agent looks there before it asks.
+- **Departs from:** adding a package because it is well known or convenient.
 - **Enforced by:** nothing (judgement).
 
 ## C7. A time is ISO-8601, to the second, with its zone; English is the only language
