@@ -1,5 +1,5 @@
 {
-  "description": "Loads level's rules, at the version the repo pins in .workbench.toml, into every session (on startup, resume, clear, compact and fork) and every subagent, in four slots under Claude Code's cap on a hook's text. Says nothing outside a repo set up with level.",
+  "description": "Loads level's rules, at the version the repo pins in .workbench.toml, into every session (on startup, resume, clear, compact and fork) and every subagent, in four parts under Claude Code's cap on a hook's text. Says nothing outside a repo set up with level.",
   "hooks": {
     "SessionStart": [
       {
@@ -10,8 +10,7 @@
             "command": "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh",
             "args": [
               "SessionStart",
-              "1",
-              "4"
+              "1"
             ],
             "timeout": 60
           },
@@ -20,8 +19,7 @@
             "command": "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh",
             "args": [
               "SessionStart",
-              "2",
-              "4"
+              "2"
             ],
             "timeout": 60
           },
@@ -30,8 +28,7 @@
             "command": "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh",
             "args": [
               "SessionStart",
-              "3",
-              "4"
+              "3"
             ],
             "timeout": 60
           },
@@ -40,7 +37,6 @@
             "command": "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh",
             "args": [
               "SessionStart",
-              "4",
               "4"
             ],
             "timeout": 60
@@ -56,8 +52,7 @@
             "command": "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh",
             "args": [
               "SubagentStart",
-              "1",
-              "4"
+              "1"
             ],
             "timeout": 60
           },
@@ -66,8 +61,7 @@
             "command": "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh",
             "args": [
               "SubagentStart",
-              "2",
-              "4"
+              "2"
             ],
             "timeout": 60
           },
@@ -76,8 +70,7 @@
             "command": "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh",
             "args": [
               "SubagentStart",
-              "3",
-              "4"
+              "3"
             ],
             "timeout": 60
           },
@@ -86,7 +79,6 @@
             "command": "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh",
             "args": [
               "SubagentStart",
-              "4",
               "4"
             ],
             "timeout": 60

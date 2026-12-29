@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "b6db45308d8ed4b2",
+  "wording": "3e68d1a5120e14d4",
   "anchors": [
     {
       "file": "plugin/lib/pin.sh",
@@ -11,36 +11,36 @@
     },
     {
       "file": "src/level/cli.py",
-      "start": 42,
-      "end": 45,
+      "start": 41,
+      "end": 44,
       "name": "at the git repo's root",
       "fingerprint": "abd427656c9d7802"
     },
     {
       "file": "src/level/setup.py",
-      "start": 15,
-      "end": 15,
+      "start": 12,
+      "end": 12,
       "name": "the settings file is .workbench.toml",
       "fingerprint": "9fe27569a73ed85b"
     },
     {
       "file": "src/level/setup.py",
-      "start": 47,
-      "end": 59,
+      "start": 36,
+      "end": 39,
       "name": "the one form of the pin, as the shell reads it",
-      "fingerprint": "6590f1c435fcdc14"
+      "fingerprint": "573ab2e89e49f84b"
     },
     {
       "file": "src/level/setup.py",
-      "start": 62,
-      "end": 95,
+      "start": 51,
+      "end": 78,
       "name": "reads [level] alone, version only, in the one form",
-      "fingerprint": "6e012f44aa2c47bb"
+      "fingerprint": "fd6da95e2a832c6f"
     },
     {
       "file": "src/level/setup.py",
-      "start": 98,
-      "end": 125,
+      "start": 81,
+      "end": 108,
       "name": "writes [level] version alone, in that form",
       "fingerprint": "104192906e443004"
     }
@@ -48,66 +48,52 @@
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 38,
-      "end": 54,
+      "start": 41,
+      "end": 57,
       "name": "another key in [level] is refused",
       "fingerprint": "0390bdf53acac501"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 82,
-      "end": 102,
+      "start": 85,
+      "end": 105,
       "name": "other tools' sections are kept and passed over",
-      "fingerprint": "908b1930d2adc61f"
+      "fingerprint": "3a381623398fb913"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 105,
-      "end": 120,
+      "start": 108,
+      "end": 123,
       "name": "a pin in another form is refused",
       "fingerprint": "b47ebb1593e6a897"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 140,
-      "end": 144,
+      "start": 141,
+      "end": 145,
       "name": "another tool's section alone is no pin",
-      "fingerprint": "aaa31f614cdcb89a"
+      "fingerprint": "6367e5783325ab87"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 147,
-      "end": 151,
+      "start": 148,
+      "end": 152,
       "name": "the file at the repo's root",
       "fingerprint": "fd9b45efe41de518"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 177,
-      "end": 193,
+      "start": 85,
+      "end": 101,
       "name": "shell and Python read the same pin",
       "fingerprint": "65c63b501c2bcb55"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 197,
-      "end": 216,
+      "start": 105,
+      "end": 124,
       "name": "a form the shell does not follow is refused",
       "fingerprint": "091fb8fab4abdfdc"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 219,
-      "end": 225,
-      "name": "a pin only the shell reads is refused",
-      "fingerprint": "bce6e9d5848c4ffe"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 348,
-      "end": 360,
-      "name": "the shell finds level's pin among other sections",
-      "fingerprint": "299bb1de26e938c5"
     }
   ],
   "references": {}

@@ -2,7 +2,7 @@
 
     level                 lists the commands and the version
     level repo setup      pins this version in .workbench.toml
-    level rules write     writes the rules into a new folder, for the plugin's hooks to load them from
+    level rules part      replies with one part of the rules, for the plugin's hooks and to read
 
 level acts on the git repo it is run in, at its root. When .workbench.toml pins `[level] version`, every command but
 `repo setup` refuses to run as another version. Prints one JSON object: {"ok": true, ...} or {"ok": false, "error",
@@ -17,9 +17,9 @@ from importlib.metadata import version as installed_version
 from pathlib import Path
 from typing import Any
 
-from level import setup
+from level import rules, setup
 
-COMMANDS = ["level repo setup", "level rules write <folder>"]
+COMMANDS = ["level repo setup", "level rules part <number>"]
 
 
 def version() -> str:
@@ -76,11 +76,11 @@ def execute(argv: list[str], cwd: Path) -> dict[str, Any]:
         case ["repo", "setup"]:
             root = pinned_root(cwd, any_version=True)
             return root if isinstance(root, dict) else setup.setup(root, version())
-        case ["rules", "write", folder]:
+        case ["rules", "part", number] if number in map(str, range(1, rules.PARTS + 1)):
             root = pinned_root(cwd)
-            return root if isinstance(root, dict) else setup.write_rules(cwd / folder, version())
-        case ["rules", "write", *_]:
-            return usage("level rules write takes one folder.")
+            return root if isinstance(root, dict) else rules.part(int(number), version())
+        case ["rules", "part", *_]:
+            return usage(f"level rules part takes a number from 1 to {rules.PARTS}.")
         case ["repo", "setup", *rest]:
             return usage(f"Unknown arguments: {rest}.")
         case _:

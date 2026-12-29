@@ -18,22 +18,22 @@
     },
     {
       "file": "src/level/cli.py",
-      "start": 30,
-      "end": 34,
+      "start": 29,
+      "end": 33,
       "name": "an unknown command is a refusal too",
       "fingerprint": "73923414c7c4d503"
     },
     {
       "file": "src/level/cli.py",
-      "start": 93,
-      "end": 99,
+      "start": 90,
+      "end": 96,
       "name": "main prints one JSON object, exit 0 or 1, a crash as internal",
       "fingerprint": "bc4cb9f3831b5e00"
     },
     {
       "file": "src/level/setup.py",
-      "start": 19,
-      "end": 20,
+      "start": 16,
+      "end": 17,
       "name": "the refusal envelope: ok, error, message, hint",
       "fingerprint": "3775a1a44564e6f6"
     }
@@ -42,28 +42,28 @@
     {
       "file": "tests/test_cli.py",
       "start": 16,
-      "end": 31,
+      "end": 34,
       "name": "unknown commands are refused in the envelope",
-      "fingerprint": "05bd679805128ec7"
+      "fingerprint": "3e1cb57628ed6eda"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 163,
-      "end": 168,
+      "start": 164,
+      "end": 169,
       "name": "one JSON object, exit status by ok",
       "fingerprint": "d8fcc53fc12644bc"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 171,
-      "end": 181,
+      "start": 172,
+      "end": 182,
       "name": "a crash is a refusal, not a traceback",
       "fingerprint": "cd0e1686eb0aefa9"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 271,
-      "end": 281,
+      "start": 170,
+      "end": 180,
       "name": "the launcher's refusal is JSON, exit 1",
       "fingerprint": "86c9193b21e252a6"
     }

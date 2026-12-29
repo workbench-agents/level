@@ -48,8 +48,8 @@
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 271,
-      "end": 281,
+      "start": 170,
+      "end": 180,
       "name": "test_the_launcher_refuses_without_uv: it needs git and uv",
       "fingerprint": "86c9193b21e252a6"
     }

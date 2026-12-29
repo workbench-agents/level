@@ -1,7 +1,7 @@
 {
   "id": "D007.01",
-  "title": "level rules write puts the pinned rules in a new folder",
-  "statement": "rules write <folder> writes the index and the rules files, as shipped, beside their place and renames them in, so a reader never sees half. It leaves a complete folder, writes again one whose files are not all as shipped, and refuses one with other files. Delegated (U4).",
-  "why": "The plugin's hooks need the text as files and run at the same time; and every command still replies with one JSON object.",
+  "title": "level rules part prints one part of the pinned rules",
+  "statement": "level rules part <number> replies with one part of the index and the files it imports, cut where a rule starts, and with an empty text past the last part. Like every command but repo setup, it runs as the pinned version alone. Delegated (U4).",
+  "why": "Claude Code caps a hook's text, so each hook asks for its part. The version that has the rules also cuts them, and its tests check that they fit (#101).",
   "topic": "interface"
 }

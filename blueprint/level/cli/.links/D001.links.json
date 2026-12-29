@@ -4,22 +4,22 @@
   "anchors": [
     {
       "file": "src/level/setup.py",
-      "start": 92,
-      "end": 119,
+      "start": 81,
+      "end": 108,
       "name": "with_pin sets [level] version and keeps every other byte",
       "fingerprint": "104192906e443004"
     },
     {
       "file": "src/level/setup.py",
-      "start": 123,
-      "end": 132,
+      "start": 112,
+      "end": 121,
       "name": "setup writes only .workbench.toml, and only when the pin differs",
       "fingerprint": "8fb4aae7f6658e3d"
     },
     {
       "file": "src/level/setup.py",
-      "start": 134,
-      "end": 135,
+      "start": 123,
+      "end": 124,
       "name": "a moved pin's reply links the comparison of the two versions",
       "fingerprint": "1b7c322f5db34c7c"
     }
@@ -27,29 +27,29 @@
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 82,
-      "end": 102,
+      "start": 85,
+      "end": 105,
       "name": "only level's pin changes, byte for byte, CRLF too",
       "fingerprint": "3a381623398fb913"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 183,
-      "end": 189,
+      "start": 185,
+      "end": 191,
       "name": "a moved pin links the comparison",
       "fingerprint": "c0d6857726a7071c"
     },
     {
       "file": "tests/test_setup.py",
-      "start": 16,
-      "end": 20,
+      "start": 14,
+      "end": 18,
       "name": "setup writes the pin and no other file",
       "fingerprint": "5a3e211eb4e7e805"
     },
     {
       "file": "tests/test_setup.py",
-      "start": 23,
-      "end": 26,
+      "start": 21,
+      "end": 24,
       "name": "a pin already in place is not rewritten",
       "fingerprint": "28539ee09212bdf6"
     }

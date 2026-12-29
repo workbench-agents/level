@@ -1,50 +1,50 @@
 {
   "state": "implemented",
-  "wording": "97f19ca6eef34506",
+  "wording": "3da67701cef313a5",
   "anchors": [
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 35,
-      "end": 38,
-      "name": "not_loaded: when the version cannot be fetched, the first slot says the rules bind nothing, why, and to tell the user",
-      "fingerprint": "55e4636067fafe31"
+      "start": 31,
+      "end": 35,
+      "name": "says so, and why",
+      "fingerprint": "c3ac2cdc149b4b72"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 36,
-      "end": 37,
-      "name": "only slot 1 speaks: the other slots stay silent",
-      "fingerprint": "d0d00995a02057a1"
+      "start": 41,
+      "end": 41,
+      "name": "no version that can be read",
+      "fingerprint": "66a78d51e17dd21e"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 50,
-      "end": 50,
-      "name": "no readable pin: and when [level] pins no version that can be read",
-      "fingerprint": "4029d275d42ee97b"
-    },
-    {
-      "file": "plugin/hooks/rules.sh",
-      "start": 62,
-      "end": 68,
-      "name": "why the fetch failed: when the version cannot be fetched, the first slot says the rules bind nothing, why, and to tell the user",
-      "fingerprint": "26831a9feabd472c"
+      "start": 48,
+      "end": 51,
+      "name": "level did not print the rules",
+      "fingerprint": "adbf9635ba47e67c"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 363,
-      "end": 379,
-      "name": "test_the_first_slot_alone_says_when_the_rules_cannot_be_loaded: when the version cannot be fetched, the first slot says the rules bind nothing, why, and to tell the user; test_the_first_slot_alone_says_when_the_rules_cannot_be_loaded: and when [level] pins no version that can be read; test_the_first_slot_alone_says_when_the_rules_cannot_be_loaded: the other slots stay silent",
-      "fingerprint": "42081f1b71e18e0f"
+      "start": 206,
+      "end": 225,
+      "name": "test_a_part_level_does_not_print_is_told_with_the_reason",
+      "fingerprint": "4cb111c2ed746756"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 534,
-      "end": 554,
-      "name": "test_a_launcher_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: when the version cannot be fetched, the first slot says the rules bind nothing, why, and to tell the user",
-      "fingerprint": "5291b70b9a446f40"
+      "start": 228,
+      "end": 232,
+      "name": "test_with_no_pin_the_first_part_alone_says_so",
+      "fingerprint": "6f2cb49bed12d612"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 240,
+      "end": 257,
+      "name": "test_a_level_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up",
+      "fingerprint": "e6ed80eaf1588655"
     }
   ],
   "references": {}

@@ -1,14 +1,11 @@
-"""`level repo setup` and `level rules write` (blueprint/level/cli).
+"""`level repo setup` (blueprint/level/cli).
 
-level ships, under level/files, its rules and their index. A repo holds only the pin, [level] version in
-.workbench.toml, which the workbench's tools share: level reads and writes its own section and ignores the rest. The
-plugin's hooks have `rules write` put the pinned version's rules in the user's cache and load them from there.
+A repo holds only the pin, [level] version in .workbench.toml, which the workbench's tools share: level reads and writes
+its own section and ignores the rest.
 """
 
 import re
-import tempfile
 import tomllib
-from importlib.resources import files
 from pathlib import Path
 from typing import Any
 
@@ -23,14 +20,6 @@ def refusal(error: str, message: str, hint: str) -> dict[str, Any]:
 def source(version: str) -> str:
     """What `uvx --from` takes to run this version of level."""
     return f"git+{REPO_URL}@level--v{version}"
-
-
-def shipped() -> dict[str, str]:
-    """The index and the rules files it names, by their path in the folder `rules write` makes."""
-    root = files("level").joinpath("files")
-    index = {"CONTRACTS.md": root.joinpath("CONTRACTS.md").read_text(encoding="utf-8")}
-    rules = sorted(root.joinpath("contracts").iterdir(), key=lambda e: e.name)
-    return index | {f"contracts/{entry.name}": entry.read_text(encoding="utf-8") for entry in rules}
 
 
 def read_text(path: Path) -> str:
@@ -134,56 +123,3 @@ def setup(root: Path, version: str) -> dict[str, Any]:
     if before not in {None, version}:
         reply["changes"] = f"{REPO_URL}/compare/level--v{before}...level--v{version}"
     return reply
-
-
-def swap_in(folder: Path, rules: dict[str, str]) -> None:
-    """Fills a folder beside this one and puts it in its place."""
-    folder.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=folder.parent, prefix=f".{folder.name}.") as made:
-        new = Path(made) / "new"
-        for name, text in rules.items():
-            path = new / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text, encoding="utf-8")
-        if folder.exists():
-            folder.rename(Path(made) / "old")
-        new.rename(folder)
-
-
-def holds(path: Path, text: str) -> bool:
-    try:
-        return path.read_bytes() == text.encode("utf-8")
-    except OSError:  # it is missing, or cannot be read
-        return False
-
-
-def write_rules(folder: Path, version: str) -> dict[str, Any]:
-    """Writes the rules into a folder that is not there yet, or whose files are not all as shipped, as when one was
-    emptied. It is filled beside its place and then renamed, so hooks that run at the same time never read half of it;
-    the first one wins, and the others find it there. A folder with other files in it is not level's, and is
-    refused."""
-    reply = {"ok": True, "version": version, "folder": str(folder)}
-    rules = shipped()
-
-    def complete() -> bool:
-        return all(holds(folder / name, text) for name, text in rules.items())
-
-    if complete():
-        return {**reply, "written": False}
-    if folder.is_file() or {p.relative_to(folder).as_posix() for p in folder.rglob("*")} - {*rules, "contracts"}:
-        return refusal(
-            "not_a_folder",
-            f"{folder} holds files that are not level's rules, or is not a folder.",
-            "Name a folder that is not there yet.",
-        )
-    try:
-        swap_in(folder, rules)
-    except OSError as e:
-        if complete():
-            return {**reply, "written": False}
-        return refusal(
-            "not_writable",
-            f"The rules could not be written to {folder}: {e}.",
-            "Make its parent folder writable, or point XDG_CACHE_HOME at a folder that is.",
-        )
-    return {**reply, "written": True}

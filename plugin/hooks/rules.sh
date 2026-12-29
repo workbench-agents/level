@@ -1,123 +1,51 @@
 #!/bin/sh
-# level's rules, loaded into the agent's context in slots (blueprint/level/plugin D003).
+# level's rules, those of the version the repo pins in .workbench.toml, put into the agent's context
+# (blueprint/level/plugin D001, D003).
 #
-#   rules.sh <event> <slot> <slots>
+#   rules.sh <event> <part>
 #
-# Claude Code cuts one hook's text at about 10,000 characters, so the rules go out in parts: each hook entry runs this
-# script with its own slot number, and slot k prints part k of the expanded rules, cut at a rule's boundary (a line
-# starting "## ") and under BUDGET bytes. The parts arrive in no fixed order; the rules do not depend on order. When
-# there are more parts than slots, the last slot says which were not loaded.
-#
-# The rules are those of the version the repo pins in .workbench.toml, [level] version, kept in the user's cache, a folder
-# for each version, so only the first session on a version fetches anything (blueprint/level/plugin D007). The index's
-# "@<path>" lines are replaced by the files they name. In a repo that does not use level it prints nothing.
-# When the rules cannot be loaded, the first slot says so and the others are silent. Fetching them is given
-# FETCH_SECONDS, less than the 60 hooks.json gives the hook, and a fetch that fails is not tried again by any session or
-# subagent for a few minutes (lib/failed.sh), which are told why meanwhile (D010).
-# It needs only sh, git and awk once the version is in the cache.
+# Claude Code cuts one hook's text at about 10,000 characters, so the rules go out in parts, a hook for each. The
+# pinned level prints them (`level rules part`), so they always match the pin; uv keeps a version it has fetched,
+# and only the first run of one takes the network. A part that cannot be loaded is told to the
+# session by its own hook. In a repo that does not use level, it prints nothing.
 export LC_ALL=C
-INDEX=CONTRACTS.md
-NAME="level's rules"
-BUDGET=9000
-FETCH_SECONDS=45
+SECONDS_TO_ANSWER=45  # less than the 60 hooks.json gives the hook, after which Claude Code stops it and says nothing
 
-event=$1 slot=$2 slots=$3
+event=$1 part=$2
 cat >/dev/null  # the hook's input, not needed
 
-dir=${CLAUDE_PROJECT_DIR:-$(pwd)}
-root=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || exit 0
 here=$(dirname -- "$0")
 . "$here/../lib/pin.sh"
-. "$here/../lib/failed.sh"
 . "$here/../lib/bounded.sh"
-. "$here/../lib/reply.sh"
+root=$(git -C "${CLAUDE_PROJECT_DIR:-$(pwd)}" rev-parse --show-toplevel 2>/dev/null) || exit 0
+[ -f "$root/$SETTINGS" ] && has_section level <"$root/$SETTINGS" || exit 0
 
-not_loaded() {
-  [ "$slot" = 1 ] && say "$event" "level's rules were not loaded in this repo, so none of them bind this session. Tell the user, and show them why: $1"
+# say <text>: what the hook puts into the context; the text is already escaped as JSON.
+say() {
+  printf '{"hookSpecificOutput": {"hookEventName": "%s", "additionalContext": "%s"}}\n' "$event" "$1"
   exit 0
 }
 
-# The index in $base can be read, every file it names is there, and none is empty: a cache some cleaner went through, or
-# a full disk left empty, is written again. A file cut short but not empty is not noticed here; only the writer compares
-# texts.
-complete() {
-  [ -f "$base/$INDEX" ] && [ -r "$base/$INDEX" ] && [ -s "$base/$INDEX" ] || return 1
-  for path in $(sed -n 's/^@//p' "$base/$INDEX"); do [ -f "$base/$path" ] && [ -s "$base/$path" ] || return 1; done
+# fail <what> <why>: says that rules were not loaded. Only ASCII is kept: a tool's output may not be UTF-8, or may be
+# cut inside a character.
+fail() {
+  say "$(printf '%s' "$1 not loaded into this session: $2 Tell the user." |
+    tr -d '\000-\010\013-\037\200-\377' | awk -v RS='\001' '{
+      gsub(/\\/, "\\\\"); gsub(/"/, "\\\""); gsub(/\t/, "\\t"); gsub(/\n/, "\\n"); print
+    }')"
 }
 
-[ -f "$root/$SETTINGS" ] && has_section level <"$root/$SETTINGS" || exit 0
 pin=$(pin_of level <"$root/$SETTINGS")
-[ -n "$pin" ] || not_loaded "$SETTINGS pins no version of level that the plugin can read: it needs a line version = \"<x.y.z>\" in its [level] table."
-base=$(cache_dir level)/rules/level--v$pin
-failed=$(failed_file "$pin")  # why the last fetch failed
-if complete; then
-  [ ! -f "$failed" ] || rm -f "$failed"
-else
-  if ! failed_lately "$pin"; then
-    reply=$(cd "$root" && bounded "$FETCH_SECONDS" "${LEVEL:-$here/../bin/level}" rules write "$base" 2>&1)
-    status=$?
-    if complete; then
-      rm -f "$failed"
-    else
-      did="did not write them into $base"
-      [ "$status" = 124 ] && did="$did within $FETCH_SECONDS seconds and was stopped, as on a network that hangs"
-      why="at $(date -u +%Y-%m-%dT%H:%M:%SZ), level $pin $did. It printed: $(printf '%s' "${reply:-nothing}" | head -c 3000)."
-      # Only a failed fetch is remembered. Without uv nothing was fetched, and a refusal of level's own, such as
-      # bad_settings, is about this repo, while the file is read in every repo on the version.
-      command -v uvx >/dev/null 2>&1 || not_loaded "$why"
-      case $reply in *'"error": "environment"'*) ;; *'"ok": false'*) not_loaded "$why" ;; esac
-      # The slots run side by side, and one that fetched may be about to finish: its files serve them all. Each writes
-      # a file of its own and moves it into place, so none reads half a reason.
-      sleep 2
-      if complete; then
-        rm -f "$failed"
-      else
-        { mkdir -p "$(dirname -- "$failed")" && printf '%s\n%s\n' "$(date +%s)" "$why" >"$failed.$$" && mv -f "$failed.$$" "$failed"; } 2>/dev/null ||
-          not_loaded "$why"
-      fi
-    fi
-  fi
-  complete || not_loaded "$(sed 1d "$failed") It is not tried again for $RETRY_MINUTES minutes from then; to try sooner, delete $failed and $base and start a session."
-fi
-
-# The index, with each "@<path>" line replaced by that file, or by a line that says it could not be read. Carriage returns and
-# control characters other than tab and newline are dropped, so the text is always valid JSON once escaped.
-expand() {
-  while IFS= read -r line || [ -n "$line" ]; do
-    case $line in
-      @*)
-        if [ -r "$base/${line#@}" ]; then cat "$base/${line#@}" && echo
-        else echo "(level: ${line#@}, named in $INDEX, could not be read and was not loaded.)"; fi ;;
-      *) printf '%s\n' "$line" ;;
-    esac
-  done <"$base/$INDEX" | tr -d '\000-\010\013-\037'
-}
-
-expand | awk -v want="$slot" -v slots="$slots" -v budget="$BUDGET" -v event="$event" -v name="$NAME" -v idx="$base/$INDEX" '
-  function flush() { if (cur != "") { parts[++n] = cur; cur = "" } }
-  function add(block,   room) {
-    # A rule goes whole into the next part when it fits one; a rule larger than a part fills parts as it goes.
-    if (cur != "" && length(cur) + length(block) > budget && length(block) <= budget) flush()
-    while (length(cur) + length(block) > budget) {
-      room = budget - length(cur)
-      # Never cut inside a UTF-8 character: back off while the next byte continues one.
-      while (room > 1 && substr(block, room + 1, 1) >= "\200" && substr(block, room + 1, 1) < "\300") room--
-      parts[++n] = cur substr(block, 1, room); cur = ""; block = substr(block, room + 1)
-    }
-    cur = cur block
-  }
-  function json(s) {
-    gsub(/\\/, "\\\\", s); gsub(/"/, "\\\"", s); gsub(/\t/, "\\t", s); gsub(/\n/, "\\n", s)
-    return s
-  }
-  /^## / { add(block); block = "" }
-  { block = block $0 "\n" }
-  END {
-    add(block); flush()
-    if (want > n) exit 0
-    text = name ", part " want " of " n ":\n\n" parts[want]
-    if (want == slots && n > slots)
-      text = text "\nParts " (slots + 1) " to " n " of " name " did not fit the hook slots: read " idx " and the files it names."
-    printf "{\"hookSpecificOutput\": {\"hookEventName\": \"%s\", \"additionalContext\": \"%s\"}}\n", event, json(text)
-  }
-'
+[ -n "$pin" ] || [ "$part" = 1 ] || exit 0  # the same for every part, so it is told once
+[ -n "$pin" ] || fail "level's rules were" \
+  "$SETTINGS pins no version of level that the plugin can read; level repo setup writes the pin."
+reply=$(cd "$root" && bounded "$SECONDS_TO_ANSWER" "${LEVEL:-$here/../bin/level}" rules part "$part" 2>&1)
+status=$?
+# level's reply is JSON with a field on each line, so the text is taken as it is, escaped.
+text=$(printf '%s\n' "$reply" | sed -n 's/^  "text": "\(.*\)",\{0,1\}$/\1/p')
+[ -z "$text" ] || say "$text"
+case $reply in *'"ok": true'*'"text": ""'*) exit 0 ;; esac  # there are fewer parts than hooks
+did="did not print it"
+[ "$status" = 124 ] && did="$did within $SECONDS_TO_ANSWER seconds and was stopped, as on a network that hangs"
+# How many parts there are is not known here, so the hook past the last part speaks too.
+fail "Part $part of level's rules, if there is one, was" "level $pin $did. It printed: $(printf '%s' "${reply:-nothing}" | head -c 1000). A new session tries again. When the error is usage, that version is too old for this plugin: the repo has to move to a newer one."
