@@ -27,31 +27,31 @@
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 63,
-      "end": 64,
+      "start": 64,
+      "end": 65,
       "name": "a repo without level hears nothing",
       "fingerprint": "ef5561c152d2e6ec"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 67,
-      "end": 73,
+      "start": 68,
+      "end": 74,
       "name": "sessions (compact too) and subagents get every part",
       "fingerprint": "95e0b600c3628d8e"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 188,
-      "end": 190,
+      "start": 189,
+      "end": 191,
       "name": "a repo with only other tools hears nothing",
       "fingerprint": "5d2574166ad2bce2"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 193,
-      "end": 202,
+      "start": 194,
+      "end": 203,
       "name": "the pinned rules load into a session",
-      "fingerprint": "2cc1a5abd51c54b2"
+      "fingerprint": "2ac6960d834412f1"
     },
     {
       "file": "tests/test_setup.py",

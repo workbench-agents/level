@@ -18,26 +18,26 @@
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 39,
+      "start": 38,
       "end": 45,
       "name": "the rules of the version .workbench.toml pins, into the context",
-      "fingerprint": "bffcae24f387e117"
+      "fingerprint": "a48753fd74e5153f"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 67,
-      "end": 73,
+      "start": 68,
+      "end": 74,
       "name": "a hook for each part, for sessions and subagents",
       "fingerprint": "95e0b600c3628d8e"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 193,
-      "end": 202,
+      "start": 194,
+      "end": 203,
       "name": "what the pinned level prints is what the context gets",
-      "fingerprint": "2cc1a5abd51c54b2"
+      "fingerprint": "2ac6960d834412f1"
     }
   ],
   "references": {}

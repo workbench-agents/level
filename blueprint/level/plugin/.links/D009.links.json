@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "cff57a8f09ef8f08",
+  "wording": "3da67701cef313a5",
   "anchors": [
     {
       "file": "plugin/hooks/rules.sh",
@@ -12,37 +12,37 @@
     {
       "file": "plugin/hooks/rules.sh",
       "start": 31,
-      "end": 36,
-      "name": "the first part's hook alone says so, and why",
-      "fingerprint": "a4bfa9f14cf7fcaa"
+      "end": 35,
+      "name": "says so, and why",
+      "fingerprint": "dbbcb0f5033c400f"
     },
     {
       "file": "plugin/hooks/rules.sh",
       "start": 47,
       "end": 49,
       "name": "level did not print the rules",
-      "fingerprint": "0a68b4a113f1bca8"
+      "fingerprint": "d1d84b5a5ed40234"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 205,
-      "end": 222,
-      "name": "test_when_level_does_not_print_them_the_first_part_alone_says_why",
-      "fingerprint": "0875ec5bb2b7bbff"
+      "start": 206,
+      "end": 224,
+      "name": "test_a_part_level_does_not_print_is_told_with_the_reason",
+      "fingerprint": "4a16673654400aa9"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 225,
-      "end": 228,
+      "start": 227,
+      "end": 230,
       "name": "test_with_no_pin_the_first_part_alone_says_so",
       "fingerprint": "a9c7c311e8c6d3a9"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 236,
-      "end": 253,
+      "start": 238,
+      "end": 255,
       "name": "test_a_level_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up",
       "fingerprint": "e6ed80eaf1588655"
     }

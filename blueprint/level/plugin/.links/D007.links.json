@@ -20,15 +20,15 @@
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 193,
-      "end": 202,
+      "start": 194,
+      "end": 203,
       "name": "each start runs level, and keeps nothing",
-      "fingerprint": "2cc1a5abd51c54b2"
+      "fingerprint": "2ac6960d834412f1"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 236,
-      "end": 253,
+      "start": 238,
+      "end": 255,
       "name": "stopped within the hook's 60 seconds",
       "fingerprint": "e6ed80eaf1588655"
     }

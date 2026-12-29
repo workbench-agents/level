@@ -12,15 +12,16 @@ from typing import Any
 import pytest
 
 from level import rules as level_rules
-from level import setup
+from level import cli, setup
 
-# Prints the rules as this version ships them, as `level rules part` does in a repo that pins it.
+# This version of level, as uvx runs it, with a warning of uv's on standard error.
 LEVEL = f"""#!{sys.executable}
-import json, os, sys
-from level import rules
+import os, sys
+from level import cli
 with open(os.environ["LOG"], "a") as log:
     print(os.getcwd(), *sys.argv[1:], file=log)
-print(json.dumps(rules.part(int(sys.argv[3]), "1.1.0"), indent=2))
+print('warning: a "quoted" \\\\ path', file=sys.stderr, flush=True)
+sys.exit(cli.main())
 """
 
 PLUGIN = Path(__file__).resolve().parent.parent / "plugin"
@@ -192,11 +193,11 @@ def test_a_repo_that_uses_only_other_tools_hears_nothing(repo: Path) -> None:
 
 @pytest.mark.parametrize("event", ["SessionStart", "SubagentStart"])
 def test_each_part_is_what_the_pinned_level_prints_run_in_the_repo(repo: Path, tools: Path, event: str) -> None:
-    (repo / ".workbench.toml").write_text('[caliper]\nversion = "2.0.0"\n[level]\nversion = "1.1.0"\n')
+    (repo / ".workbench.toml").write_text(f'[caliper]\nversion = "2.0.0"\n[level]\nversion = "{cli.version()}"\n')
     env = level(tools)
     for number in range(1, level_rules.PARTS + 1):
         reply = run(RULES, [event, str(number)], repo, env)
-        text = level_rules.part(number, "1.1.0")["text"]
+        text = level_rules.part(number, cli.version())["text"]
         assert reply == ({"hookSpecificOutput": {"hookEventName": event, "additionalContext": text}} if text else None)
     calls = (tools / "log").read_text().splitlines()
     assert calls == [f"{repo.resolve()} rules part {k}" for k in range(1, level_rules.PARTS + 1)]
@@ -208,18 +209,19 @@ def test_each_part_is_what_the_pinned_level_prints_run_in_the_repo(repo: Path, t
         ("""echo '{"ok": false, "error": "usage", "message": "no\\tpart"}'; exit 1""", '"error": "usage"'),
         ("printf 'bad \\377 byte'", "It printed: bad  byte."),
         ("exit 3", "It printed: nothing."),
+        ("""echo '{"ok": true, "text": "on one line"}'""", '"ok": true'),
     ],
 )
-def test_when_level_does_not_print_them_the_first_part_alone_says_why(
-    repo: Path, tools: Path, script: str, told: str
-) -> None:
+def test_a_part_level_does_not_print_is_told_with_the_reason(repo: Path, tools: Path, script: str, told: str) -> None:
     (repo / ".workbench.toml").write_text('[level]\nversion = "1.1.0"\n')
     env = level(tools, f"#!/bin/sh\n{script}\n")
-    text = context(run(RULES, ["SubagentStart", "1"], repo, env))
-    assert text.startswith("level's rules were not loaded into this session, so none of them bind it: level 1.1.0 did")
-    assert told in text
-    assert text.endswith("Tell the user.")
-    assert run(RULES, ["SubagentStart", "2"], repo, env) is None
+    for part in ("1", "3"):
+        text = context(run(RULES, ["SubagentStart", part], repo, env))
+        assert text.startswith(
+            f"Part {part} of level's rules was not loaded into this session: level 1.1.0 did not print"
+        )
+        assert told in text
+        assert text.endswith("Tell the user.")
 
 
 def test_with_no_pin_the_first_part_alone_says_so(repo: Path) -> None:
