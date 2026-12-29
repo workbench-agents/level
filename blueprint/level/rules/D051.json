@@ -1,0 +1,8 @@
+{
+  "id": "D051",
+  "title": "Anything taken from outside goes to the user before it is used (W10)",
+  "statement": "A dependency, tool, plugin, skill, repo, image or copied code new to the repo waits for the user's yes. The agent shows its purpose, stars, last release and commit, license and the alternatives, and writes the answer down. What it brings with it and new versions need no new yes.",
+  "why": "The user does not want to build on unmaintained repos or ones with few stars, and triages each before it is used (#115). Leaving out new versions and what comes along is delegated (U4): asking for each would stop every Dependabot PR.",
+  "topic": "flow",
+  "section": "issues-and-prs"
+}

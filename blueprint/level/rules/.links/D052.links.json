@@ -1,0 +1,15 @@
+{
+  "state": "implemented",
+  "wording": "48cde1ec75d3a309",
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 105,
+      "end": 105,
+      "name": "nothing unmaintained or with few stars unless nothing better exists; judged case by case, no number, figures shown",
+      "fingerprint": "08a5934986bb2c74"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}
