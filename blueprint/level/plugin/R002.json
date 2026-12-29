@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "The rules kept in the user's cache",
   "statement": "The first session on a version would have level write its rules into a folder in the user's cache, and every hook would read them there, with no Python to start.",
   "why": "It was so until #101. It took a repair of damaged copies, a note of failed fetches and a race between hooks, to save a start of under a second; uv keeps the version already.",

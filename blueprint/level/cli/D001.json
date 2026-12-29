@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "level repo setup pins its version in a repo and writes nothing else",
   "statement": "repo setup sets [level] version in .workbench.toml, changing no other byte of it. When the pin moves, its reply links the comparison of the two versions.",
   "why": "The using repos are to be free of copies: the version in the toml is enough (the user's decision, #32). The link stands in for the diff of the rules a pin's PR no longer shows. The link is delegated (U4).",

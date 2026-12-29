@@ -1,5 +1,5 @@
 {
-  "id": "D021.01",
+  "id": "D021",
   "title": "An ask that grows during design is placed by the agent, which says where",
   "statement": "When a decision adds what the test of done misses, the agent says so and places it: a separate issue if the ask is whole without it, sub-issues if it belongs and passes the marks, or this issue, its test of done edited. The user can move it. Dropping part of the ask is the user's decision.",
   "why": "The user wants no stop for it (#20). Saying it keeps the ask from growing silently. That weakening the ask stays with the user is delegated (U4): it would let the agent call less work done.",

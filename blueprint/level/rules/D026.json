@@ -1,5 +1,5 @@
 {
-  "id": "D026.01",
+  "id": "D026",
   "title": "The decisions are shown as a summary before building",
   "statement": "Before building, the agent shows the settled critical decisions, a line each, and lists the delegated ones: problem, solution, why and an impact of high, medium or low, high first. It waits for the user on a normal issue and not on a hands-off one. With no decision, it says so and builds.",
   "why": "The list keeps a delegated decision from being a silent one, and is where the user checks the sorting (U4). The user never wants it skipped; waiting for it would stop every hands-off issue at least once (#20).",

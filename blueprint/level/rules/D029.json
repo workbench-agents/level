@@ -1,5 +1,5 @@
 {
-  "id": "D029.01",
+  "id": "D029",
   "title": "During implementation a critical decision stops what depends on it",
   "statement": "A critical decision that comes up while building goes to the user, not to a subagent, and stops all that depends on it. A delegated one is added to the list and named when the work is reported.",
   "why": "A design question handed to a subagent or decided silently mid-build is the kind U4 exists to surface.",

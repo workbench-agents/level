@@ -1,5 +1,5 @@
 {
-  "id": "D009.01",
+  "id": "D009",
   "title": "A session is told when the rules cannot be loaded",
   "statement": "When [level] pins no version that can be read, the first part's hook says so. When the pinned level does not print a part, as when it is too old to know the command or its first download hangs, that part's hook says so, with level's reply. Each has the agent tell the user. Delegated (U4).",
   "why": "With no copy in the repo, the first session on a version needs network access; without the notice the rules would be missing and no one would know.",
