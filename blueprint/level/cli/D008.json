@@ -1,0 +1,7 @@
+{
+  "id": "D008",
+  "title": "level with no arguments, or with --help, lists its commands",
+  "statement": "level with no arguments lists every command, and its version. --help as the last argument lists those that start with the noun and the verb before it, in any folder, and runs nothing. An unknown command is refused with the whole list. Delegated (U4).",
+  "why": "--help is the first thing an agent or a person tries on a command they do not know; an error there reads as a broken tool (#121). caliper answers the same way.",
+  "topic": "interface"
+}

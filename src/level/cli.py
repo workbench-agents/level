@@ -1,6 +1,6 @@
 """level: the way-of-working rules for an AI coding agent (blueprint/level/cli).
 
-    level                 lists the commands and the version
+    level                 lists the commands and the version; --help after a noun, or a noun and a verb, only those
     level repo setup      pins this version in .workbench.toml
     level rules part      replies with one part of the rules, for the plugin's hooks and to read
 
@@ -24,6 +24,11 @@ COMMANDS = ["level repo setup", "level rules part <number>"]
 
 def version() -> str:
     return installed_version("level")
+
+
+def listing(*words: str) -> list[str]:
+    """Every command, or those whose first words, the noun and the verb, are these."""
+    return [command for command in COMMANDS if command.split()[1 : len(words) + 1] == list(words)]
 
 
 def usage(message: str) -> dict[str, Any]:
@@ -73,6 +78,8 @@ def execute(argv: list[str], cwd: Path) -> dict[str, Any]:
     match argv:
         case []:
             return {"ok": True, "version": version(), "commands": COMMANDS}
+        case [*words, "--help"] if commands := listing(*words[:2]):
+            return {"ok": True, "version": version(), "commands": commands}
         case ["repo", "setup"]:
             root = pinned_root(cwd, any_version=True)
             return root if isinstance(root, dict) else setup.setup(root, version())
