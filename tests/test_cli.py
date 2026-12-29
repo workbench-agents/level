@@ -14,6 +14,23 @@ def test_no_arguments_lists_the_commands() -> None:
 
 
 @pytest.mark.parametrize(
+    ("words", "commands"),
+    [
+        ([], cli.COMMANDS),
+        (["repo"], ["level repo setup"]),
+        (["repo", "setup"], ["level repo setup"]),
+        (["rules", "part"], ["level rules part <number>"]),
+        (["rules", "part", "1"], ["level rules part <number>"]),
+    ],
+)
+def test_help_lists_the_commands_that_start_with_the_words_before_it(
+    words: list[str], commands: list[str], tmp_path: Path
+) -> None:
+    reply = cli.execute([*words, "--help"], tmp_path)
+    assert reply == {"ok": True, "version": cli.version(), "commands": commands}
+
+
+@pytest.mark.parametrize(
     "argv",
     [
         ["nope"],
@@ -30,6 +47,13 @@ def test_no_arguments_lists_the_commands() -> None:
 def test_an_unknown_command_is_refused_with_the_list(argv: list[str], repo: Path) -> None:
     reply = cli.execute(argv, repo)
     assert reply["ok"] is False
+    assert reply["error"] == "usage"
+    assert reply["commands"] == cli.COMMANDS
+
+
+@pytest.mark.parametrize("words", [["nope"], ["repo", "build"]])
+def test_help_after_an_unknown_command_is_refused_with_the_list(words: list[str], repo: Path) -> None:
+    reply = cli.execute([*words, "--help"], repo)
     assert reply["error"] == "usage"
     assert reply["commands"] == cli.COMMANDS
 

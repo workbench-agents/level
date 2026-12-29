@@ -1,0 +1,72 @@
+{
+  "state": "implemented",
+  "wording": "97a2c22e0d846296",
+  "anchors": [
+    {
+      "file": "src/level/cli.py",
+      "start": 22,
+      "end": 22,
+      "name": "every command: no arguments lists every command, and the version",
+      "fingerprint": "1d063fe0c679fd48"
+    },
+    {
+      "file": "src/level/cli.py",
+      "start": 29,
+      "end": 31,
+      "name": "listing: --help last lists those that start with the noun and the verb before it",
+      "fingerprint": "6dcd2983eeab4945"
+    },
+    {
+      "file": "src/level/cli.py",
+      "start": 34,
+      "end": 38,
+      "name": "usage: an unknown command is refused with the whole list",
+      "fingerprint": "73923414c7c4d503"
+    },
+    {
+      "file": "src/level/cli.py",
+      "start": 79,
+      "end": 80,
+      "name": "no arguments: no arguments lists every command, and the version",
+      "fingerprint": "4ec4f7c6019886af"
+    },
+    {
+      "file": "src/level/cli.py",
+      "start": 81,
+      "end": 82,
+      "name": "a call for help: --help last lists those that start with the noun and the verb before it; a call for help: --help works in any folder and runs nothing",
+      "fingerprint": "57863c1f3545c3f7"
+    },
+    {
+      "file": "src/level/cli.py",
+      "start": 93,
+      "end": 94,
+      "name": "an unknown command: an unknown command is refused with the whole list",
+      "fingerprint": "b8417ca0efc70908"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/test_cli.py",
+      "start": 11,
+      "end": 13,
+      "name": "test_no_arguments_lists_the_commands: no arguments lists every command, and the version",
+      "fingerprint": "d78d400ca7520284"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 16,
+      "end": 29,
+      "name": "test_help_lists_the_commands_that_start_with_the_words_before_it: --help last lists those that start with the noun and the verb before it; test_help_lists_the_commands_that_start_with_the_words_before_it: --help works in any folder and runs nothing",
+      "fingerprint": "189f24fa62a0ead4"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 32,
+      "end": 52,
+      "name": "test_an_unknown_command_is_refused_with_the_list: an unknown command is refused with the whole list",
+      "fingerprint": "f9f034bb6699d01e"
+    }
+  ],
+  "references": {}
+}
