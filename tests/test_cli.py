@@ -19,6 +19,7 @@ def test_no_arguments_lists_the_commands() -> None:
         ["nope"],
         ["repo"],
         ["repo", "build"],
+        ["repo", "check"],
         ["repo", "setup", "--force"],
         ["rules", "write"],
         ["rules", "write", "a", "b"],
