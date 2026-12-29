@@ -4,7 +4,8 @@
 # A cooldown keeps a release from being proposed in its first week, when a hijacked one is most likely caught.
 # The actions the workflows pin are left out. Eight workflows are caliper's, written by caliper repo setup, so a moved
 # pin there belongs in caliper, and a bump here would be refused as drift. codeql.yml and scorecard.yml (oss-kit's) and
-# shared-shell.yml are level's own, and their pins are moved by hand.
+# shared-shell.yml are level's own, and their pins are moved by hand. blueprint-badges.yml is
+# Blueprint's: `blueprint badge setup` of a newer release rewrites it, pins included.
 version: 2
 updates:
   - package-ecosystem: uv
