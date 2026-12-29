@@ -14,7 +14,6 @@ from level import cli, setup
 
 PLUGIN = Path(__file__).resolve().parent.parent / "plugin"
 RULES = PLUGIN / "hooks" / "rules.sh"
-CHECK = PLUGIN / "hooks" / "check.sh"
 
 
 def run(script: Path, args: list[str], project: Path, env: dict[str, str] | None = None) -> dict[str, Any] | None:
@@ -60,7 +59,6 @@ def test_outside_a_git_repo_it_says_nothing(tmp_path: Path) -> None:
 
 def test_in_a_repo_without_level_it_says_nothing(repo: Path) -> None:
     assert run(RULES, ["SessionStart", "1", "4"], repo) is None
-    assert run(CHECK, [], repo) is None
 
 
 def test_small_rules_come_whole_in_the_first_slot(repo: Path) -> None:
@@ -110,20 +108,6 @@ def fake_level(tmp_path: Path, reply: str) -> str:
     return str(script)
 
 
-def test_check_says_nothing_when_the_rules_are_as_written(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
-    (repo / ".workbench.toml").write_text('[level]\nversion = "1.1.0"\n')
-    level = fake_level(tmp_path_factory.mktemp("bin"), json.dumps({"ok": True, "version": "1.1.0"}, indent=2))
-    assert run(CHECK, [], repo, {"LEVEL": level}) is None
-
-
-def test_check_warns_with_the_reply(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
-    (repo / ".workbench.toml").write_text('[level]\nversion = "1.1.0"\n')
-    level = fake_level(tmp_path_factory.mktemp("bin"), '{"ok": false, "error": "bad_settings", "message": "extra"}')
-    text = context(run(CHECK, [], repo, {"LEVEL": level}))
-    assert "level repo check did not pass" in text
-    assert '"error": "bad_settings"' in text
-
-
 def test_the_hooks_run_every_slot_for_sessions_and_subagents() -> None:
     hooks = json.loads((PLUGIN / "hooks" / "hooks.json").read_text())["hooks"]
     for event in ("SessionStart", "SubagentStart"):
@@ -150,20 +134,6 @@ def test_a_long_rule_is_never_cut_inside_a_character(repo: Path) -> None:
     raw_index(repo, "@contracts/a.md\n", {"a.md": ("## R1\n" + "↔" * 7000 + "\n").encode()})
     texts = [context(run(RULES, ["SessionStart", str(k), "4"], repo)) for k in (1, 2, 3)]
     assert "".join(t.split(":\n\n", 1)[1] for t in texts).count("↔") == 7000
-
-
-def test_check_says_when_level_cannot_run(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> None:
-    (repo / ".workbench.toml").write_text('[level]\nversion = "1.1.0"\n')
-    level = fake_level(tmp_path_factory.mktemp("bin"), '{"ok": false, "error": "environment", "message": "no uv"}')
-    text = context(run(CHECK, [], repo, {"LEVEL": level}))
-    assert text.startswith("level could not run in this repo")
-    assert "no uv" in text
-
-
-def test_the_check_runs_once_at_session_start_but_not_after_compact() -> None:
-    entries = json.loads((PLUGIN / "hooks" / "hooks.json").read_text())["hooks"]["SessionStart"]
-    checks = [e for e in entries if any(h["command"].endswith("/check.sh") for h in e["hooks"])]
-    assert [e["matcher"] for e in checks] == ["startup|resume|clear|fork"]
 
 
 PIN = PLUGIN / "lib" / "pin.sh"
@@ -216,15 +186,6 @@ def test_a_pin_in_a_form_the_shell_does_not_follow_is_refused(tmp_path: Path, te
         setup.read_pin(tmp_path)
 
 
-def test_a_pin_only_the_shell_reads_is_refused(tmp_path: Path) -> None:
-    path = tmp_path / ".workbench.toml"
-    path.write_text('[other]\nx = """\n[level]\nversion = "8.8.8"\n"""\n')
-
-    assert read_by_the_shell(path) == ["8.8.8", "section"]
-    with pytest.raises(ValueError, match="inside a string"):
-        setup.read_pin(tmp_path)
-
-
 def test_a_list_that_names_the_tool_is_not_its_section(tmp_path: Path) -> None:
     path = tmp_path / ".workbench.toml"
     path.write_text('[other]\nx = [\n["level"],\n]\nversion = "8.8.8"\n')
@@ -253,7 +214,7 @@ def test_the_launcher_runs_the_pinned_release_by_its_commit(tmp_path: Path) -> N
         "HOME": str(tmp_path),
     }
     result = subprocess.run(
-        [str(PLUGIN / "bin" / "level"), "repo", "check"],
+        [str(PLUGIN / "bin" / "level"), "rules", "write", "x"],
         cwd=project,
         env=env,
         capture_output=True,
@@ -262,7 +223,7 @@ def test_the_launcher_runs_the_pinned_release_by_its_commit(tmp_path: Path) -> N
     )
     assert result.stdout.strip() == '{"ok": true}'
     assert (
-        "git+https://github.com/workbench-agents/level@abc1234def level repo check"
+        "git+https://github.com/workbench-agents/level@abc1234def level rules write x"
         in (bin_dir / "uvx.args").read_text()
     )
     assert (tmp_path / "cache" / "level" / "level--v1.1.0").read_text().strip() == "abc1234def"
@@ -342,7 +303,6 @@ def test_a_damaged_cache_that_the_pinned_version_leaves_is_told_with_the_folder_
 def test_a_repo_that_uses_only_other_tools_hears_nothing(repo: Path) -> None:
     (repo / ".workbench.toml").write_text('[caliper]\nversion = "2.0.0"\n[levels]\nversion = "1.1.0"\n')
     assert run(RULES, ["SessionStart", "1", "4"], repo) is None
-    assert run(CHECK, [], repo, {"LEVEL": "/nowhere"}) is None
 
 
 @pytest.mark.parametrize(
@@ -461,7 +421,6 @@ def test_a_failed_fetch_is_told_to_every_start_and_tried_again_only_minutes_late
         text = context(run(RULES, [event, "1", "4"], pinned, env))
         assert '"error": "environment"' in text
         assert f"not tried again for 5 minutes from then; to try sooner, delete {failed}" in text
-    assert run(CHECK, [], pinned, env) is None
     assert len((tools / "runs").read_text().splitlines()) == 1
     assert [f.name for f in failed.parent.iterdir()] == [failed.name]
 
@@ -486,8 +445,6 @@ def test_rules_in_the_cache_load_whatever_failed_before(pinned: Path, tmp_path_f
     run(RULES, ["SessionStart", "1", "4"], pinned, env)
     failed = tools / ".cache" / "level" / "rules" / "level--v1.2.0.failed"
     failed.write_text(f"{int(time.time())}\nwhy\n")
-    failing = fake_level(tmp_path_factory.mktemp("failing"), '{"ok": false, "error": "bad_settings"}')
-    assert "did not pass" in context(run(CHECK, [], pinned, {**env, "LEVEL": failing}))
     assert "## R1. Pinned" in context(run(RULES, ["SessionStart", "1", "4"], pinned, env))
     assert not failed.exists()
 

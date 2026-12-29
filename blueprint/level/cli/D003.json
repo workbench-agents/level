@@ -1,8 +1,0 @@
-{
-  "id": "D003.01",
-  "title": "level repo check says whether the pin can be used",
-  "statement": "repo check passes when .workbench.toml pins the running version in a form level and its plugin can read, and [level] holds nothing else. The plugin's SessionStart hook runs it and warns; level ships no git hook.",
-  "why": "A setting level does not know would otherwise be passed over in silence. level cannot assume the repo has git hooks, so the plugin raises it.",
-  "topic": "interface",
-  "section": "failure"
-}

@@ -1,0 +1,7 @@
+{
+  "id": "R004.01",
+  "title": "A command that checks the pin, run at each session start",
+  "statement": "level repo check would say whether .workbench.toml pins the running version in a form level can read, with nothing else in [level], and a hook would run it at each session start.",
+  "why": "It was there until #102. The hook that loads the rules says when the shell can read no pin; since #101 it also runs the pinned level at each start, which refuses a file it cannot use, an unknown key in [level] included.",
+  "of": "D005"
+}

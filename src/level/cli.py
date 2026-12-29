@@ -2,7 +2,6 @@
 
     level                 lists the commands and the version
     level repo setup      pins this version in .workbench.toml
-    level repo check      .workbench.toml pins this version, in a form level and its plugin can read
     level rules write     writes the rules into a new folder, for the plugin's hooks to load them from
 
 level acts on the git repo it is run in, at its root. When .workbench.toml pins `[level] version`, every command but
@@ -20,7 +19,7 @@ from typing import Any
 
 from level import setup
 
-COMMANDS = ["level repo setup", "level repo check", "level rules write <folder>"]
+COMMANDS = ["level repo setup", "level rules write <folder>"]
 
 
 def version() -> str:
@@ -74,17 +73,15 @@ def execute(argv: list[str], cwd: Path) -> dict[str, Any]:
     match argv:
         case []:
             return {"ok": True, "version": version(), "commands": COMMANDS}
-        case ["repo", ("setup" | "check") as verb]:
-            root = pinned_root(cwd, any_version=verb == "setup")
-            if isinstance(root, dict):
-                return root
-            return setup.setup(root, version()) if verb == "setup" else {"ok": True, "version": version()}
+        case ["repo", "setup"]:
+            root = pinned_root(cwd, any_version=True)
+            return root if isinstance(root, dict) else setup.setup(root, version())
         case ["rules", "write", folder]:
             root = pinned_root(cwd)
             return root if isinstance(root, dict) else setup.write_rules(cwd / folder, version())
         case ["rules", "write", *_]:
             return usage("level rules write takes one folder.")
-        case ["repo", "setup" | "check", *rest]:
+        case ["repo", "setup", *rest]:
             return usage(f"Unknown arguments: {rest}.")
         case _:
             return usage(f"No such command: level {' '.join(argv)}.")
