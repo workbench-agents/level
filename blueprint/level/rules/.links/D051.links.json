@@ -7,21 +7,21 @@
       "start": 103,
       "end": 103,
       "name": "anything new to the repo from outside waits for the user's yes; what it brings and new versions do not",
-      "fingerprint": "94cc3599b1b1ecb1"
+      "fingerprint": "b31164e1b519b5d7"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 104,
       "end": 104,
       "name": "the agent shows purpose, stars, last release and commit, license and alternatives",
-      "fingerprint": "45023a64c2275465"
+      "fingerprint": "32b89d5e1a27ed9e"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 106,
       "end": 106,
       "name": "the answer is written down",
-      "fingerprint": "54f90c2ff144a529"
+      "fingerprint": "3f19486c2bef053e"
     }
   ],
   "proofs": [],
