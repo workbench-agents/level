@@ -5,9 +5,9 @@
     {
       "file": "plugin/hooks/hooks.json",
       "start": 4,
-      "end": 47,
+      "end": 46,
       "name": "four hooks, one for each part",
-      "fingerprint": "58a9d20cd1133e99"
+      "fingerprint": "0afac277bfc3c277"
     },
     {
       "file": "src/level/rules.py",

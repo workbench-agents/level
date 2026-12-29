@@ -11,10 +11,10 @@
     },
     {
       "file": "plugin/hooks/hooks.json",
-      "start": 4,
-      "end": 16,
+      "start": 3,
+      "end": 89,
       "name": "plugin loads the rules into each session and subagent",
-      "fingerprint": "0681ba9640e0ca7a"
+      "fingerprint": "641edb380a8fc76e"
     },
     {
       "file": "src/level/cli.py",
