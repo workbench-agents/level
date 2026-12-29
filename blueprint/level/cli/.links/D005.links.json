@@ -7,7 +7,7 @@
       "start": 8,
       "end": 15,
       "name": "the plugin's shell reads that one form",
-      "fingerprint": "a6e0eb04ec8be222"
+      "fingerprint": "ee6234cfd02c66f3"
     },
     {
       "file": "src/level/cli.py",
