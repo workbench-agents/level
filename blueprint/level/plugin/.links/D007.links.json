@@ -1,34 +1,41 @@
 {
-  "state": "verified",
-  "wording": "eeca3d70fea666ed",
+  "state": "implemented",
+  "wording": "8f314ac1cdbe4662",
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
       "start": 4,
       "end": 88,
       "name": "each hook runs the pinned level's rules part <number>; stopped after 45 of the hook's 60 seconds",
-      "fingerprint": "232646b58535fbb6"
+      "fingerprint": "90753690da784849"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 12,
-      "end": 12,
+      "start": 16,
+      "end": 16,
       "name": "stopped after 45 of the hook's 60 seconds",
       "fingerprint": "d91e01b95e6a9d38"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 43,
-      "end": 43,
+      "start": 64,
+      "end": 66,
+      "name": "a failure is not tried again until the next start",
+      "fingerprint": "2cb76f4453431267"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 72,
+      "end": 72,
       "name": "each hook runs the pinned level's rules part <number>; stopped after 45 of the hook's 60 seconds; through bin/level",
       "fingerprint": "899d27fd374d366a"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 46,
-      "end": 47,
+      "start": 75,
+      "end": 76,
       "name": "it puts the text of the reply into the context",
-      "fingerprint": "a7efe085cc13b3c7"
+      "fingerprint": "1d507061b7cfd4a5"
     },
     {
       "file": "plugin/lib/bounded.sh",
@@ -48,38 +55,45 @@
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 69,
-      "end": 79,
-      "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: each hook runs the pinned level's rules part <number>; test_there_is_a_hook_for_each_part_for_sessions_and_subagents: stopped after 45 of the hook's 60 seconds",
-      "fingerprint": "76c52723598ffdb0"
+      "start": 81,
+      "end": 92,
+      "name": "test_there_is_a_hook_for_each_part_for_sessions_subagents_and_moves: each hook runs the pinned level's rules part <number>; test_there_is_a_hook_for_each_part_for_sessions_subagents_and_moves: stopped after 45 of the hook's 60 seconds",
+      "fingerprint": "85f438a29f5c8cb9"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 265,
-      "end": 274,
+      "start": 278,
+      "end": 287,
       "name": "test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: each hook runs the pinned level's rules part <number>; test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: it puts the text of the reply into the context",
       "fingerprint": "2ac6960d834412f1"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 294,
-      "end": 299,
-      "name": "test_the_hook_keeps_nothing_in_the_repo_or_the_home_folder: no copy of the rules, and no note of a failure",
-      "fingerprint": "a96f0d5c0a0aa57a"
+      "start": 307,
+      "end": 315,
+      "name": "test_the_hook_keeps_no_copy_of_the_rules: no copy of the rules is kept",
+      "fingerprint": "d052ed40f8118d05"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 335,
-      "end": 338,
+      "start": 351,
+      "end": 354,
       "name": "test_the_hook_runs_the_plugin_s_own_launcher: through bin/level",
       "fingerprint": "6f064835645e3014"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 341,
-      "end": 358,
+      "start": 357,
+      "end": 374,
       "name": "test_a_level_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: stopped after 45 of the hook's 60 seconds",
       "fingerprint": "b35b2f98fe35567d"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 443,
+      "end": 447,
+      "name": "a failure is not tried again until the next start",
+      "fingerprint": "ef8d568d651e0629"
     }
   ],
   "references": {}

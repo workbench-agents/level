@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "a0e06d9992938c98",
   "anchors": [
     {
@@ -12,16 +12,16 @@
     {
       "file": "plugin/hooks/hooks.json",
       "start": 3,
-      "end": 89,
+      "end": 132,
       "name": "the hooks: plugin loads the rules into each session and subagent",
-      "fingerprint": "641edb380a8fc76e"
+      "fingerprint": "a3d9ef093ebe0fd4"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 43,
-      "end": 47,
+      "start": 72,
+      "end": 76,
       "name": "the part put into the context: plugin loads the rules into each session and subagent",
-      "fingerprint": "65d80af9e98dff26"
+      "fingerprint": "335efceef3a4fa69"
     },
     {
       "file": "src/level/cli.py",
@@ -42,7 +42,7 @@
       "start": 1,
       "end": 8,
       "name": "the index: rules holds what binds the agent",
-      "fingerprint": "76a917a1991467a5"
+      "fingerprint": "b7eb8c4dcf9b4889"
     },
     {
       "file": "src/level/rules.py",
@@ -76,43 +76,43 @@
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 69,
-      "end": 79,
-      "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: plugin loads the rules into each session and subagent",
-      "fingerprint": "76c52723598ffdb0"
+      "start": 81,
+      "end": 92,
+      "name": "test_there_is_a_hook_for_each_part_for_sessions_subagents_and_moves: plugin loads the rules into each session and subagent",
+      "fingerprint": "85f438a29f5c8cb9"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 187,
-      "end": 192,
+      "start": 200,
+      "end": 205,
       "name": "test_the_launcher_runs_the_pinned_release_by_its_commit: plugin runs the CLI at that version",
       "fingerprint": "e94e4f6d9963f277"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 195,
-      "end": 198,
+      "start": 208,
+      "end": 211,
       "name": "test_the_launcher_runs_the_pinned_tag_when_its_commit_cannot_be_looked_up: plugin runs the CLI at that version",
       "fingerprint": "a9fb9481174cd95a"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 207,
-      "end": 213,
+      "start": 220,
+      "end": 226,
       "name": "test_the_launcher_looks_a_commit_up_once_for_each_version: plugin runs the CLI at that version",
       "fingerprint": "6a30852315344be4"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 265,
-      "end": 274,
+      "start": 278,
+      "end": 287,
       "name": "test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: plugin loads the rules into each session and subagent",
       "fingerprint": "2ac6960d834412f1"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 335,
-      "end": 338,
+      "start": 351,
+      "end": 354,
       "name": "test_the_hook_runs_the_plugin_s_own_launcher: plugin runs the CLI at that version",
       "fingerprint": "6f064835645e3014"
     },

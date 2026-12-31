@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "fc0fdbdf07416ec1",
   "anchors": [
     {
@@ -21,28 +21,21 @@
       "start": 47,
       "end": 88,
       "name": "at the start of each subagent",
-      "fingerprint": "c1e7f62af8b52ad6"
+      "fingerprint": "e9a434a7ca5e72bd"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 20,
-      "end": 21,
-      "name": "finds the repo: the rules are loaded at the start of each session",
-      "fingerprint": "7a24f16da9b8e6cd"
+      "start": 39,
+      "end": 44,
+      "name": "finds the repo: the rules are loaded at the start of each session; the rules are loaded at the start of each session",
+      "fingerprint": "c79f57f19920a742"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 22,
-      "end": 22,
-      "name": "the rules are loaded at the start of each session",
-      "fingerprint": "f3be2c8b6dbf78f1"
-    },
-    {
-      "file": "plugin/hooks/rules.sh",
-      "start": 43,
-      "end": 47,
+      "start": 72,
+      "end": 76,
       "name": "the hook puts the part the pinned level prints into the context: the rules are loaded at the start of each session",
-      "fingerprint": "65d80af9e98dff26"
+      "fingerprint": "335efceef3a4fa69"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
@@ -62,36 +55,36 @@
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 69,
-      "end": 79,
-      "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: the rules are loaded at the start of each session; test_there_is_a_hook_for_each_part_for_sessions_and_subagents: again after /compact; test_there_is_a_hook_for_each_part_for_sessions_and_subagents: at the start of each subagent",
-      "fingerprint": "76c52723598ffdb0"
+      "start": 81,
+      "end": 92,
+      "name": "test_there_is_a_hook_for_each_part_for_sessions_subagents_and_moves: the rules are loaded at the start of each session; test_there_is_a_hook_for_each_part_for_sessions_subagents_and_moves: again after /compact; test_there_is_a_hook_for_each_part_for_sessions_subagents_and_moves: at the start of each subagent",
+      "fingerprint": "85f438a29f5c8cb9"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 265,
-      "end": 274,
+      "start": 278,
+      "end": 287,
       "name": "test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: the rules are loaded at the start of each session; test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: at the start of each subagent",
       "fingerprint": "2ac6960d834412f1"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 277,
-      "end": 281,
+      "start": 290,
+      "end": 294,
       "name": "test_a_session_started_in_a_subfolder_gets_the_rules_too: the rules are loaded at the start of each session",
       "fingerprint": "88605eb0739f8fba"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 284,
-      "end": 291,
+      "start": 297,
+      "end": 304,
       "name": "test_git_s_location_variables_do_not_hide_the_rules: the rules are loaded at the start of each session",
       "fingerprint": "88ee8450beb14f07"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 335,
-      "end": 338,
+      "start": 351,
+      "end": 354,
       "name": "test_the_hook_runs_the_plugin_s_own_launcher: the rules are loaded at the start of each session",
       "fingerprint": "6f064835645e3014"
     },
