@@ -4,68 +4,54 @@
   "anchors": [
     {
       "file": ".github/workflows/tests.yml",
-      "start": 118,
-      "end": 121,
+      "lines": 4,
       "name": "check, tag, fast-forward release: it is released by caliper's flow",
-      "fingerprint": "07e143f5059874ef"
+      "fingerprint": "47bc-e7b1f95441fd30a1"
     },
     {
       "file": ".workbench.toml",
-      "start": 14,
-      "end": 17,
+      "lines": 4,
       "name": "[caliper.release]: it is released by caliper's flow",
-      "fingerprint": "8058da93c050a113"
+      "fingerprint": "05a0-8058da93c050a113"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 1,
-      "end": 8,
+      "lines": 8,
       "name": "the skill init: it has an init skill",
-      "fingerprint": "f1a101f8d9c3695c"
+      "fingerprint": "f52d-f1a101f8d9c3695c"
     },
     {
       "file": "pyproject.toml",
-      "start": 10,
-      "end": 11,
+      "lines": 2,
       "name": "project.scripts: level is a Python package with one CLI",
-      "fingerprint": "ae2988bd570491fd"
+      "fingerprint": "4eab-ae2988bd570491fd"
     },
     {
       "file": "src/level/cli.py",
-      "start": 52,
-      "end": 74,
+      "lines": 23,
       "name": "pinned_root: it is pinned by version",
-      "fingerprint": "0f3a7b1528ca2a32"
+      "fingerprint": "3000-0f3a7b1528ca2a32"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 161,
-      "end": 167,
+      "lines": 7,
       "name": "test_a_command_refuses_to_run_as_another_version_than_the_pin: it is pinned by version",
-      "fingerprint": "f738ae105ee14c75"
+      "fingerprint": "2373-f738ae105ee14c75"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 236,
-      "end": 238,
+      "lines": 3,
       "name": "test_the_package_s_command_is_the_cli: level is a Python package with one CLI",
-      "fingerprint": "208a1286a70a3cae"
+      "fingerprint": "cb4c-208a1286a70a3cae"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 241,
-      "end": 247,
+      "lines": 7,
       "name": "test_the_release_settings_name_level_its_version_and_its_folders: it is released by caliper's flow",
-      "fingerprint": "9b1fee979117b81e"
+      "fingerprint": "ad23-9b1fee979117b81e"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "The workflow on main releases it with caliper's release publish",
-      "note": "No test reads tests.yml: with line 121 changed or dropped, every test stays green. The file is one caliper writes, and caliper repo check, which .githooks/pre-commit runs in CI, compares it with the pinned version's, so an edit is refused there as long as the file keeps its first line. That is a check and no test function that could be linked."
-    }
-  ]
+  "references": {}
 }

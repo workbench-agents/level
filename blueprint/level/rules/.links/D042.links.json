@@ -1,20 +1,18 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "f1f22e2d6f84a767",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 30,
-      "end": 30,
+      "lines": 1,
       "name": "It is shown without its solution",
-      "fingerprint": "2953455dbd05d43e"
+      "fingerprint": "2953-2953455dbd05d43e"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 72,
-      "end": 72,
+      "lines": 1,
       "name": "With the list, at most one delegated decision is suggested, only when worth practising; It is shown without its solution; Declined, the user gets the solution; A picked one follows U5's steps and stays delegated",
-      "fingerprint": "dde3b5c8bc8cc97c"
+      "fingerprint": "dde3-dde3b5c8bc8cc97c"
     }
   ],
   "proofs": [],

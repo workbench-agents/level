@@ -1,20 +1,18 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "78f4b1ddb3e1076f",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 48,
-      "end": 48,
+      "lines": 1,
       "name": "U6 title: a design proposal starts from how others solve the problem",
-      "fingerprint": "cd4d4aed5d8496c5"
+      "fingerprint": "cd4d-cd4d4aed5d8496c5"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 50,
-      "end": 50,
+      "lines": 1,
       "name": "U6: before explaining or proposing, critical or delegated, it checks established tools or standards; U6: it cites them with numbered markers and sources at the end; U6: it says why the proposal departs from them; U6: for a decision worked out as U5 says, the findings come with the solution",
-      "fingerprint": "7ea4cef27eff77ee"
+      "fingerprint": "7ea4-7ea4cef27eff77ee"
     }
   ],
   "proofs": [],

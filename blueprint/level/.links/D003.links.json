@@ -4,131 +4,113 @@
   "anchors": [
     {
       "file": "plugin/bin/level",
-      "start": 20,
-      "end": 46,
+      "lines": 27,
       "name": "the launcher: plugin runs the CLI at that version",
-      "fingerprint": "3d411943c102ce62"
+      "fingerprint": "fe65-3d411943c102ce62"
     },
     {
       "file": "plugin/hooks/hooks.json",
-      "start": 3,
-      "end": 132,
+      "lines": 130,
       "name": "the hooks: plugin loads the rules into each session and subagent",
-      "fingerprint": "a3d9ef093ebe0fd4"
+      "fingerprint": "da2b-a3d9ef093ebe0fd4"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 72,
-      "end": 76,
+      "lines": 5,
       "name": "the part put into the context: plugin loads the rules into each session and subagent",
-      "fingerprint": "335efceef3a4fa69"
+      "fingerprint": "899d-335efceef3a4fa69"
     },
     {
       "file": "src/level/cli.py",
-      "start": 61,
-      "end": 74,
+      "lines": 14,
       "name": "pinned_root: cli prints that version's rules for the plugin",
-      "fingerprint": "73da283d5dc4aedf"
+      "fingerprint": "f328-73da283d5dc4aedf"
     },
     {
       "file": "src/level/cli.py",
-      "start": 86,
-      "end": 88,
+      "lines": 3,
       "name": "rules part: cli prints that version's rules for the plugin",
-      "fingerprint": "f3a84a8820bb24b3"
+      "fingerprint": "8339-f3a84a8820bb24b3"
     },
     {
       "file": "src/level/files/CONTRACTS.md",
-      "start": 1,
-      "end": 8,
+      "lines": 8,
       "name": "the index: rules holds what binds the agent",
-      "fingerprint": "b7eb8c4dcf9b4889"
+      "fingerprint": "7994-b7eb8c4dcf9b4889"
     },
     {
       "file": "src/level/rules.py",
-      "start": 30,
-      "end": 34,
+      "lines": 5,
       "name": "part: cli prints that version's rules for the plugin",
-      "fingerprint": "9ed7f93c4efb9c80"
+      "fingerprint": "6d35-9ed7f93c4efb9c80"
     },
     {
       "file": "src/level/setup.py",
-      "start": 111,
-      "end": 125,
+      "lines": 15,
       "name": "setup: cli pins a version in a repo",
-      "fingerprint": "818e12341740f049"
+      "fingerprint": "1e8f-818e12341740f049"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 161,
-      "end": 167,
+      "lines": 7,
       "name": "test_a_command_refuses_to_run_as_another_version_than_the_pin: cli prints that version's rules for the plugin",
-      "fingerprint": "f738ae105ee14c75"
+      "fingerprint": "2373-f738ae105ee14c75"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 215,
-      "end": 221,
+      "lines": 7,
       "name": "test_setup_moves_a_repo_pinned_to_another_version: cli pins a version in a repo",
-      "fingerprint": "c0d6857726a7071c"
+      "fingerprint": "7cc8-c0d6857726a7071c"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 81,
-      "end": 92,
-      "name": "test_there_is_a_hook_for_each_part_for_sessions_subagents_and_moves: plugin loads the rules into each session and subagent",
-      "fingerprint": "85f438a29f5c8cb9"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 200,
-      "end": 205,
-      "name": "test_the_launcher_runs_the_pinned_release_by_its_commit: plugin runs the CLI at that version",
-      "fingerprint": "e94e4f6d9963f277"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 208,
-      "end": 211,
-      "name": "test_the_launcher_runs_the_pinned_tag_when_its_commit_cannot_be_looked_up: plugin runs the CLI at that version",
-      "fingerprint": "a9fb9481174cd95a"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 220,
-      "end": 226,
-      "name": "test_the_launcher_looks_a_commit_up_once_for_each_version: plugin runs the CLI at that version",
-      "fingerprint": "6a30852315344be4"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 278,
-      "end": 287,
+      "lines": 10,
       "name": "test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: plugin loads the rules into each session and subagent",
-      "fingerprint": "2ac6960d834412f1"
+      "fingerprint": "b6fe-2ac6960d834412f1"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 351,
-      "end": 354,
+      "lines": 4,
       "name": "test_the_hook_runs_the_plugin_s_own_launcher: plugin runs the CLI at that version",
-      "fingerprint": "6f064835645e3014"
+      "fingerprint": "cb65-6f064835645e3014"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 7,
+      "name": "test_the_launcher_looks_a_commit_up_once_for_each_version: plugin runs the CLI at that version",
+      "fingerprint": "9f74-6a30852315344be4"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 6,
+      "name": "test_the_launcher_runs_the_pinned_release_by_its_commit: plugin runs the CLI at that version",
+      "fingerprint": "ecc8-e94e4f6d9963f277"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 4,
+      "name": "test_the_launcher_runs_the_pinned_tag_when_its_commit_cannot_be_looked_up: plugin runs the CLI at that version",
+      "fingerprint": "b185-a9fb9481174cd95a"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 12,
+      "name": "test_there_is_a_hook_for_each_part_for_sessions_subagents_and_moves: plugin loads the rules into each session and subagent",
+      "fingerprint": "5b22-85f438a29f5c8cb9"
     },
     {
       "file": "tests/test_rules.py",
-      "start": 20,
-      "end": 27,
+      "lines": 8,
       "name": "test_the_parts_hold_the_index_and_every_file_of_rules_whole: cli prints that version's rules for the plugin",
-      "fingerprint": "d7a2f14f95ebfd6f"
+      "fingerprint": "705f-d7a2f14f95ebfd6f"
     },
     {
       "file": "tests/test_setup.py",
-      "start": 14,
-      "end": 18,
+      "lines": 5,
       "name": "test_setup_writes_the_pin_and_nothing_else: cli pins a version in a repo",
-      "fingerprint": "5a3e211eb4e7e805"
+      "fingerprint": "3c55-5a3e211eb4e7e805"
     }
   ],
   "references": {},

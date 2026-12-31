@@ -4,89 +4,77 @@
   "anchors": [
     {
       "file": ".github/workflows/shared-shell.yml",
-      "start": 21,
-      "end": 31,
+      "lines": 11,
       "name": "Refuse a copy that differs from caliper's: it copies what it needs of caliper's setup machinery",
-      "fingerprint": "13d209c59bcfb773"
+      "fingerprint": "26c4-13d209c59bcfb773"
     },
     {
       "file": "plugin/bin/level",
-      "start": 14,
-      "end": 16,
+      "lines": 3,
       "name": "refuses without uv: it needs uv",
-      "fingerprint": "2d3884a56d6b23dd"
+      "fingerprint": "91ce-2d3884a56d6b23dd"
     },
     {
       "file": "plugin/lib/pin.sh",
-      "start": 1,
-      "end": 3,
+      "lines": 3,
       "name": "the copy's note: it copies what it needs of caliper's setup machinery",
-      "fingerprint": "c8c66420ec408e8c"
+      "fingerprint": "678b-c8c66420ec408e8c"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 12,
-      "end": 12,
+      "lines": 1,
       "name": "What level needs: it needs uv; What level needs: it needs git",
-      "fingerprint": "4dd4d53e83f90970"
+      "fingerprint": "4dd4-4dd4d53e83f90970"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 13,
-      "end": 13,
+      "lines": 1,
       "name": "the plugin, installed: it needs Claude Code with level's plugin",
-      "fingerprint": "bce06e205831ea3b"
+      "fingerprint": "bce0-bce06e205831ea3b"
     },
     {
       "file": "pyproject.toml",
-      "start": 8,
-      "end": 8,
+      "lines": 1,
       "name": "dependencies: level depends on no other workbench tool and installs alone",
-      "fingerprint": "8bfea17e6b2d7883"
+      "fingerprint": "8bfe-8bfea17e6b2d7883"
     },
     {
       "file": "src/level/cli.py",
-      "start": 46,
-      "end": 49,
+      "lines": 4,
       "name": "git_root: it needs git",
-      "fingerprint": "abd427656c9d7802"
+      "fingerprint": "f35c-abd427656c9d7802"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 64,
-      "end": 65,
+      "lines": 2,
       "name": "test_outside_a_git_repo_it_refuses: it needs git",
-      "fingerprint": "cf32103cf2b7d771"
+      "fingerprint": "718b-cf32103cf2b7d771"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 112,
-      "end": 132,
+      "lines": 21,
       "name": "test_setup_changes_only_level_s_pin_in_a_file_other_tools_share: level depends on no other workbench tool and installs alone",
-      "fingerprint": "3a381623398fb913"
+      "fingerprint": "af34-3a381623398fb913"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 238,
-      "end": 251,
-      "name": "test_the_launcher_refuses_without_uv: it needs uv",
-      "fingerprint": "312996b7aaeb7c9f"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 265,
-      "end": 274,
+      "lines": 10,
       "name": "test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: level depends on no other workbench tool and installs alone",
-      "fingerprint": "2ac6960d834412f1"
+      "fingerprint": "b6fe-2ac6960d834412f1"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 14,
+      "name": "test_the_launcher_refuses_without_uv: it needs uv",
+      "fingerprint": "c8cd-312996b7aaeb7c9f"
     },
     {
       "file": "tests/test_setup.py",
-      "start": 14,
-      "end": 18,
+      "lines": 5,
       "name": "test_setup_writes_the_pin_and_nothing_else: level depends on no other workbench tool and installs alone",
-      "fingerprint": "5a3e211eb4e7e805"
+      "fingerprint": "3c55-5a3e211eb4e7e805"
     }
   ],
   "references": {}

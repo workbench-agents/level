@@ -1,34 +1,30 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "93b7928e41b6baf1",
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 8,
-      "end": 8,
-      "name": "The agent places it: separate issue, sub-issues, or this issue with its test of done edited",
-      "fingerprint": "512538387aebc84e"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 47,
-      "end": 47,
-      "name": "The agent says so when a decision adds what the test of done misses; The agent places it: separate issue, sub-issues, or this issue with its test of done edited; The user can move it",
-      "fingerprint": "0e34d9742ae4f27e"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 48,
-      "end": 48,
+      "lines": 1,
       "name": "Dropping part of the ask is the user's decision",
-      "fingerprint": "804ebd1b4c4006b0"
+      "fingerprint": "804e-804ebd1b4c4006b0"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 86,
-      "end": 86,
+      "lines": 1,
       "name": "The agent places it: separate issue, sub-issues, or this issue with its test of done edited",
-      "fingerprint": "09f9776114ae6d2c"
+      "fingerprint": "09f9-09f9776114ae6d2c"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "The agent places it: separate issue, sub-issues, or this issue with its test of done edited",
+      "fingerprint": "5125-512538387aebc84e"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "The agent says so when a decision adds what the test of done misses; The agent places it: separate issue, sub-issues, or this issue with its test of done edited; The user can move it",
+      "fingerprint": "0e34-0e34d9742ae4f27e"
     }
   ],
   "proofs": [],

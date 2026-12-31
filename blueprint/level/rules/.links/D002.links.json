@@ -4,10 +4,9 @@
   "anchors": [
     {
       "file": "src/level/files/CONTRACTS.md",
-      "start": 3,
-      "end": 3,
+      "lines": 1,
       "name": "level holds how the agent works, whatever tooling the repo uses",
-      "fingerprint": "cbaacd124274b0e0"
+      "fingerprint": "cbaa-cbaacd124274b0e0"
     }
   ],
   "proofs": [],

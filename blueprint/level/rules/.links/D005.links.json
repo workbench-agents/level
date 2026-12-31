@@ -1,20 +1,18 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "fbbd63e463f3fdbd",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 7,
-      "end": 7,
-      "name": "in the same turn",
-      "fingerprint": "0b45afb60949bb0e"
+      "lines": 1,
+      "name": "a decision goes to a contract, a record or an issue, not left in chat or memory",
+      "fingerprint": "1fcb-1fcbbd66436e0ba3"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 9,
-      "end": 9,
-      "name": "a decision goes to a contract, a record or an issue, not left in chat or memory",
-      "fingerprint": "1fcbbd66436e0ba3"
+      "lines": 1,
+      "name": "in the same turn",
+      "fingerprint": "0b45-0b45afb60949bb0e"
     }
   ],
   "proofs": [],

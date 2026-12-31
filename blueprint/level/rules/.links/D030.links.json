@@ -1,13 +1,12 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "b922c43006158dcc",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 34,
-      "end": 34,
+      "lines": 1,
       "name": "departs from asking everything up front, options for every choice, and a subagent for a design question",
-      "fingerprint": "980e3d2c8fd44be2"
+      "fingerprint": "980e-980e3d2c8fd44be2"
     }
   ],
   "proofs": [],

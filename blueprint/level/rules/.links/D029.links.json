@@ -1,20 +1,18 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "5f4b7a34ccd9eb11",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 33,
-      "end": 33,
+      "lines": 1,
       "name": "a critical decision while building goes to the user and stops all that depends on it; a delegated one is added to the list and named when the work is reported",
-      "fingerprint": "0a9d3bc7ee5cad9e"
+      "fingerprint": "0a9d-0a9d3bc7ee5cad9e"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 34,
-      "end": 34,
+      "lines": 1,
       "name": "not to a subagent",
-      "fingerprint": "980e3d2c8fd44be2"
+      "fingerprint": "980e-980e3d2c8fd44be2"
     }
   ],
   "proofs": [],

@@ -4,61 +4,53 @@
   "anchors": [
     {
       "file": "src/level/cli.py",
-      "start": 61,
-      "end": 74,
+      "lines": 14,
       "name": "pinned_root: they are pinned by version in a repo",
-      "fingerprint": "73da283d5dc4aedf"
+      "fingerprint": "f328-73da283d5dc4aedf"
     },
     {
       "file": "src/level/files/CONTRACTS.md",
-      "start": 3,
-      "end": 3,
+      "lines": 1,
       "name": "the index of the shipped rules: level ships the rules for how an AI coding agent works with its user",
-      "fingerprint": "cbaacd124274b0e0"
+      "fingerprint": "cbaa-cbaacd124274b0e0"
     },
     {
       "file": "src/level/rules.py",
-      "start": 16,
-      "end": 27,
+      "lines": 12,
       "name": "parts: level ships the rules for how an AI coding agent works with its user",
-      "fingerprint": "8b9055c4192ef72d"
+      "fingerprint": "e706-8b9055c4192ef72d"
     },
     {
       "file": "src/level/setup.py",
-      "start": 111,
-      "end": 125,
+      "lines": 15,
       "name": "setup: they are pinned by version in a repo",
-      "fingerprint": "818e12341740f049"
+      "fingerprint": "1e8f-818e12341740f049"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 161,
-      "end": 167,
+      "lines": 7,
       "name": "test_a_command_refuses_to_run_as_another_version_than_the_pin: they are pinned by version in a repo",
-      "fingerprint": "f738ae105ee14c75"
+      "fingerprint": "2373-f738ae105ee14c75"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 215,
-      "end": 221,
+      "lines": 7,
       "name": "test_setup_moves_a_repo_pinned_to_another_version: they are pinned by version in a repo",
-      "fingerprint": "c0d6857726a7071c"
+      "fingerprint": "7cc8-c0d6857726a7071c"
     },
     {
       "file": "tests/test_rules.py",
-      "start": 20,
-      "end": 27,
+      "lines": 8,
       "name": "test_the_parts_hold_the_index_and_every_file_of_rules_whole: level ships the rules for how an AI coding agent works with its user",
-      "fingerprint": "d7a2f14f95ebfd6f"
+      "fingerprint": "705f-d7a2f14f95ebfd6f"
     },
     {
       "file": "tests/test_setup.py",
-      "start": 14,
-      "end": 18,
+      "lines": 5,
       "name": "test_setup_writes_the_pin_and_nothing_else: they are pinned by version in a repo",
-      "fingerprint": "5a3e211eb4e7e805"
+      "fingerprint": "3c55-5a3e211eb4e7e805"
     }
   ],
   "references": {}

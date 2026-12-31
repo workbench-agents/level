@@ -1,13 +1,12 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "9958b0902dcd3fd6",
   "anchors": [
     {
       "file": "src/level/files/CONTRACTS.md",
-      "start": 5,
-      "end": 5,
+      "lines": 1,
       "name": "the rules add to the agent's usual way and personal configuration, and win; a rule's Departs from line names the practice it departs from",
-      "fingerprint": "08a3b4bd9e6b72ff"
+      "fingerprint": "08a3-08a3b4bd9e6b72ff"
     }
   ],
   "proofs": [],

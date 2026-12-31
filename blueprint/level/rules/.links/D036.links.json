@@ -1,13 +1,12 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "f789f26ccd9421b3",
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 42,
-      "end": 42,
+      "lines": 1,
       "name": "W4, work on the parent's branch: each sub-issue starts from main; W4, work on the parent's branch: the agent copies its part of the parent's work over and writes new commits; W4, work on the parent's branch: the parent's commits are not kept, and no PR is opened from its branch",
-      "fingerprint": "94bdede81dcd8672"
+      "fingerprint": "94bd-94bdede81dcd8672"
     }
   ],
   "proofs": [],

@@ -4,61 +4,53 @@
   "anchors": [
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 39,
-      "end": 44,
+      "lines": 6,
       "name": "outside a git repo: it says nothing when there is nothing to load; with no [level] in the agent's repo nor the session's first, the hooks print nothing and exit 0",
-      "fingerprint": "c79f57f19920a742"
+      "fingerprint": "5f90-c79f57f19920a742"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 77,
-      "end": 77,
+      "lines": 1,
       "name": "past the last part: it says nothing when there is nothing to load",
-      "fingerprint": "53f9dea4fad593bd"
+      "fingerprint": "53f9-53f9dea4fad593bd"
     },
     {
       "file": "plugin/lib/pin.sh",
-      "start": 20,
-      "end": 24,
+      "lines": 5,
       "name": "with no [level] in the agent's repo nor the session's first, the hooks print nothing and exit 0",
-      "fingerprint": "f57425eaf13932ef"
+      "fingerprint": "6e50-f57425eaf13932ef"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 73,
-      "end": 74,
-      "name": "test_outside_a_git_repo_it_says_nothing: it says nothing when there is nothing to load",
-      "fingerprint": "f3474f0391a58acd"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 77,
-      "end": 78,
-      "name": "test_in_a_repo_without_level_it_says_nothing: with no [level] in the agent's repo nor the session's first, the hooks print nothing and exit 0",
-      "fingerprint": "ef5561c152d2e6ec"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 146,
-      "end": 159,
-      "name": "test_the_shell_takes_no_other_version_for_the_pin: with no [level] in the agent's repo nor the session's first, the hooks print nothing and exit 0",
-      "fingerprint": "8bf114230e803cc1"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 273,
-      "end": 275,
+      "lines": 3,
       "name": "test_a_repo_that_uses_only_other_tools_hears_nothing: with no [level] in the agent's repo nor the session's first, the hooks print nothing and exit 0",
-      "fingerprint": "5d2574166ad2bce2"
+      "fingerprint": "c9df-5d2574166ad2bce2"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 278,
-      "end": 287,
+      "lines": 10,
       "name": "test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: it says nothing when there is nothing to load",
-      "fingerprint": "2ac6960d834412f1"
+      "fingerprint": "b6fe-2ac6960d834412f1"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 2,
+      "name": "test_in_a_repo_without_level_it_says_nothing: with no [level] in the agent's repo nor the session's first, the hooks print nothing and exit 0",
+      "fingerprint": "4204-ef5561c152d2e6ec"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 2,
+      "name": "test_outside_a_git_repo_it_says_nothing: it says nothing when there is nothing to load",
+      "fingerprint": "54b9-f3474f0391a58acd"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 14,
+      "name": "test_the_shell_takes_no_other_version_for_the_pin: with no [level] in the agent's repo nor the session's first, the hooks print nothing and exit 0",
+      "fingerprint": "af34-8bf114230e803cc1"
     }
   ],
   "references": {}

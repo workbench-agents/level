@@ -4,75 +4,65 @@
   "anchors": [
     {
       "file": "src/level/cli.py",
-      "start": 22,
-      "end": 22,
-      "name": "COMMANDS: no arguments lists every command, and the version",
-      "fingerprint": "1d063fe0c679fd48"
-    },
-    {
-      "file": "src/level/cli.py",
-      "start": 29,
-      "end": 31,
-      "name": "listing: --help last lists those that start with the noun and the verb before it",
-      "fingerprint": "6dcd2983eeab4945"
-    },
-    {
-      "file": "src/level/cli.py",
-      "start": 34,
-      "end": 38,
-      "name": "usage: an unknown command is refused with the whole list",
-      "fingerprint": "73923414c7c4d503"
-    },
-    {
-      "file": "src/level/cli.py",
-      "start": 79,
-      "end": 80,
-      "name": "no arguments: no arguments lists every command, and the version",
-      "fingerprint": "4ec4f7c6019886af"
-    },
-    {
-      "file": "src/level/cli.py",
-      "start": 81,
-      "end": 82,
+      "lines": 2,
       "name": "--help: --help last lists those that start with the noun and the verb before it; --help, before any command: --help works in any folder and runs nothing",
-      "fingerprint": "57863c1f3545c3f7"
+      "fingerprint": "a7e7-57863c1f3545c3f7"
     },
     {
       "file": "src/level/cli.py",
-      "start": 89,
-      "end": 94,
+      "lines": 1,
+      "name": "COMMANDS: no arguments lists every command, and the version",
+      "fingerprint": "1d06-1d063fe0c679fd48"
+    },
+    {
+      "file": "src/level/cli.py",
+      "lines": 3,
+      "name": "listing: --help last lists those that start with the noun and the verb before it",
+      "fingerprint": "2a77-6dcd2983eeab4945"
+    },
+    {
+      "file": "src/level/cli.py",
+      "lines": 2,
+      "name": "no arguments: no arguments lists every command, and the version",
+      "fingerprint": "96c9-4ec4f7c6019886af"
+    },
+    {
+      "file": "src/level/cli.py",
+      "lines": 5,
+      "name": "usage: an unknown command is refused with the whole list",
+      "fingerprint": "bd35-73923414c7c4d503"
+    },
+    {
+      "file": "src/level/cli.py",
+      "lines": 6,
       "name": "what matches no command: an unknown command is refused with the whole list",
-      "fingerprint": "9c3626dbce5b83e6"
+      "fingerprint": "08c3-9c3626dbce5b83e6"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 13,
-      "end": 15,
-      "name": "test_no_arguments_lists_the_commands: no arguments lists every command, and the version",
-      "fingerprint": "d78d400ca7520284"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 18,
-      "end": 32,
-      "name": "test_help_lists_the_commands_that_start_with_the_words_before_it: no arguments lists every command, and the version; test_help_lists_the_commands_that_start_with_the_words_before_it: --help last lists those that start with the noun and the verb before it; test_help_lists_the_commands_that_start_with_the_words_before_it: --help works in any folder and runs nothing",
-      "fingerprint": "9ffb3a7cb6e2aba5"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 35,
-      "end": 54,
+      "lines": 20,
       "name": "test_an_unknown_command_is_refused_with_the_list: an unknown command is refused with the whole list",
-      "fingerprint": "c7866274fac1b8e4"
+      "fingerprint": "af34-c7866274fac1b8e4"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 57,
-      "end": 61,
+      "lines": 5,
       "name": "test_help_after_an_unknown_command_is_refused_with_the_list: an unknown command is refused with the whole list",
-      "fingerprint": "cdf0d3aa2ab107fc"
+      "fingerprint": "b1db-cdf0d3aa2ab107fc"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 15,
+      "name": "test_help_lists_the_commands_that_start_with_the_words_before_it: no arguments lists every command, and the version; test_help_lists_the_commands_that_start_with_the_words_before_it: --help last lists those that start with the noun and the verb before it; test_help_lists_the_commands_that_start_with_the_words_before_it: --help works in any folder and runs nothing",
+      "fingerprint": "af34-9ffb3a7cb6e2aba5"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 3,
+      "name": "test_no_arguments_lists_the_commands: no arguments lists every command, and the version",
+      "fingerprint": "3bd5-d78d400ca7520284"
     }
   ],
   "references": {}

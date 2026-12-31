@@ -1,20 +1,18 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "e132c266bb4e9f39",
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 32,
-      "end": 32,
+      "lines": 1,
       "name": "E6 title: after it, main comes in with git fetch and git merge origin/main, never by rebasing",
-      "fingerprint": "bab16162d1f0c892"
+      "fingerprint": "bab1-bab16162d1f0c892"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 34,
-      "end": 34,
+      "lines": 1,
       "name": "E6: until its first push a branch may be rebased; E6: after it, main comes in with git fetch and git merge origin/main, never by rebasing; E6: a pushed branch is never force-pushed; E6: Dependabot rebases and force-pushes its own branches; no one else pushes there except to fix them",
-      "fingerprint": "13c345b4333ae186"
+      "fingerprint": "13c3-13c345b4333ae186"
     }
   ],
   "proofs": [],

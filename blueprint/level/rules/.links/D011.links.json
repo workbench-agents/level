@@ -1,27 +1,24 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "210ce9f9c3e3c54e",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 53,
-      "end": 53,
+      "lines": 1,
       "name": "U7 title: a rule and its check go in one PR",
-      "fingerprint": "b52d3eb6c4aee21d"
+      "fingerprint": "b52d-b52d3eb6c4aee21d"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 55,
-      "end": 55,
-      "name": "U7, one PR: a rule and its check go in one PR; U7, one PR: else the rule states only what is true once merged; an issue its Enforced line names holds the rest",
-      "fingerprint": "a6db17fc4ebdab72"
-    },
-    {
-      "file": "src/level/files/contracts/agreements.md",
-      "start": 56,
-      "end": 56,
+      "lines": 1,
       "name": "U7, no check: \"Nothing (judgement)\" is a complete Enforced line",
-      "fingerprint": "3c47ec4a42803374"
+      "fingerprint": "3c47-3c47ec4a42803374"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
+      "name": "U7, one PR: a rule and its check go in one PR; U7, one PR: else the rule states only what is true once merged; an issue its Enforced line names holds the rest",
+      "fingerprint": "a6db-a6db17fc4ebdab72"
     }
   ],
   "proofs": [],

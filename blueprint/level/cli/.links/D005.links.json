@@ -4,159 +4,137 @@
   "anchors": [
     {
       "file": "plugin/lib/pin.sh",
-      "start": 6,
-      "end": 6,
+      "lines": 1,
       "name": "SETTINGS: the settings are .workbench.toml at the repo's root",
-      "fingerprint": "1b78c6d257bc5d26"
+      "fingerprint": "1b78-1b78c6d257bc5d26"
     },
     {
       "file": "plugin/lib/pin.sh",
-      "start": 8,
-      "end": 15,
+      "lines": 8,
       "name": "pin_of: the plugin's shell reads one form of the pin",
-      "fingerprint": "ee6234cfd02c66f3"
+      "fingerprint": "d66a-ee6234cfd02c66f3"
     },
     {
       "file": "src/level/cli.py",
-      "start": 41,
-      "end": 49,
+      "lines": 9,
       "name": "git_env and git_root: the settings are .workbench.toml at the repo's root",
-      "fingerprint": "d7e7071c284736bb"
+      "fingerprint": "5249-d7e7071c284736bb"
     },
     {
       "file": "src/level/setup.py",
-      "start": 12,
-      "end": 12,
+      "lines": 1,
       "name": "FILE: the settings are .workbench.toml at the repo's root",
-      "fingerprint": "9fe27569a73ed85b"
+      "fingerprint": "9fe2-9fe27569a73ed85b"
     },
     {
       "file": "src/level/setup.py",
-      "start": 36,
-      "end": 48,
-      "name": "the form, and find_pin: level refuses a pin in another form",
-      "fingerprint": "fc10893d2ff34c8b"
-    },
-    {
-      "file": "src/level/setup.py",
-      "start": 51,
-      "end": 78,
-      "name": "read_pin: it has a section per workbench tool; level reads [level] alone and ignores the others",
-      "fingerprint": "fd6da95e2a832c6f"
-    },
-    {
-      "file": "src/level/setup.py",
-      "start": 60,
-      "end": 70,
+      "lines": 11,
       "name": "read_pin: [level] holds version, and another key in it is refused",
-      "fingerprint": "1996eca93a414156"
+      "fingerprint": "d6ad-1996eca93a414156"
     },
     {
       "file": "src/level/setup.py",
-      "start": 71,
-      "end": 77,
+      "lines": 28,
+      "name": "read_pin: it has a section per workbench tool; level reads [level] alone and ignores the others",
+      "fingerprint": "35d3-fd6da95e2a832c6f"
+    },
+    {
+      "file": "src/level/setup.py",
+      "lines": 7,
       "name": "read_pin: level refuses a pin in another form",
-      "fingerprint": "3ebef489a608daad"
+      "fingerprint": "2647-3ebef489a608daad"
     },
     {
       "file": "src/level/setup.py",
-      "start": 81,
-      "end": 108,
+      "lines": 13,
+      "name": "the form, and find_pin: level refuses a pin in another form",
+      "fingerprint": "2c1e-fc10893d2ff34c8b"
+    },
+    {
+      "file": "src/level/setup.py",
+      "lines": 28,
       "name": "with_pin: level writes [level] alone",
-      "fingerprint": "104192906e443004"
+      "fingerprint": "0b3a-104192906e443004"
     },
     {
       "file": "src/level/setup.py",
-      "start": 85,
-      "end": 96,
+      "lines": 12,
       "name": "with_pin: repo setup writes that form",
-      "fingerprint": "bb2c72b7ffde8f8c"
+      "fingerprint": "564d-bb2c72b7ffde8f8c"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 68,
-      "end": 84,
+      "lines": 17,
       "name": "test_a_bad_settings_file_is_refused: [level] holds version, and another key in it is refused",
-      "fingerprint": "729b23569ad8986b"
+      "fingerprint": "af34-729b23569ad8986b"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 112,
-      "end": 132,
-      "name": "test_setup_changes_only_level_s_pin_in_a_file_other_tools_share: it has a section per workbench tool; test_setup_changes_only_level_s_pin_in_a_file_other_tools_share: level reads [level] alone and ignores the others; test_setup_changes_only_level_s_pin_in_a_file_other_tools_share: level writes [level] alone; test_setup_changes_only_level_s_pin_in_a_file_other_tools_share: repo setup writes that form",
-      "fingerprint": "3a381623398fb913"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 135,
-      "end": 150,
+      "lines": 16,
       "name": "test_a_pin_the_plugin_cannot_read_is_refused: level refuses a pin in another form",
-      "fingerprint": "b47ebb1593e6a897"
+      "fingerprint": "af34-b47ebb1593e6a897"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 153,
-      "end": 158,
-      "name": "test_setup_refuses_to_pin_inside_a_string: level writes [level] alone",
-      "fingerprint": "e8f028648dc87309"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 170,
-      "end": 174,
+      "lines": 5,
       "name": "test_a_repo_with_no_pin_is_refused: it has a section per workbench tool; test_a_repo_with_no_pin_is_refused: level reads [level] alone and ignores the others",
-      "fingerprint": "6367e5783325ab87"
+      "fingerprint": "2442-6367e5783325ab87"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 177,
-      "end": 182,
-      "name": "test_it_acts_on_the_root_of_the_repo_from_a_subfolder: the settings are .workbench.toml at the repo's root",
-      "fingerprint": "4fa63bfae2c83767"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 224,
-      "end": 233,
+      "lines": 10,
       "name": "test_git_s_location_variables_do_not_move_the_repo: the settings are .workbench.toml at the repo's root",
-      "fingerprint": "fbfd894278a9c44f"
+      "fingerprint": "e3b4-fbfd894278a9c44f"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 6,
+      "name": "test_it_acts_on_the_root_of_the_repo_from_a_subfolder: the settings are .workbench.toml at the repo's root",
+      "fingerprint": "988f-4fa63bfae2c83767"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 21,
+      "name": "test_setup_changes_only_level_s_pin_in_a_file_other_tools_share: it has a section per workbench tool; test_setup_changes_only_level_s_pin_in_a_file_other_tools_share: level reads [level] alone and ignores the others; test_setup_changes_only_level_s_pin_in_a_file_other_tools_share: level writes [level] alone; test_setup_changes_only_level_s_pin_in_a_file_other_tools_share: repo setup writes that form",
+      "fingerprint": "af34-3a381623398fb913"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 6,
+      "name": "test_setup_refuses_to_pin_inside_a_string: level writes [level] alone",
+      "fingerprint": "db35-e8f028648dc87309"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 90,
-      "end": 107,
-      "name": "test_the_shell_and_the_python_read_the_same_pin: the plugin's shell reads one form of the pin",
-      "fingerprint": "e808ce566a4b6094"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 111,
-      "end": 130,
+      "lines": 20,
       "name": "test_a_pin_in_a_form_the_shell_does_not_follow_is_refused: the plugin's shell reads one form of the pin; test_a_pin_in_a_form_the_shell_does_not_follow_is_refused: level refuses a pin in another form",
-      "fingerprint": "091fb8fab4abdfdc"
+      "fingerprint": "af34-091fb8fab4abdfdc"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 133,
-      "end": 146,
-      "name": "test_the_shell_takes_no_other_version_for_the_pin: the plugin's shell reads one form of the pin",
-      "fingerprint": "8bf114230e803cc1"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 187,
-      "end": 192,
+      "lines": 6,
       "name": "test_the_launcher_runs_the_pinned_release_by_its_commit: the settings are .workbench.toml at the repo's root",
-      "fingerprint": "e94e4f6d9963f277"
+      "fingerprint": "ecc8-e94e4f6d9963f277"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 18,
+      "name": "test_the_shell_and_the_python_read_the_same_pin: the plugin's shell reads one form of the pin",
+      "fingerprint": "af34-e808ce566a4b6094"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 14,
+      "name": "test_the_shell_takes_no_other_version_for_the_pin: the plugin's shell reads one form of the pin",
+      "fingerprint": "af34-8bf114230e803cc1"
     },
     {
       "file": "tests/test_rules.py",
-      "start": 48,
-      "end": 51,
+      "lines": 4,
       "name": "test_a_file_level_cannot_use_is_refused_at_each_start: [level] holds version, and another key in it is refused",
-      "fingerprint": "5e6bfdb12bfc3d8a"
+      "fingerprint": "cf5b-5e6bfdb12bfc3d8a"
     }
   ],
   "references": {}

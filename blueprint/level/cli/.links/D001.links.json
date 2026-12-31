@@ -4,75 +4,65 @@
   "anchors": [
     {
       "file": "src/level/cli.py",
-      "start": 83,
-      "end": 85,
+      "lines": 3,
       "name": "repo setup: repo setup sets [level] version in .workbench.toml",
-      "fingerprint": "2df6a27847ef6f93"
+      "fingerprint": "4054-2df6a27847ef6f93"
     },
     {
       "file": "src/level/setup.py",
-      "start": 30,
-      "end": 30,
-      "name": "line endings as they are: it changes no other byte of the file",
-      "fingerprint": "97eb5834c271f3f3"
-    },
-    {
-      "file": "src/level/setup.py",
-      "start": 81,
-      "end": 108,
-      "name": "with_pin: repo setup sets [level] version in .workbench.toml; with_pin: it changes no other byte of the file",
-      "fingerprint": "104192906e443004"
-    },
-    {
-      "file": "src/level/setup.py",
-      "start": 112,
-      "end": 121,
-      "name": "setup: repo setup sets [level] version in .workbench.toml; setup: it writes nothing else in the repo",
-      "fingerprint": "8fb4aae7f6658e3d"
-    },
-    {
-      "file": "src/level/setup.py",
-      "start": 117,
-      "end": 117,
-      "name": "written as bytes: it changes no other byte of the file",
-      "fingerprint": "e27e07ff86d9ae15"
-    },
-    {
-      "file": "src/level/setup.py",
-      "start": 123,
-      "end": 124,
+      "lines": 2,
       "name": "changes: when the pin moves, the reply links the comparison of the two versions",
-      "fingerprint": "1b7c322f5db34c7c"
+      "fingerprint": "efab-1b7c322f5db34c7c"
+    },
+    {
+      "file": "src/level/setup.py",
+      "lines": 1,
+      "name": "line endings as they are: it changes no other byte of the file",
+      "fingerprint": "97eb-97eb5834c271f3f3"
+    },
+    {
+      "file": "src/level/setup.py",
+      "lines": 10,
+      "name": "setup: repo setup sets [level] version in .workbench.toml; setup: it writes nothing else in the repo",
+      "fingerprint": "a461-8fb4aae7f6658e3d"
+    },
+    {
+      "file": "src/level/setup.py",
+      "lines": 28,
+      "name": "with_pin: repo setup sets [level] version in .workbench.toml; with_pin: it changes no other byte of the file",
+      "fingerprint": "0b3a-104192906e443004"
+    },
+    {
+      "file": "src/level/setup.py",
+      "lines": 1,
+      "name": "written as bytes: it changes no other byte of the file",
+      "fingerprint": "e27e-e27e07ff86d9ae15"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 112,
-      "end": 132,
+      "lines": 21,
       "name": "test_setup_changes_only_level_s_pin_in_a_file_other_tools_share: it changes no other byte of the file",
-      "fingerprint": "3a381623398fb913"
+      "fingerprint": "af34-3a381623398fb913"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 153,
-      "end": 158,
-      "name": "test_setup_refuses_to_pin_inside_a_string: it changes no other byte of the file",
-      "fingerprint": "e8f028648dc87309"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 215,
-      "end": 221,
+      "lines": 7,
       "name": "test_setup_moves_a_repo_pinned_to_another_version: repo setup sets [level] version in .workbench.toml; test_setup_moves_a_repo_pinned_to_another_version: when the pin moves, the reply links the comparison of the two versions",
-      "fingerprint": "c0d6857726a7071c"
+      "fingerprint": "7cc8-c0d6857726a7071c"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 6,
+      "name": "test_setup_refuses_to_pin_inside_a_string: it changes no other byte of the file",
+      "fingerprint": "db35-e8f028648dc87309"
     },
     {
       "file": "tests/test_setup.py",
-      "start": 14,
-      "end": 18,
+      "lines": 5,
       "name": "test_setup_writes_the_pin_and_nothing_else: repo setup sets [level] version in .workbench.toml; test_setup_writes_the_pin_and_nothing_else: it writes nothing else in the repo; test_setup_writes_the_pin_and_nothing_else: when the pin moves, the reply links the comparison of the two versions",
-      "fingerprint": "5a3e211eb4e7e805"
+      "fingerprint": "3c55-5a3e211eb4e7e805"
     }
   ],
   "references": {}

@@ -1,13 +1,12 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "0e4584b3a9a6a189",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 31,
-      "end": 31,
+      "lines": 1,
       "name": "written where the work's discussed decisions are, marked delegated: the record, else the issue; the impact level is not kept",
-      "fingerprint": "1ff8e25525943ed2"
+      "fingerprint": "1ff8-1ff8e25525943ed2"
     }
   ],
   "proofs": [],

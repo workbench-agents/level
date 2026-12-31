@@ -4,110 +4,95 @@
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
-      "start": 6,
-      "end": 6,
+      "lines": 1,
       "name": "a compaction counts as a start",
-      "fingerprint": "06b4d251d8c053c9"
+      "fingerprint": "06b4-06b4d251d8c053c9"
     },
     {
       "file": "plugin/hooks/hooks.json",
-      "start": 89,
-      "end": 131,
+      "lines": 43,
       "name": "after a Bash or EnterWorktree call",
-      "fingerprint": "604324b222d47683"
+      "fingerprint": "cf16-604324b222d47683"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 28,
-      "end": 28,
+      "lines": 1,
       "name": "the folder: noted in the user's cache",
-      "fingerprint": "4265385065e893b0"
+      "fingerprint": "4265-4265385065e893b0"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 31,
-      "end": 34,
-      "name": "the rules load if the repo pins a version not loaded since the last start or compaction; a subagent loads at its start alone",
-      "fingerprint": "20e67d0b6c23bd42"
-    },
-    {
-      "file": "plugin/hooks/rules.sh",
-      "start": 39,
-      "end": 44,
+      "lines": 6,
       "name": "the repo the agent is in, else the session's first",
-      "fingerprint": "c79f57f19920a742"
+      "fingerprint": "5f90-c79f57f19920a742"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 64,
-      "end": 66,
+      "lines": 4,
+      "name": "the rules load if the repo pins a version not loaded since the last start or compaction; a subagent loads at its start alone",
+      "fingerprint": "3359-20e67d0b6c23bd42"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "lines": 3,
       "name": "the rules load if the repo pins a version not loaded since the last start or compaction; noted in the user's cache; if the cache can't be written, a move loads none; a subagent loads at its start alone",
-      "fingerprint": "2cb76f4453431267"
+      "fingerprint": "5568-2cb76f4453431267"
     },
     {
       "file": "plugin/lib/pin.sh",
-      "start": 30,
-      "end": 35,
+      "lines": 6,
       "name": "the tool's folder in the cache: noted in the user's cache",
-      "fingerprint": "f696540b2f95c06d"
+      "fingerprint": "60cc-f696540b2f95c06d"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 81,
-      "end": 92,
-      "name": "test_there_is_a_hook_for_each_part_for: after a Bash or EnterWorktree call; test_there_is_a_hook_for_each_part_for: a compaction counts as a start",
-      "fingerprint": "85f438a29f5c8cb9"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 389,
-      "end": 402,
-      "name": "test_a_session_that_moves: the rules load if the repo pins a version not loaded since the last start or compaction",
-      "fingerprint": "f9e6f71e084e1c02"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 405,
-      "end": 412,
-      "name": "test_a_move_loads: the rules load if the repo pins a version not loaded since the last start or compaction",
-      "fingerprint": "25ef87efa3bb1912"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 415,
-      "end": 426,
+      "lines": 12,
       "name": "test_a_compaction: the repo the agent is in, else the session's first; test_a_compaction: the rules load if the repo pins a version not loaded since the last start or compaction; test_a_compaction: a subagent loads at its start alone",
-      "fingerprint": "8bd6966fd5c76e25"
+      "fingerprint": "92c4-8bd6966fd5c76e25"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 429,
-      "end": 434,
-      "name": "test_outside_a_repo_that_uses: the repo the agent is in, else the session's first",
-      "fingerprint": "17c5c8ca2bed1efe"
+      "lines": 8,
+      "name": "test_a_move_loads: the rules load if the repo pins a version not loaded since the last start or compaction",
+      "fingerprint": "e6d3-25ef87efa3bb1912"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 437,
-      "end": 440,
+      "lines": 14,
+      "name": "test_a_session_that_moves: the rules load if the repo pins a version not loaded since the last start or compaction",
+      "fingerprint": "0a43-f9e6f71e084e1c02"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 4,
       "name": "test_a_subagent: a subagent loads at its start alone",
-      "fingerprint": "14afdce0c679e60d"
+      "fingerprint": "309c-14afdce0c679e60d"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 452,
-      "end": 456,
-      "name": "test_with_no_cache: noted in the user's cache; test_with_no_cache: if the cache can't be written, a move loads none",
-      "fingerprint": "e4999be3ab0c2b11"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 459,
-      "end": 464,
+      "lines": 6,
       "name": "test_of_calls: the rules load if the repo pins a version not loaded since the last start or compaction",
-      "fingerprint": "60513ad1745c6630"
+      "fingerprint": "1d72-60513ad1745c6630"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 6,
+      "name": "test_outside_a_repo_that_uses: the repo the agent is in, else the session's first",
+      "fingerprint": "2586-17c5c8ca2bed1efe"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 12,
+      "name": "test_there_is_a_hook_for_each_part_for: after a Bash or EnterWorktree call; test_there_is_a_hook_for_each_part_for: a compaction counts as a start",
+      "fingerprint": "5b22-85f438a29f5c8cb9"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 5,
+      "name": "test_with_no_cache: noted in the user's cache; test_with_no_cache: if the cache can't be written, a move loads none",
+      "fingerprint": "eb12-e4999be3ab0c2b11"
     }
   ],
   "references": {}
