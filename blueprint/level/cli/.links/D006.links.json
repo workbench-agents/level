@@ -41,15 +41,15 @@
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 160,
-      "end": 165,
+      "start": 161,
+      "end": 167,
       "name": "test_a_command_refuses_to_run_as_another_version_than_the_pin: every command but repo setup refuses to run as another version than the pin, with version_mismatch; test_a_command_refuses_to_run_as_another_version_than_the_pin: the hint says how to run the pinned one",
-      "fingerprint": "a4561f2b5ad6af6f"
+      "fingerprint": "f738ae105ee14c75"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 212,
-      "end": 218,
+      "start": 215,
+      "end": 221,
       "name": "test_setup_moves_a_repo_pinned_to_another_version: repo setup runs as any version",
       "fingerprint": "c0d6857726a7071c"
     }

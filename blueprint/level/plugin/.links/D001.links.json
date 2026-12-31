@@ -5,9 +5,9 @@
     {
       "file": "plugin/bin/level",
       "start": 20,
-      "end": 52,
+      "end": 46,
       "name": "the rules are those of the version .workbench.toml pins",
-      "fingerprint": "e720c6f9d54770bd"
+      "fingerprint": "3d411943c102ce62"
     },
     {
       "file": "plugin/hooks/hooks.json",
@@ -25,6 +25,13 @@
     },
     {
       "file": "plugin/hooks/rules.sh",
+      "start": 20,
+      "end": 22,
+      "name": "finds the repo: the hooks load the rules into the context",
+      "fingerprint": "a95797d0e5d15382"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
       "start": 24,
       "end": 28,
       "name": "the hooks load the rules into the context",
@@ -35,44 +42,58 @@
       "start": 43,
       "end": 47,
       "name": "the hooks load the rules into the context",
-      "fingerprint": "1a8ccab46ea621a3"
+      "fingerprint": "65d80af9e98dff26"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 68,
-      "end": 78,
+      "start": 69,
+      "end": 79,
       "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: a SessionStart hook on startup, resume, clear, compact and fork; test_there_is_a_hook_for_each_part_for_sessions_and_subagents: a SubagentStart hook",
       "fingerprint": "76c52723598ffdb0"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 169,
-      "end": 173,
+      "start": 187,
+      "end": 192,
       "name": "test_the_launcher_runs_the_pinned_release_by_its_commit: the rules are those of the version .workbench.toml pins",
-      "fingerprint": "0014bd8b228d71ac"
+      "fingerprint": "e94e4f6d9963f277"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 176,
-      "end": 179,
+      "start": 195,
+      "end": 198,
       "name": "test_the_launcher_runs_the_pinned_tag_when_its_commit_cannot_be_looked_up: the rules are those of the version .workbench.toml pins",
-      "fingerprint": "5971115c50d4d36d"
+      "fingerprint": "a9fb9481174cd95a"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 220,
-      "end": 229,
+      "start": 265,
+      "end": 274,
       "name": "test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: the hooks load the rules into the context",
       "fingerprint": "2ac6960d834412f1"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 232,
-      "end": 236,
+      "start": 277,
+      "end": 281,
       "name": "test_a_session_started_in_a_subfolder_gets_the_rules_too: the hooks load the rules into the context",
       "fingerprint": "88605eb0739f8fba"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 284,
+      "end": 291,
+      "name": "test_git_s_location_variables_do_not_hide_the_rules: the hooks load the rules into the context",
+      "fingerprint": "88ee8450beb14f07"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 335,
+      "end": 338,
+      "name": "test_the_hook_runs_the_plugin_s_own_launcher: the hooks load the rules into the context",
+      "fingerprint": "6f064835645e3014"
     },
     {
       "file": "tests/test_setup.py",

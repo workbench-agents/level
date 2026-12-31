@@ -48,22 +48,22 @@
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 111,
-      "end": 131,
+      "start": 112,
+      "end": 132,
       "name": "test_setup_changes_only_level_s_pin_in_a_file_other_tools_share: it changes no other byte of the file",
       "fingerprint": "3a381623398fb913"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 152,
-      "end": 157,
+      "start": 153,
+      "end": 158,
       "name": "test_setup_refuses_to_pin_inside_a_string: it changes no other byte of the file",
       "fingerprint": "e8f028648dc87309"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 212,
-      "end": 218,
+      "start": 215,
+      "end": 221,
       "name": "test_setup_moves_a_repo_pinned_to_another_version: repo setup sets [level] version in .workbench.toml; test_setup_moves_a_repo_pinned_to_another_version: when the pin moves, the reply links the comparison of the two versions",
       "fingerprint": "c0d6857726a7071c"
     },

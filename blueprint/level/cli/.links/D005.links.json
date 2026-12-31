@@ -76,73 +76,80 @@
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 67,
-      "end": 83,
+      "start": 68,
+      "end": 84,
       "name": "test_a_bad_settings_file_is_refused: [level] holds version, and another key in it is refused",
       "fingerprint": "729b23569ad8986b"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 111,
-      "end": 131,
+      "start": 112,
+      "end": 132,
       "name": "test_setup_changes_only_level_s_pin_in_a_file_other_tools_share: it has a section per workbench tool; test_setup_changes_only_level_s_pin_in_a_file_other_tools_share: level reads [level] alone and ignores the others; test_setup_changes_only_level_s_pin_in_a_file_other_tools_share: level writes [level] alone; test_setup_changes_only_level_s_pin_in_a_file_other_tools_share: repo setup writes that form",
       "fingerprint": "3a381623398fb913"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 134,
-      "end": 149,
+      "start": 135,
+      "end": 150,
       "name": "test_a_pin_the_plugin_cannot_read_is_refused: level refuses a pin in another form",
       "fingerprint": "b47ebb1593e6a897"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 152,
-      "end": 157,
+      "start": 153,
+      "end": 158,
       "name": "test_setup_refuses_to_pin_inside_a_string: level writes [level] alone",
       "fingerprint": "e8f028648dc87309"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 168,
-      "end": 172,
+      "start": 170,
+      "end": 174,
       "name": "test_a_repo_with_no_pin_is_refused: it has a section per workbench tool; test_a_repo_with_no_pin_is_refused: level reads [level] alone and ignores the others",
       "fingerprint": "6367e5783325ab87"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 175,
-      "end": 179,
+      "start": 177,
+      "end": 182,
       "name": "test_it_acts_on_the_root_of_the_repo_from_a_subfolder: the settings are .workbench.toml at the repo's root",
-      "fingerprint": "fd9b45efe41de518"
+      "fingerprint": "4fa63bfae2c83767"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 221,
-      "end": 230,
+      "start": 224,
+      "end": 233,
       "name": "test_git_s_location_variables_do_not_move_the_repo: the settings are .workbench.toml at the repo's root",
       "fingerprint": "fbfd894278a9c44f"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 89,
-      "end": 106,
+      "start": 90,
+      "end": 107,
       "name": "test_the_shell_and_the_python_read_the_same_pin: the plugin's shell reads one form of the pin",
       "fingerprint": "e808ce566a4b6094"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 110,
-      "end": 129,
+      "start": 111,
+      "end": 130,
       "name": "test_a_pin_in_a_form_the_shell_does_not_follow_is_refused: the plugin's shell reads one form of the pin; test_a_pin_in_a_form_the_shell_does_not_follow_is_refused: level refuses a pin in another form",
       "fingerprint": "091fb8fab4abdfdc"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 169,
-      "end": 173,
+      "start": 133,
+      "end": 146,
+      "name": "test_the_shell_takes_no_other_version_for_the_pin: the plugin's shell reads one form of the pin",
+      "fingerprint": "8bf114230e803cc1"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 187,
+      "end": 192,
       "name": "test_the_launcher_runs_the_pinned_release_by_its_commit: the settings are .workbench.toml at the repo's root",
-      "fingerprint": "0014bd8b228d71ac"
+      "fingerprint": "e94e4f6d9963f277"
     },
     {
       "file": "tests/test_rules.py",
