@@ -304,12 +304,15 @@ def test_git_s_location_variables_do_not_hide_the_rules(repo: Path, tools: Path,
     assert context(run(RULES, ["SessionStart", "1"], repo / "sub", env)).startswith("level's rules, part 1")
 
 
-def test_the_hook_keeps_nothing_in_the_repo_or_the_home_folder(repo: Path, tools: Path) -> None:
+def test_the_hook_keeps_no_copy_of_the_rules(repo: Path, tools: Path) -> None:
     (repo / ".workbench.toml").write_text(f'[level]\nversion = "{cli.version()}"\n')
     before = sorted(repo.rglob("*"))
     run(RULES, ["SessionStart", "1"], repo, level(tools))
     run(RULES, ["SessionStart", "1"], repo, level(tools, "#!/bin/sh\nexit 3\n"))
-    assert sorted(repo.rglob("*")) == before
+    kept = [path for path in repo.rglob("*") if path not in before and path.is_file()]
+    # That the session has the part, in an empty file in the user's cache.
+    assert kept == [repo / f".cache/level/loaded/abc-1.1.{cli.version()}"]
+    assert not kept[0].read_text()
 
 
 @pytest.mark.parametrize(
