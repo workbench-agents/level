@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "180a857829d2874e",
+  "wording": "f71ba66857cb76f2",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
@@ -25,10 +25,10 @@
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 96,
-      "end": 96,
-      "name": "A question that stops the agent is also put on the issue; The agent goes on with what the stop does not hold back; The summary holds all building; A critical decision holds what depends on it; A critical finding holds its fix and the merge; A rule change holds the merge",
-      "fingerprint": "c863d69ee804b4d2"
+      "start": 97,
+      "end": 97,
+      "name": "A question that stops the agent is also put on the issue; The agent goes on with what the stop does not hold back; The summary holds all building; A critical de",
+      "fingerprint": "550776653aeba5fd"
     }
   ],
   "proofs": [],
