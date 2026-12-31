@@ -236,10 +236,11 @@ def test_a_session_started_in_a_subfolder_gets_the_rules_too(repo: Path, tools: 
     assert context(run(RULES, ["SessionStart", "1"], repo / "sub", level(tools))) == text
 
 
-def test_git_s_location_variables_do_not_hide_the_rules(repo: Path, tools: Path) -> None:
+@pytest.mark.parametrize(("variable", "folder"), [("GIT_DIR", ".git"), ("GIT_WORK_TREE", "sub")])
+def test_git_s_location_variables_do_not_hide_the_rules(repo: Path, tools: Path, variable: str, folder: str) -> None:
     (repo / ".workbench.toml").write_text(f'[level]\nversion = "{cli.version()}"\n')
     (repo / "sub").mkdir()
-    env = {**level(tools), "GIT_DIR": str(repo / ".git")}
+    env = {**level(tools), variable: str(repo / folder)}
     assert context(run(RULES, ["SessionStart", "1"], repo / "sub", env)).startswith("level's rules, part 1")
 
 
