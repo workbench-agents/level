@@ -6,21 +6,21 @@
       "file": "src/level/files/CONTRACTS.md",
       "start": 3,
       "end": 3,
-      "name": "rules bind the agent in a repo that installs level; the repo's own rules stay",
-      "fingerprint": "b6ae3816354551cd"
+      "name": "the rules bind the agent in a repo that installs level, and add to its own",
+      "fingerprint": "cbaacd124274b0e0"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
       "start": 3,
       "end": 3,
-      "name": "decides with the user, writes decisions down, talks to the user",
+      "name": "decisions with the user, writing them down, talking to the user",
       "fingerprint": "b67bda7f3532c331"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 3,
       "end": 3,
-      "name": "works an issue through to a merged PR; conventions of the code it writes",
+      "name": "working an issue through review, and conventions of the code",
       "fingerprint": "a1ad510a6f5640ed"
     }
   ],

@@ -6,8 +6,8 @@
       "file": "src/level/files/CONTRACTS.md",
       "start": 3,
       "end": 3,
-      "name": "how the agent works with its user, whatever tooling the repo uses",
-      "fingerprint": "b6ae3816354551cd"
+      "name": "a rule belongs in level when it would hold whatever tooling the repo uses",
+      "fingerprint": "cbaacd124274b0e0"
     }
   ],
   "proofs": [],

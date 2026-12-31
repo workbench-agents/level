@@ -6,21 +6,21 @@
       "file": "src/level/files/CONTRACTS.md",
       "start": 3,
       "end": 3,
-      "name": "the index of the shipped rules: level ships the rules for how an AI coding agent works with its user",
-      "fingerprint": "b6ae3816354551cd"
+      "name": "level ships the rules for how an AI coding agent works with its user",
+      "fingerprint": "cbaacd124274b0e0"
     },
     {
       "file": "src/level/rules.py",
       "start": 16,
       "end": 27,
-      "name": "level ships the rules, and prints them",
+      "name": "level ships the rules for how an AI coding agent works with its user",
       "fingerprint": "8b9055c4192ef72d"
     },
     {
       "file": "src/level/setup.py",
       "start": 111,
       "end": 125,
-      "name": "setup: they are pinned by version in a repo",
+      "name": "they are pinned by version in a repo",
       "fingerprint": "818e12341740f049"
     }
   ],
@@ -29,14 +29,14 @@
       "file": "tests/test_rules.py",
       "start": 20,
       "end": 27,
-      "name": "level ships the rules, and prints them",
+      "name": "level ships the rules for how an AI coding agent works with its user",
       "fingerprint": "d7a2f14f95ebfd6f"
     },
     {
       "file": "tests/test_setup.py",
       "start": 14,
       "end": 18,
-      "name": "test_setup_writes_the_pin_and_nothing_else: they are pinned by version in a repo",
+      "name": "they are pinned by version in a repo",
       "fingerprint": "5a3e211eb4e7e805"
     }
   ],
