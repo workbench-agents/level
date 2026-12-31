@@ -1,39 +1,39 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "3da67701cef313a5",
   "anchors": [
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 32,
-      "end": 37,
+      "start": 54,
+      "end": 59,
       "name": "each has the agent tell the user",
       "fingerprint": "463e071360b20fb2"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 39,
-      "end": 42,
+      "start": 69,
+      "end": 71,
       "name": "when no version can be read, the first part's hook says so",
-      "fingerprint": "fc5a75cdab946459"
+      "fingerprint": "2511b7bc3bb7f8fd"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 43,
-      "end": 43,
+      "start": 72,
+      "end": 72,
       "name": "the notice holds level's reply",
       "fingerprint": "899d27fd374d366a"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 43,
-      "end": 52,
+      "start": 72,
+      "end": 81,
       "name": "when the pinned level does not print a part, that part's hook says so",
-      "fingerprint": "cc5581e43172c43a"
+      "fingerprint": "3bfc950c48b1e9f0"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 52,
-      "end": 52,
+      "start": 81,
+      "end": 81,
       "name": "the notice holds level's reply",
       "fingerprint": "69b9a2510afae1a7"
     },
@@ -55,43 +55,43 @@
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 90,
-      "end": 107,
+      "start": 103,
+      "end": 120,
       "name": "test_the_shell_and_the_python_read_the_same_pin: when no version can be read, the first part's hook says so",
       "fingerprint": "e808ce566a4b6094"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 111,
-      "end": 130,
+      "start": 124,
+      "end": 143,
       "name": "test_a_pin_in_a_form_the_shell_does_not_follow_is_refused: when no version can be read, the first part's hook says so",
       "fingerprint": "091fb8fab4abdfdc"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 133,
-      "end": 146,
+      "start": 146,
+      "end": 159,
       "name": "test_the_shell_takes_no_other_version_for_the_pin: when no version can be read, the first part's hook says so",
       "fingerprint": "8bf114230e803cc1"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 302,
-      "end": 325,
+      "start": 318,
+      "end": 341,
       "name": "test_a_part_level_does_not_print_is_told_with_the_reason: each has the agent tell the user; test_a_part_level_does_not_print_is_told_with_the_reason: the notice holds level's reply; test_a_part_level_does_not_print_is_told_with_the_reason: when the pinned level does not print a part, that part's hook says so",
       "fingerprint": "e49cd71c6368af52"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 328,
-      "end": 332,
+      "start": 344,
+      "end": 348,
       "name": "test_with_no_pin_the_first_part_alone_says_so: when no version can be read, the first part's hook says so",
       "fingerprint": "6f2cb49bed12d612"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 341,
-      "end": 358,
+      "start": 357,
+      "end": 374,
       "name": "test_a_level_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: when the pinned level does not print a part, that part's hook says so",
       "fingerprint": "b35b2f98fe35567d"
     }
