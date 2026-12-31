@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -289,7 +290,7 @@ def test_a_session_that_moves_into_a_repo_gets_its_rules_once(tmp_path: Path, to
     reply = run(RULES, ["PostToolUse", "1"], repo, env=env, started=tmp_path)
     assert reply is not None
     assert reply["hookSpecificOutput"]["hookEventName"] == "PostToolUse"
-    assert context(reply).startswith("This session is now in a repo that pins level 1.2.3. There, these")
+    assert context(reply).startswith("This session is now in a repo that pins level 1.2.3. In it, these")
     assert context(reply).endswith("\n\nrules of 1.2.3")
     assert run(RULES, ["PostToolUse", "1"], repo, env=env, started=tmp_path) is None
     assert (
@@ -314,6 +315,8 @@ def test_a_compaction_and_a_subagent_load_the_rules_of_the_repo_the_session_move
     first, other = pinned(tmp_path / "a", "1.2.3"), pinned(tmp_path / "b", "2.0.0")
     run(RULES, ["SessionStart", "1"], first, env=env)
     assert context(run(RULES, ["SubagentStart", "1"], other, env=env, started=first)) == "rules of 2.0.0"
+    # What the subagent loaded, the session does not have.
+    assert "rules of 2.0.0" in context(run(RULES, ["PostToolUse", "1"], other, env=env, started=first))
     assert context(run(RULES, ["SessionStart", "1"], other, env=env, started=first)) == "rules of 2.0.0"
     # The compaction dropped the first repo's.
     assert "rules of 1.2.3" in context(run(RULES, ["PostToolUse", "1"], first, env=env))
@@ -345,3 +348,11 @@ def test_with_no_cache_to_write_a_move_loads_nothing_and_a_start_still_does(repo
     env = level(tools, PRINTS_ITS_PIN) | {"XDG_CACHE_HOME": "/dev/null"}
     assert context(run(RULES, ["SessionStart", "1"], repo, env=env)) == "rules of 1.2.3"
     assert run(RULES, ["PostToolUse", "1"], repo, env=env) is None
+
+
+def test_of_calls_side_by_side_one_loads_the_rules(tmp_path: Path, tools: Path) -> None:
+    env, repo = level(tools, PRINTS_ITS_PIN), pinned(tmp_path / "repo", "1.2.3")
+    run(RULES, ["SessionStart", "1"], tmp_path, env=env)
+    with ThreadPoolExecutor(8) as pool:
+        replies = list(pool.map(lambda _: run(RULES, ["PostToolUse", "1"], repo, env=env, started=tmp_path), range(8)))
+    assert sum(reply is not None for reply in replies) == 1
