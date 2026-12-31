@@ -32,5 +32,35 @@
     }
   ],
   "proofs": [],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The rules bind an AI coding agent in a repo that installs level",
+      "note": "No test reads the words. The line that makes them binding (`win where they disagree`) is src/level/files/CONTRACTS.md:5, which is not linked."
+    },
+    {
+      "claim": "They say how it sorts and discusses decisions with the user",
+      "note": "No test reads what the rules say."
+    },
+    {
+      "claim": "They say how it writes decisions down",
+      "note": "No test reads what the rules say."
+    },
+    {
+      "claim": "They say how it talks to the user",
+      "note": "No test reads what the rules say."
+    },
+    {
+      "claim": "They say how it works an issue through review",
+      "note": "No test reads what the rules say."
+    },
+    {
+      "claim": "They give the conventions of the code it writes",
+      "note": "No test reads what the rules say."
+    },
+    {
+      "claim": "They add to the repo's own tooling and rules",
+      "note": "No test reads what the rules say."
+    }
+  ]
 }

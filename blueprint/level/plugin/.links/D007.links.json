@@ -3,6 +3,13 @@
   "wording": "8f314ac1cdbe4662",
   "anchors": [
     {
+      "file": "plugin/bin/level",
+      "start": 23,
+      "end": 43,
+      "name": "each hook runs the pinned level's rules part <number>",
+      "fingerprint": "bacccd22df91fcc6"
+    },
+    {
       "file": "plugin/hooks/hooks.json",
       "start": 4,
       "end": 88,
@@ -62,6 +69,13 @@
     },
     {
       "file": "tests/test_plugin_hooks.py",
+      "start": 200,
+      "end": 205,
+      "name": "test_the_launcher_runs_the_pinned_release_by_its_commit: each hook runs the pinned level's rules part <number>",
+      "fingerprint": "e94e4f6d9963f277"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
       "start": 278,
       "end": 287,
       "name": "test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: each hook runs the pinned level's rules part <number>; test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: it puts the text of the reply into the context",
@@ -91,9 +105,9 @@
     {
       "file": "tests/test_plugin_hooks.py",
       "start": 443,
-      "end": 447,
-      "name": "a failure is not tried again until the next start",
-      "fingerprint": "ef8d568d651e0629"
+      "end": 449,
+      "name": "test_rules_that_fail: a failure is not tried again until the next start",
+      "fingerprint": "8645b8c64ae13ed7"
     }
   ],
   "references": {}

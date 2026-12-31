@@ -103,5 +103,15 @@
       "fingerprint": "5a3e211eb4e7e805"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The repo holds no copy of the rules",
+      "note": "No linked proof fails when the hook writes a copy into the repo. test_the_hook_keeps_no_copy_of_the_rules (tests/test_plugin_hooks.py:307-315) does, and is not linked here."
+    },
+    {
+      "claim": "The repo's CLAUDE.md gets no line",
+      "note": "The test's repo has no CLAUDE.md, so a setup that adds a line only to one that is already there leaves every test green. A test with a CLAUDE.md in the repo before setup is missing."
+    }
+  ]
 }

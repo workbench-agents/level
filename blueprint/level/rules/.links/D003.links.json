@@ -110,5 +110,11 @@
       "fingerprint": "5a3e211eb4e7e805"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "Without the plugin, .workbench.toml is just a file and nothing binds the agent",
+      "note": "The test's repo starts empty, so a setup that adds a line to a CLAUDE.md or .claude/settings.json already there would bind the agent without the plugin and leave every test green."
+    }
+  ]
 }

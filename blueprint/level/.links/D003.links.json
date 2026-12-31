@@ -131,5 +131,11 @@
       "fingerprint": "5a3e211eb4e7e805"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "rules holds what binds the agent",
+      "note": "No test reads what the files say: with the rules of a file emptied, or a rule kept somewhere else, every test stays green."
+    }
+  ]
 }

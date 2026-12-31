@@ -103,5 +103,15 @@
       "fingerprint": "212d05add7b7153c"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The rules do not depend on the order they arrive in",
+      "note": "The test shows that a part starts at a rule. A rule reworded to lean on the one before it (`as above`) leaves every test green."
+    },
+    {
+      "claim": "level's tests check that the hooks suffice for the parts",
+      "note": "The claim is about the tests: with the assertion at tests/test_rules.py:34 dropped, nothing fails. No test could well guard it."
+    }
+  ]
 }

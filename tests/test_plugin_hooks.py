@@ -440,11 +440,13 @@ def test_a_subagent_s_command_loads_nothing(repo: Path, tools: Path) -> None:
     assert run(RULES, ["PostToolUse", "1"], repo, env=env, agent="a1") is None
 
 
-def test_rules_that_fail_to_load_at_a_move_are_told_once(repo: Path, tools: Path) -> None:
+@pytest.mark.parametrize("event", ["SessionStart", "PostToolUse"])
+def test_rules_that_fail_to_load_are_told_once_until_the_next_start(repo: Path, tools: Path, event: str) -> None:
     pinned(repo, "1.2.3")
     env = level(tools, "#!/bin/sh\nexit 3\n")
-    assert "not loaded into this session" in context(run(RULES, ["PostToolUse", "1"], repo, env=env))
+    assert "not loaded into this session" in context(run(RULES, [event, "1"], repo, env=env))
     assert run(RULES, ["PostToolUse", "1"], repo, env=env) is None
+    assert "not loaded into this session" in context(run(RULES, ["SessionStart", "1"], repo, env=env))
 
 
 def test_with_no_cache_to_write_a_move_loads_nothing_and_a_start_still_does(repo: Path, tools: Path) -> None:

@@ -1,7 +1,14 @@
 {
   "state": "implemented",
-  "wording": "cf7e0fdf489449fb",
+  "wording": "08f9b8c1883f0e1e",
   "anchors": [
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 6,
+      "end": 6,
+      "name": "a compaction counts as a start",
+      "fingerprint": "06b4d251d8c053c9"
+    },
     {
       "file": "plugin/hooks/hooks.json",
       "start": 89,
@@ -11,81 +18,95 @@
     },
     {
       "file": "plugin/hooks/rules.sh",
+      "start": 28,
+      "end": 28,
+      "name": "the folder: noted in the user's cache",
+      "fingerprint": "4265385065e893b0"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
       "start": 31,
       "end": 34,
-      "name": "the rules load if that repo pins a version not loaded since the session started or was compacted; a subagent loads at its start alone",
+      "name": "the rules load if the repo pins a version not loaded since the last start or compaction; a subagent loads at its start alone",
       "fingerprint": "20e67d0b6c23bd42"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 37,
-      "end": 43,
-      "name": "the repo the agent is in, else the one the session started in",
-      "fingerprint": "87fa9818263fa949"
+      "start": 39,
+      "end": 44,
+      "name": "the repo the agent is in, else the session's first",
+      "fingerprint": "c79f57f19920a742"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 63,
-      "end": 65,
-      "name": "the rules load if that repo pins a version not loaded since the session started or was compacted; noted in the user's cache; a subagent loads at its start alone",
+      "start": 64,
+      "end": 66,
+      "name": "the rules load if the repo pins a version not loaded since the last start or compaction; noted in the user's cache; if the cache can't be written, a move loads none; a subagent loads at its start alone",
       "fingerprint": "2cb76f4453431267"
+    },
+    {
+      "file": "plugin/lib/pin.sh",
+      "start": 30,
+      "end": 35,
+      "name": "the tool's folder in the cache: noted in the user's cache",
+      "fingerprint": "f696540b2f95c06d"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 80,
-      "end": 87,
-      "name": "after a Bash or EnterWorktree call",
-      "fingerprint": "4ede342d5c3489f0"
+      "start": 81,
+      "end": 92,
+      "name": "test_there_is_a_hook_for_each_part_for: after a Bash or EnterWorktree call; test_there_is_a_hook_for_each_part_for: a compaction counts as a start",
+      "fingerprint": "85f438a29f5c8cb9"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 285,
-      "end": 298,
-      "name": "the rules load if that repo pins a version not loaded since the session started or was compacted",
+      "start": 389,
+      "end": 402,
+      "name": "test_a_session_that_moves: the rules load if the repo pins a version not loaded since the last start or compaction",
       "fingerprint": "f9e6f71e084e1c02"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 301,
-      "end": 308,
-      "name": "the rules load if that repo pins a version not loaded since the session started or was compacted",
+      "start": 405,
+      "end": 412,
+      "name": "test_a_move_loads: the rules load if the repo pins a version not loaded since the last start or compaction",
       "fingerprint": "25ef87efa3bb1912"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 311,
-      "end": 322,
-      "name": "the repo the agent is in, else the one the session started in; the rules load if that repo pins a version not loaded since the session started or was compacted; a subagent loads at its start alone",
+      "start": 415,
+      "end": 426,
+      "name": "test_a_compaction: the repo the agent is in, else the session's first; test_a_compaction: the rules load if the repo pins a version not loaded since the last start or compaction; test_a_compaction: a subagent loads at its start alone",
       "fingerprint": "8bd6966fd5c76e25"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 325,
-      "end": 330,
-      "name": "the repo the agent is in, else the one the session started in",
+      "start": 429,
+      "end": 434,
+      "name": "test_outside_a_repo_that_uses: the repo the agent is in, else the session's first",
       "fingerprint": "17c5c8ca2bed1efe"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 333,
-      "end": 336,
-      "name": "a subagent loads at its start alone",
+      "start": 437,
+      "end": 440,
+      "name": "test_a_subagent: a subagent loads at its start alone",
       "fingerprint": "14afdce0c679e60d"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 346,
-      "end": 350,
-      "name": "noted in the user's cache",
+      "start": 452,
+      "end": 456,
+      "name": "test_with_no_cache: noted in the user's cache; test_with_no_cache: if the cache can't be written, a move loads none",
       "fingerprint": "e4999be3ab0c2b11"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 353,
-      "end": 358,
-      "name": "the rules load if that repo pins a version not loaded since the session started or was compacted",
+      "start": 459,
+      "end": 464,
+      "name": "test_of_calls: the rules load if the repo pins a version not loaded since the last start or compaction",
       "fingerprint": "60513ad1745c6630"
     }
   ],

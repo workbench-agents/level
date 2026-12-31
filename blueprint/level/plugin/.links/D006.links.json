@@ -1,12 +1,12 @@
 {
   "state": "implemented",
-  "wording": "88f4c13a2e32a76d",
+  "wording": "13349414953f2cf0",
   "anchors": [
     {
       "file": "plugin/hooks/rules.sh",
       "start": 39,
       "end": 44,
-      "name": "outside a git repo: it says nothing when there is nothing to load; with no [level] in .workbench.toml, the hooks print nothing and exit 0",
+      "name": "outside a git repo: it says nothing when there is nothing to load; with no [level] in the agent's repo nor the session's first, the hooks print nothing and exit 0",
       "fingerprint": "c79f57f19920a742"
     },
     {
@@ -20,7 +20,7 @@
       "file": "plugin/lib/pin.sh",
       "start": 20,
       "end": 24,
-      "name": "with no [level] in .workbench.toml, the hooks print nothing and exit 0",
+      "name": "with no [level] in the agent's repo nor the session's first, the hooks print nothing and exit 0",
       "fingerprint": "f57425eaf13932ef"
     }
   ],
@@ -36,21 +36,21 @@
       "file": "tests/test_plugin_hooks.py",
       "start": 77,
       "end": 78,
-      "name": "test_in_a_repo_without_level_it_says_nothing: with no [level] in .workbench.toml, the hooks print nothing and exit 0",
+      "name": "test_in_a_repo_without_level_it_says_nothing: with no [level] in the agent's repo nor the session's first, the hooks print nothing and exit 0",
       "fingerprint": "ef5561c152d2e6ec"
     },
     {
       "file": "tests/test_plugin_hooks.py",
       "start": 146,
       "end": 159,
-      "name": "test_the_shell_takes_no_other_version_for_the_pin: with no [level] in .workbench.toml, the hooks print nothing and exit 0",
+      "name": "test_the_shell_takes_no_other_version_for_the_pin: with no [level] in the agent's repo nor the session's first, the hooks print nothing and exit 0",
       "fingerprint": "8bf114230e803cc1"
     },
     {
       "file": "tests/test_plugin_hooks.py",
       "start": 273,
       "end": 275,
-      "name": "test_a_repo_that_uses_only_other_tools_hears_nothing: with no [level] in .workbench.toml, the hooks print nothing and exit 0",
+      "name": "test_a_repo_that_uses_only_other_tools_hears_nothing: with no [level] in the agent's repo nor the session's first, the hooks print nothing and exit 0",
       "fingerprint": "5d2574166ad2bce2"
     },
     {
