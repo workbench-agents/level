@@ -6,7 +6,7 @@
       "file": "src/level/files/contracts/work.md",
       "start": 42,
       "end": 42,
-      "name": "W4: sub-issues start from main, parent's work copied by content, no parent commits or PR",
+      "name": "W4, work on the parent's branch: each sub-issue starts from main; W4, work on the parent's branch: the agent copies its part of the parent's work over and writes new commits; W4, work on the parent's branch: the parent's commits are not kept, and no PR is opened from its branch",
       "fingerprint": "94bdede81dcd8672"
     }
   ],

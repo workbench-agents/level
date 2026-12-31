@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "a0e06d9992938c98",
   "anchors": [
     {
@@ -13,14 +13,28 @@
       "file": "plugin/hooks/hooks.json",
       "start": 3,
       "end": 89,
-      "name": "plugin loads the rules into each session and subagent",
+      "name": "the hooks: plugin loads the rules into each session and subagent",
       "fingerprint": "641edb380a8fc76e"
     },
     {
+      "file": "plugin/hooks/rules.sh",
+      "start": 43,
+      "end": 47,
+      "name": "the part put into the context: plugin loads the rules into each session and subagent",
+      "fingerprint": "1a8ccab46ea621a3"
+    },
+    {
       "file": "src/level/cli.py",
-      "start": 79,
-      "end": 81,
-      "name": "cli prints that version's rules for the plugin",
+      "start": 61,
+      "end": 74,
+      "name": "pinned_root: cli prints that version's rules for the plugin",
+      "fingerprint": "73da283d5dc4aedf"
+    },
+    {
+      "file": "src/level/cli.py",
+      "start": 86,
+      "end": 88,
+      "name": "rules part: cli prints that version's rules for the plugin",
       "fingerprint": "f3a84a8820bb24b3"
     },
     {
@@ -34,7 +48,7 @@
       "file": "src/level/rules.py",
       "start": 30,
       "end": 34,
-      "name": "cli prints that version's rules for the plugin",
+      "name": "part: cli prints that version's rules for the plugin",
       "fingerprint": "9ed7f93c4efb9c80"
     },
     {
@@ -48,30 +62,58 @@
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 134,
-      "end": 138,
-      "name": "that version's rules alone",
-      "fingerprint": "65ee46ccbfcd829e"
+      "start": 160,
+      "end": 165,
+      "name": "test_a_command_refuses_to_run_as_another_version_than_the_pin: cli prints that version's rules for the plugin",
+      "fingerprint": "a4561f2b5ad6af6f"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 212,
+      "end": 218,
+      "name": "test_setup_moves_a_repo_pinned_to_another_version: cli pins a version in a repo",
+      "fingerprint": "c0d6857726a7071c"
     },
     {
       "file": "tests/test_plugin_hooks.py",
       "start": 68,
-      "end": 74,
-      "name": "plugin loads the rules into each session and subagent",
-      "fingerprint": "95e0b600c3628d8e"
+      "end": 78,
+      "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: plugin loads the rules into each session and subagent",
+      "fingerprint": "76c52723598ffdb0"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 142,
-      "end": 167,
+      "start": 169,
+      "end": 173,
       "name": "test_the_launcher_runs_the_pinned_release_by_its_commit: plugin runs the CLI at that version",
-      "fingerprint": "970fa8f05c9cf0aa"
+      "fingerprint": "0014bd8b228d71ac"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 176,
+      "end": 179,
+      "name": "test_the_launcher_runs_the_pinned_tag_when_its_commit_cannot_be_looked_up: plugin runs the CLI at that version",
+      "fingerprint": "5971115c50d4d36d"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 220,
+      "end": 229,
+      "name": "test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: plugin loads the rules into each session and subagent",
+      "fingerprint": "2ac6960d834412f1"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 276,
+      "end": 278,
+      "name": "test_the_hook_runs_the_plugin_s_own_launcher: plugin runs the CLI at that version",
+      "fingerprint": "eb312967f28fa3af"
     },
     {
       "file": "tests/test_rules.py",
       "start": 20,
       "end": 27,
-      "name": "cli prints that version's rules for the plugin",
+      "name": "test_the_parts_hold_the_index_and_every_file_of_rules_whole: cli prints that version's rules for the plugin",
       "fingerprint": "d7a2f14f95ebfd6f"
     },
     {

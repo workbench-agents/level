@@ -1,5 +1,7 @@
 import json
 import sys
+import tomllib
+from importlib.metadata import entry_points
 from pathlib import Path
 from typing import Any
 
@@ -66,8 +68,8 @@ def test_outside_a_git_repo_it_refuses(tmp_path: Path) -> None:
     "text",
     [
         "[level",
-        '[level]\nversion = "1"\nextra = 1\n',
-        '[level]\nversion = "1"\n[level.rules]\nx = 1\n',
+        '[level]\nversion = "1.0.0"\nextra = 1\n',
+        '[level]\nversion = "1.0.0"\n[level.rules]\nx = 1\n',
         "[level]\nversion = 3\n",
         "level = 3\n",
         "[caliper\n",  # another tool's section, but the whole file cannot be read
@@ -159,7 +161,8 @@ def test_a_command_refuses_to_run_as_another_version_than_the_pin(repo: Path) ->
     (repo / setup.FILE).write_text('[level]\nversion = "9.9.9"\n')
     reply = cli.execute(["rules", "part", "1"], repo)
     assert reply["error"] == "version_mismatch"
-    assert "level--v9.9.9" in reply["hint"]
+    source = "git+https://github.com/workbench-agents/level@level--v9.9.9"
+    assert f"uvx --from {source} level <command>" in reply["hint"]
 
 
 def test_a_repo_with_no_pin_is_refused(repo: Path) -> None:
@@ -215,10 +218,27 @@ def test_setup_moves_a_repo_pinned_to_another_version(repo: Path) -> None:
     assert (repo / setup.FILE).read_text() == f'# ours\n[level]\nversion = "{cli.version()}"  # keep\n'
 
 
-def test_git_s_location_variables_do_not_move_the_repo(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.parametrize(("variable", "folder"), [("GIT_DIR", ".git"), ("GIT_WORK_TREE", "a")])
+def test_git_s_location_variables_do_not_move_the_repo(
+    repo: Path, monkeypatch: pytest.MonkeyPatch, variable: str, folder: str
+) -> None:
     sub = repo / "a"
     sub.mkdir()
-    monkeypatch.setenv("GIT_DIR", str(repo / ".git"))
+    monkeypatch.setenv(variable, str(repo / folder))
     assert cli.execute(["repo", "setup"], sub)["ok"] is True
     assert (repo / setup.FILE).is_file()
     assert not (sub / setup.FILE).exists()
+
+
+def test_the_package_s_command_is_the_cli() -> None:
+    [command] = entry_points(group="console_scripts", name="level")
+    assert command.load() is cli.main
+
+
+def test_the_release_settings_name_level_its_version_and_its_folders() -> None:
+    root = Path(__file__).parent.parent
+    release = tomllib.loads((root / setup.FILE).read_text())["caliper"]["release"]
+    assert setup.source("1.2.3").endswith(f"@{release['name']}--v1.2.3")  # the tag a release gets
+    table, key = release["version"]["key"].split(".")
+    assert tomllib.loads((root / release["version"]["file"]).read_text())[table][key] == cli.version()
+    assert set(release["paths"]) == {"src", "plugin"}  # what a user runs, so a change in it is released

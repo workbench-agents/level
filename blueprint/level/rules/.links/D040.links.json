@@ -1,27 +1,34 @@
 {
   "state": "implemented",
-  "wording": "d815c84a10299a0c",
+  "wording": "edabecc6770a10ee",
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
       "start": 70,
       "end": 70,
-      "name": "W8: normal issue, after U4 summary, the agent offers the design discussion",
+      "name": "On a normal issue, once decisions are settled and listed, the agent offers the discussion before building",
       "fingerprint": "603c96a0df9ff75d"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 71,
       "end": 71,
-      "name": "W8: one at a time; user explains each, agent fills in what was missed",
+      "name": "One at a time; the user explains each and the agent fills in what was missed",
       "fingerprint": "c3f329b50b71b348"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 73,
       "end": 73,
-      "name": "W8: a decision that does not hold up is reopened",
+      "name": "A decision that does not hold up is reopened",
       "fingerprint": "8d9947e45b8bcbe1"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 74,
+      "end": 74,
+      "name": "On a normal issue, once decisions are settled and listed, the agent offers the discussion before building",
+      "fingerprint": "bb38189fcea84385"
     }
   ],
   "proofs": [],

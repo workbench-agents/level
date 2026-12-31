@@ -4,23 +4,30 @@
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
+      "start": 80,
+      "end": 80,
+      "name": "A piece is hands-off when it, or an issue above it that it was split from, carries the label",
+      "fingerprint": "9b4687c0abdcee61"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
       "start": 92,
       "end": 92,
-      "name": "the agent never adds the label on its own",
+      "name": "The agent copies no label",
       "fingerprint": "09843ec04cdfa3ba"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 93,
       "end": 93,
-      "name": "a piece takes its mode from the issues above it",
+      "name": "A piece is hands-off when it, or an issue above it that it was split from, carries the label; Labelling the split issue, or removing its label, reaches every piece with none of its own",
       "fingerprint": "b9e54b578cd1aae8"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 94,
       "end": 94,
-      "name": "the agent reads the label of the issues above",
+      "name": "A piece is hands-off when it, or an issue above it that it was split from, carries the label",
       "fingerprint": "bb951153f0a17931"
     }
   ],

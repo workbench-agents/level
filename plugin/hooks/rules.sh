@@ -34,6 +34,7 @@ case $event in
   PostToolUse) case $input in *'"agent_id":'*) exit 0 ;; esac ;;
 esac
 
+unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR  # set by a git hook, they would name another root than the folder's
 root=
 for folder in . "${CLAUDE_PROJECT_DIR:-.}"; do
   root=$(git -C "$folder" rev-parse --show-toplevel 2>/dev/null) &&

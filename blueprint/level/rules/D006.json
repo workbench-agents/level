@@ -1,7 +1,7 @@
 {
   "id": "D006",
   "title": "Contracts change only with the user's approval (U2)",
-  "statement": "The agent proposes a rule's change in a PR that quotes the old and new wording; the user approves it there, and none merges without that, in either mode. Until then the old text binds. A change to its own permissions or hooks, live where it is edited, is approved before the edit.",
+  "statement": "The agent proposes a rule's change in a PR that quotes the old and new wording; the user approves it there, and none merges without that, in either mode. Until it merges the old text binds. A change to its own permissions or hooks, live where it is edited, is approved before the edit.",
   "why": "Contracts bind the agent; it must not loosen its own rules, so hands-off never covers them (the user agreed, #20). Approval in the PR, not before the commit, is one stop in place of two; that, and the exception for what is live at once, are delegated (U4).",
   "topic": "flow",
   "section": "deciding"

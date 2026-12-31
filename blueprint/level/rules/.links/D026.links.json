@@ -1,22 +1,24 @@
 {
   "state": "implemented",
-  "wording": "1fcd4893d5597ab8",
+  "wording": "27f33eb189f1ba3d",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
       "start": 30,
       "end": 30,
-      "name": "U4: summary before building, its contents and order; waits on normal, not hands-off; with none, says so and builds",
+      "name": "before building, the agent shows the critical decisions, a line each, and the delegated ones, high first; each delegated one has its problem, solution, why and impact, but the solution of one to practise; waits for the user on a normal issue, not on a hands-off one; with no decision, it says so and builds",
       "fingerprint": "2953455dbd05d43e"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 85,
       "end": 85,
-      "name": "W9 table: the summary stops a normal issue, is shown and not waited for on a hands-off one",
+      "name": "waits for the user on a normal issue, not on a hands-off one",
       "fingerprint": "c5d333f755c50787"
     }
   ],
   "proofs": [],
-  "references": {}
+  "references": {
+    "rules:D042": "f1f22e2d6f84a767"
+  }
 }

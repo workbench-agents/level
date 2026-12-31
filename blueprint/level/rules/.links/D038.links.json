@@ -1,20 +1,27 @@
 {
   "state": "implemented",
-  "wording": "06bd794bbbcf14cc",
+  "wording": "31c503ab2093eb61",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
       "start": 39,
       "end": 39,
-      "name": "U5: solution written first to a file outside the repo, only its existence told, left unchanged",
+      "name": "U5, the solution set aside: before it asks, the agent writes its own solution to a file outside the repo; U5, the solution set aside: it says only that the solution exists; U5, the solution set aside: the solution stays unchanged until it is compared with the user's sketch",
       "fingerprint": "2a1a24e5ac45287a"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
       "start": 42,
       "end": 42,
-      "name": "U5: the solution is shown as it was written when compared with the sketch",
+      "name": "U5, shown as it was written: the solution stays unchanged until it is compared with the user's sketch",
       "fingerprint": "a42eaea42278e79b"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 43,
+      "end": 43,
+      "name": "U5, a reopened decision: not for a reopened decision, whose solution is already known",
+      "fingerprint": "0546cd3fe708a83d"
     }
   ],
   "proofs": [],

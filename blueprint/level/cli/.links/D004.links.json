@@ -1,71 +1,141 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "64a1182d12bb349d",
   "anchors": [
     {
       "file": "plugin/bin/level",
       "start": 9,
       "end": 12,
-      "name": "the launcher refuses in the same envelope, exit 1",
+      "name": "refuse: a refusal has ok false, error, message and hint; refuse: the exit status is 0 or 1",
       "fingerprint": "a6367eb8d0601570"
     },
     {
       "file": "plugin/bin/level",
       "start": 51,
       "end": 58,
-      "name": "no reply from level becomes a refusal",
+      "name": "the launcher hands on the reply: a command returns one JSON object",
       "fingerprint": "33ccb9693fb32857"
     },
     {
+      "file": "plugin/bin/level",
+      "start": 58,
+      "end": 58,
+      "name": "the launcher keeps it: the exit status is 0 or 1",
+      "fingerprint": "5dd7819eb462499d"
+    },
+    {
       "file": "src/level/cli.py",
-      "start": 29,
-      "end": 33,
-      "name": "an unknown command is a refusal too",
+      "start": 34,
+      "end": 38,
+      "name": "usage: a refusal has ok false, error, message and hint",
       "fingerprint": "73923414c7c4d503"
     },
     {
       "file": "src/level/cli.py",
-      "start": 90,
-      "end": 96,
-      "name": "main prints one JSON object, exit 0 or 1, a crash as internal",
+      "start": 97,
+      "end": 103,
+      "name": "main: a command returns one JSON object",
       "fingerprint": "bc4cb9f3831b5e00"
+    },
+    {
+      "file": "src/level/cli.py",
+      "start": 98,
+      "end": 101,
+      "name": "a crash is internal: never a traceback",
+      "fingerprint": "642a7966056f875b"
+    },
+    {
+      "file": "src/level/cli.py",
+      "start": 103,
+      "end": 103,
+      "name": "by ok: the exit status is 0 or 1",
+      "fingerprint": "5a017cb68466c750"
     },
     {
       "file": "src/level/setup.py",
       "start": 16,
       "end": 17,
-      "name": "the refusal envelope: ok, error, message, hint",
+      "name": "refusal: a refusal has ok false, error, message and hint",
       "fingerprint": "3775a1a44564e6f6"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 16,
-      "end": 34,
-      "name": "unknown commands are refused in the envelope",
+      "start": 18,
+      "end": 32,
+      "name": "test_help_lists_the_commands_that_start_with_the_words_before_it: a command returns one JSON object",
+      "fingerprint": "9ffb3a7cb6e2aba5"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 35,
+      "end": 53,
+      "name": "test_an_unknown_command_is_refused_with_the_list: a refusal has ok false, error, message and hint",
       "fingerprint": "3e1cb57628ed6eda"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 164,
-      "end": 169,
-      "name": "one JSON object, exit status by ok",
+      "start": 160,
+      "end": 165,
+      "name": "test_a_command_refuses_to_run_as_another_version_than_the_pin: a refusal has ok false, error, message and hint",
+      "fingerprint": "a4561f2b5ad6af6f"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 191,
+      "end": 196,
+      "name": "test_main_prints_one_json_object_and_exits_by_ok: the exit status is 0 or 1; test_main_prints_one_json_object_and_exits_by_ok: a command returns one JSON object",
       "fingerprint": "d8fcc53fc12644bc"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 172,
-      "end": 182,
-      "name": "a crash is a refusal, not a traceback",
+      "start": 199,
+      "end": 209,
+      "name": "test_a_crash_is_answered_as_internal: never a traceback",
       "fingerprint": "cd0e1686eb0aefa9"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 170,
-      "end": 180,
-      "name": "the launcher's refusal is JSON, exit 1",
-      "fingerprint": "86c9193b21e252a6"
+      "start": 169,
+      "end": 173,
+      "name": "test_the_launcher_runs_the_pinned_release_by_its_commit: a command returns one JSON object",
+      "fingerprint": "0014bd8b228d71ac"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 182,
+      "end": 184,
+      "name": "test_the_launcher_hands_on_a_refusal_with_its_exit_status: the exit status is 0 or 1",
+      "fingerprint": "880e7bcc8bc04dd2"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 187,
+      "end": 190,
+      "name": "test_the_launcher_refuses_when_level_gives_no_reply: a command returns one JSON object",
+      "fingerprint": "7c300d31ce8e5866"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 193,
+      "end": 206,
+      "name": "test_the_launcher_refuses_without_uv: a refusal has ok false, error, message and hint; test_the_launcher_refuses_without_uv: the exit status is 0 or 1",
+      "fingerprint": "312996b7aaeb7c9f"
+    },
+    {
+      "file": "tests/test_rules.py",
+      "start": 30,
+      "end": 39,
+      "name": "test_each_part_fits_a_hook_starts_at_a_rule_and_says_which_it_is: a command returns one JSON object",
+      "fingerprint": "212d05add7b7153c"
+    },
+    {
+      "file": "tests/test_setup.py",
+      "start": 14,
+      "end": 18,
+      "name": "test_setup_writes_the_pin_and_nothing_else: a command returns one JSON object",
+      "fingerprint": "5a3e211eb4e7e805"
     }
   ],
   "references": {}

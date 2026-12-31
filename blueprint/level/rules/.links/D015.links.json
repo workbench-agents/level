@@ -6,21 +6,21 @@
       "file": "src/level/files/contracts/work.md",
       "start": 11,
       "end": 11,
-      "name": "W1 title: one session discusses and implements an issue",
+      "name": "W1 title: one session holds an issue's design and implementation",
       "fingerprint": "a838046fb434087d"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 13,
       "end": 13,
-      "name": "no handoff to a subagent or model; reviews go to a reviewer agent",
+      "name": "W1, one session: one session holds an issue's design and implementation; W1, one session: the implementation is not handed to a subagent or another model; reviews go to a reviewer agent",
       "fingerprint": "df4de17b81f9791c"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 14,
       "end": 14,
-      "name": "may go on to a related issue; suggests /clear or /compact, user decides",
+      "name": "W1, the next issue: a session may go on to a related issue; W1, the next issue: when the next is unrelated or the session long, it suggests /clear or /compact; the user decides",
       "fingerprint": "0395451ed3e649e9"
     }
   ],

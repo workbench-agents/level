@@ -1,35 +1,56 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "fdef69f0093e4015",
   "anchors": [
     {
       "file": "src/level/cli.py",
-      "start": 56,
-      "end": 69,
-      "name": "another version is refused with version_mismatch and the uvx hint",
+      "start": 61,
+      "end": 74,
+      "name": "pinned_root: every command but repo setup refuses to run as another version than the pin, with version_mismatch",
       "fingerprint": "73da283d5dc4aedf"
     },
     {
       "file": "src/level/cli.py",
-      "start": 76,
-      "end": 78,
-      "name": "setup alone runs as any version",
+      "start": 69,
+      "end": 74,
+      "name": "the hint: the hint says how to run the pinned one",
+      "fingerprint": "e678e8e12dab3f95"
+    },
+    {
+      "file": "src/level/cli.py",
+      "start": 83,
+      "end": 85,
+      "name": "repo setup: repo setup runs as any version",
       "fingerprint": "2df6a27847ef6f93"
+    },
+    {
+      "file": "src/level/cli.py",
+      "start": 86,
+      "end": 88,
+      "name": "rules part: every command but repo setup refuses to run as another version than the pin, with version_mismatch",
+      "fingerprint": "f3a84a8820bb24b3"
+    },
+    {
+      "file": "src/level/setup.py",
+      "start": 20,
+      "end": 22,
+      "name": "source: the hint says how to run the pinned one",
+      "fingerprint": "b5b5ed7536095075"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 134,
-      "end": 138,
-      "name": "rules part refuses another version, with the hint",
-      "fingerprint": "65ee46ccbfcd829e"
+      "start": 160,
+      "end": 165,
+      "name": "test_a_command_refuses_to_run_as_another_version_than_the_pin: every command but repo setup refuses to run as another version than the pin, with version_mismatch; test_a_command_refuses_to_run_as_another_version_than_the_pin: the hint says how to run the pinned one",
+      "fingerprint": "a4561f2b5ad6af6f"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 185,
-      "end": 191,
-      "name": "setup runs against another version's pin",
+      "start": 212,
+      "end": 218,
+      "name": "test_setup_moves_a_repo_pinned_to_another_version: repo setup runs as any version",
       "fingerprint": "c0d6857726a7071c"
     }
   ],

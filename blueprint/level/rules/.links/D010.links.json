@@ -5,9 +5,16 @@
     {
       "file": "src/level/files/contracts/agreements.md",
       "start": 48,
+      "end": 48,
+      "name": "U6 title: a design proposal starts from how others solve the problem",
+      "fingerprint": "cd4d4aed5d8496c5"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 50,
       "end": 50,
-      "name": "U6: check others first, cite [1] with sources, say why it departs",
-      "fingerprint": "914f9a393bedb77e"
+      "name": "U6: before explaining or proposing, critical or delegated, it checks established tools or standards; U6: it cites them with numbered markers and sources at the end; U6: it says why the proposal departs from them; U6: for a decision worked out as U5 says, the findings come with the solution",
+      "fingerprint": "7ea4cef27eff77ee"
     }
   ],
   "proofs": [],

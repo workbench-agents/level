@@ -1,42 +1,56 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "aff44782c808d6d1",
   "anchors": [
+    {
+      "file": "src/level/cli.py",
+      "start": 61,
+      "end": 74,
+      "name": "pinned_root: they are pinned by version in a repo",
+      "fingerprint": "73da283d5dc4aedf"
+    },
     {
       "file": "src/level/files/CONTRACTS.md",
       "start": 3,
       "end": 3,
-      "name": "level ships the rules for how an AI coding agent works with its user",
-      "fingerprint": "cbaacd124274b0e0"
+      "name": "the index of the shipped rules: level ships the rules for how an AI coding agent works with its user",
+      "fingerprint": "b6ae3816354551cd"
     },
     {
       "file": "src/level/rules.py",
       "start": 16,
       "end": 27,
-      "name": "level ships the rules for how an AI coding agent works with its user",
+      "name": "parts: level ships the rules for how an AI coding agent works with its user",
       "fingerprint": "8b9055c4192ef72d"
     },
     {
       "file": "src/level/setup.py",
       "start": 111,
       "end": 125,
-      "name": "they are pinned by version in a repo",
+      "name": "setup: they are pinned by version in a repo",
       "fingerprint": "818e12341740f049"
     }
   ],
   "proofs": [
     {
+      "file": "tests/test_cli.py",
+      "start": 160,
+      "end": 165,
+      "name": "test_a_command_refuses_to_run_as_another_version_than_the_pin: they are pinned by version in a repo",
+      "fingerprint": "a4561f2b5ad6af6f"
+    },
+    {
       "file": "tests/test_rules.py",
       "start": 20,
       "end": 27,
-      "name": "level ships the rules for how an AI coding agent works with its user",
+      "name": "test_the_parts_hold_the_index_and_every_file_of_rules_whole: level ships the rules for how an AI coding agent works with its user",
       "fingerprint": "d7a2f14f95ebfd6f"
     },
     {
       "file": "tests/test_setup.py",
       "start": 14,
       "end": 18,
-      "name": "they are pinned by version in a repo",
+      "name": "test_setup_writes_the_pin_and_nothing_else: they are pinned by version in a repo",
       "fingerprint": "5a3e211eb4e7e805"
     }
   ],

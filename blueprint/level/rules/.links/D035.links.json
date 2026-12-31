@@ -6,7 +6,7 @@
       "file": "src/level/files/contracts/work.md",
       "start": 41,
       "end": 41,
-      "name": "W4: split before a PR past a mark or incoherent; rename may stay whole; report size, topics, why whole",
+      "name": "W4, before a PR: before a PR, work past a mark or whose parts do not hang together is split, without asking; W4, before a PR: a large change simple to review, such as a rename, may stay whole; W4, before a PR: it states size and topics when it reports the PR, and why a change past a mark stays whole",
       "fingerprint": "b6ce37114bb67b6c"
     }
   ],
