@@ -55,29 +55,29 @@
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 63,
-      "end": 64,
+      "start": 64,
+      "end": 65,
       "name": "test_outside_a_git_repo_it_refuses: it needs git",
       "fingerprint": "cf32103cf2b7d771"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 111,
-      "end": 131,
+      "start": 112,
+      "end": 132,
       "name": "test_setup_changes_only_level_s_pin_in_a_file_other_tools_share: level depends on no other workbench tool and installs alone",
       "fingerprint": "3a381623398fb913"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 193,
-      "end": 206,
+      "start": 238,
+      "end": 251,
       "name": "test_the_launcher_refuses_without_uv: it needs uv",
       "fingerprint": "312996b7aaeb7c9f"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 220,
-      "end": 229,
+      "start": 265,
+      "end": 274,
       "name": "test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: level depends on no other workbench tool and installs alone",
       "fingerprint": "2ac6960d834412f1"
     },

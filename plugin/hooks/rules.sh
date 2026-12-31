@@ -69,7 +69,7 @@ lead=
 [ -n "$pin" ] || [ "$part" = 1 ] || exit 0  # the same for every part, so it is told once
 [ -n "$pin" ] || fail "level's rules were" \
   "$SETTINGS pins no version of level that the plugin can read; level repo setup writes the pin."
-reply=$(cd "$root" && bounded "$SECONDS_TO_ANSWER" "${LEVEL:-$here/../bin/level}" rules part "$part" 2>&1)
+reply=$(cd "$root" && bounded "$SECONDS_TO_ANSWER" "${LEVEL_IN_TESTS:-$here/../bin/level}" rules part "$part" 2>&1)
 status=$?
 # level's reply is JSON with a field on each line, so the text is taken as it is, escaped.
 text=$(printf '%s\n' "$reply" | sed -n 's/^  "text": "\(.*\)",\{0,1\}$/\1/p')

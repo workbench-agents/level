@@ -50,6 +50,7 @@ def test_an_unknown_command_is_refused_with_the_list(argv: list[str], repo: Path
     reply = cli.execute(argv, repo)
     assert reply["ok"] is False
     assert reply["error"] == "usage"
+    assert "list the commands" in reply["hint"]
     assert reply["commands"] == cli.COMMANDS
 
 
@@ -93,7 +94,7 @@ def test_a_settings_file_that_is_not_text_is_named(repo: Path) -> None:
 V = cli.version()
 OTHERS = """# shared by the tools
 [caliper]
-version = "2.0.0"  # caliper's own
+version = "2.0.0"  # caliper's own, né ailleurs
 
 [caliper.release]
 version = { file = "pyproject.toml", key = "project.version" }
@@ -157,11 +158,12 @@ def test_setup_refuses_to_pin_inside_a_string(repo: Path) -> None:
     assert (repo / setup.FILE).read_text() == NOTE + OTHERS
 
 
-def test_a_command_refuses_to_run_as_another_version_than_the_pin(repo: Path) -> None:
-    (repo / setup.FILE).write_text('[level]\nversion = "9.9.9"\n')
+@pytest.mark.parametrize("pin", ["0.0.1", "9.9.9"])
+def test_a_command_refuses_to_run_as_another_version_than_the_pin(repo: Path, pin: str) -> None:
+    (repo / setup.FILE).write_text(f'[level]\nversion = "{pin}"\n')
     reply = cli.execute(["rules", "part", "1"], repo)
     assert reply["error"] == "version_mismatch"
-    source = "git+https://github.com/workbench-agents/level@level--v9.9.9"
+    source = f"git+https://github.com/workbench-agents/level@level--v{pin}"
     assert f"uvx --from {source} level <command>" in reply["hint"]
 
 
@@ -177,6 +179,7 @@ def test_it_acts_on_the_root_of_the_repo_from_a_subfolder(repo: Path) -> None:
     sub.mkdir(parents=True)
     assert cli.execute(["repo", "setup"], sub)["ok"] is True
     assert (repo / setup.FILE).is_file()
+    assert cli.execute(["rules", "part", "1"], sub)["ok"] is True
 
 
 def run_main(

@@ -11,15 +11,15 @@
     },
     {
       "file": "plugin/bin/level",
-      "start": 51,
-      "end": 58,
+      "start": 45,
+      "end": 52,
       "name": "the launcher hands on the reply: a command returns one JSON object",
       "fingerprint": "33ccb9693fb32857"
     },
     {
       "file": "plugin/bin/level",
-      "start": 58,
-      "end": 58,
+      "start": 52,
+      "end": 52,
       "name": "the launcher keeps it: the exit status is 0 or 1",
       "fingerprint": "5dd7819eb462499d"
     },
@@ -29,6 +29,13 @@
       "end": 38,
       "name": "usage: a refusal has ok false, error, message and hint",
       "fingerprint": "73923414c7c4d503"
+    },
+    {
+      "file": "src/level/cli.py",
+      "start": 80,
+      "end": 82,
+      "name": "a reply that is ok: a command returns one JSON object",
+      "fingerprint": "6317e83cb0e4c143"
     },
     {
       "file": "src/level/cli.py",
@@ -52,11 +59,25 @@
       "fingerprint": "5a017cb68466c750"
     },
     {
+      "file": "src/level/rules.py",
+      "start": 34,
+      "end": 34,
+      "name": "a reply that is ok: a command returns one JSON object",
+      "fingerprint": "648e89a53946ca00"
+    },
+    {
       "file": "src/level/setup.py",
       "start": 16,
       "end": 17,
       "name": "refusal: a refusal has ok false, error, message and hint",
       "fingerprint": "3775a1a44564e6f6"
+    },
+    {
+      "file": "src/level/setup.py",
+      "start": 122,
+      "end": 122,
+      "name": "a reply that is ok: a command returns one JSON object",
+      "fingerprint": "5ab19a97c4474e77"
     }
   ],
   "proofs": [
@@ -70,56 +91,63 @@
     {
       "file": "tests/test_cli.py",
       "start": 35,
-      "end": 53,
+      "end": 54,
       "name": "test_an_unknown_command_is_refused_with_the_list: a refusal has ok false, error, message and hint",
-      "fingerprint": "3e1cb57628ed6eda"
+      "fingerprint": "c7866274fac1b8e4"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 160,
-      "end": 165,
+      "start": 161,
+      "end": 167,
       "name": "test_a_command_refuses_to_run_as_another_version_than_the_pin: a refusal has ok false, error, message and hint",
-      "fingerprint": "a4561f2b5ad6af6f"
+      "fingerprint": "f738ae105ee14c75"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 191,
-      "end": 196,
+      "start": 194,
+      "end": 199,
       "name": "test_main_prints_one_json_object_and_exits_by_ok: the exit status is 0 or 1; test_main_prints_one_json_object_and_exits_by_ok: a command returns one JSON object",
       "fingerprint": "d8fcc53fc12644bc"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 199,
-      "end": 209,
+      "start": 202,
+      "end": 212,
       "name": "test_a_crash_is_answered_as_internal: never a traceback",
       "fingerprint": "cd0e1686eb0aefa9"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 169,
-      "end": 173,
+      "start": 187,
+      "end": 192,
       "name": "test_the_launcher_runs_the_pinned_release_by_its_commit: a command returns one JSON object",
-      "fingerprint": "0014bd8b228d71ac"
+      "fingerprint": "e94e4f6d9963f277"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 182,
-      "end": 184,
+      "start": 216,
+      "end": 224,
+      "name": "test_the_launcher_refuses_in_a_folder_that_is_gone: a command returns one JSON object",
+      "fingerprint": "d32040956d12ac37"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 227,
+      "end": 229,
       "name": "test_the_launcher_hands_on_a_refusal_with_its_exit_status: the exit status is 0 or 1",
       "fingerprint": "880e7bcc8bc04dd2"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 187,
-      "end": 190,
+      "start": 232,
+      "end": 235,
       "name": "test_the_launcher_refuses_when_level_gives_no_reply: a command returns one JSON object",
       "fingerprint": "7c300d31ce8e5866"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 193,
-      "end": 206,
+      "start": 238,
+      "end": 251,
       "name": "test_the_launcher_refuses_without_uv: a refusal has ok false, error, message and hint; test_the_launcher_refuses_without_uv: the exit status is 0 or 1",
       "fingerprint": "312996b7aaeb7c9f"
     },

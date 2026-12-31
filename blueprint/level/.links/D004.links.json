@@ -41,22 +41,22 @@
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 160,
-      "end": 165,
+      "start": 161,
+      "end": 167,
       "name": "test_a_command_refuses_to_run_as_another_version_than_the_pin: it is pinned by version",
-      "fingerprint": "a4561f2b5ad6af6f"
+      "fingerprint": "f738ae105ee14c75"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 233,
-      "end": 235,
+      "start": 236,
+      "end": 238,
       "name": "test_the_package_s_command_is_the_cli: level is a Python package with one CLI",
       "fingerprint": "208a1286a70a3cae"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 238,
-      "end": 244,
+      "start": 241,
+      "end": 247,
       "name": "test_the_release_settings_name_level_its_version_and_its_folders: it is released by caliper's flow",
       "fingerprint": "9b1fee979117b81e"
     }
@@ -64,8 +64,8 @@
   "references": {},
   "unproven": [
     {
-      "claim": "A push to main that changed the version is released by caliper's release publish",
-      "note": "tests.yml:118-121. No test in tests/ reads a workflow: with the step dropped, or release publish made another command, all stay green. The file is written by caliper repo setup, and .githooks/pre-commit runs caliper repo check, which refuses a changed copy; that is a check and no test function, so it is no proof to link."
+      "claim": "The workflow on main releases it with caliper's release publish",
+      "note": "No test reads tests.yml: with line 121 changed or dropped, every test stays green. The file is one caliper writes, and caliper repo check, which .githooks/pre-commit runs in CI, compares it with the pinned version's, so an edit is refused there as long as the file keeps its first line. That is a check and no test function that could be linked."
     }
   ]
 }

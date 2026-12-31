@@ -49,6 +49,7 @@ def run(
         check=True,
         env={"PATH": "/usr/bin:/bin", "HOME": str(start), "CLAUDE_PROJECT_DIR": str(start), **(env or {})},
     )
+    assert not result.stderr
     return json.loads(result.stdout) if result.stdout else None
 
 
@@ -66,7 +67,7 @@ def level(tools: Path, script: str = LEVEL) -> dict[str, str]:
     """The environment that names a level which is this script."""
     (tools / "level").write_text(script)
     (tools / "level").chmod(0o755)
-    return {"LEVEL": str(tools / "level"), "LOG": str(tools / "log")}
+    return {"LEVEL_IN_TESTS": str(tools / "level"), "LOG": str(tools / "log")}
 
 
 def test_outside_a_git_repo_it_says_nothing(tmp_path: Path) -> None:
@@ -142,36 +143,53 @@ def test_a_pin_in_a_form_the_shell_does_not_follow_is_refused(tmp_path: Path, te
         setup.read_pin(tmp_path)
 
 
-def test_a_list_that_names_the_tool_is_not_its_section(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    ("text", "read"),
+    [
+        ('[other]\nx = [\n["level"],\n]\nversion = "8.8.8"\n', []),
+        ('# [level]\nversion = "8.8.8"\n', []),
+        ('[level]\n[other]\nversion = "8.8.8"\n', ["section"]),
+        ('[level.other]\nversion = "8.8.8"\n', ["section"]),
+    ],
+)
+def test_the_shell_takes_no_other_version_for_the_pin(tmp_path: Path, text: str, read: list[str]) -> None:
     path = tmp_path / ".workbench.toml"
-    path.write_text('[other]\nx = [\n["level"],\n]\nversion = "8.8.8"\n')
+    path.write_text(text)
 
-    assert read_by_the_shell(path) == []
+    assert read_by_the_shell(path) == read
 
 
 TAG = "ls-remote https://github.com/workbench-agents/level refs/tags/level--v1.1.0"
 
 
 def launch(
-    tmp_path: Path, uvx: str, git: str = "printf 'abc1234def\\trefs/tags/level--v1.1.0\\n'"
+    tmp_path: Path, uvx: str, git: str = "printf 'abc1234def\\trefs/tags/level--v1.1.0\\n'", **variables: str
 ) -> tuple[int, str, str]:
-    """The launcher's exit status and output, and what it gave uvx, in a repo that pins 1.1.0 inside one that pins
-    another version. The stand-in for git answers only when it is asked for the commit of that tag."""
+    """The launcher's exit status and output, and what it gave uvx, in a subfolder of a repo that pins 1.1.0, with
+    another pin in the folder and one above the repo. Git is itself, but for a stand-in that looks up that tag."""
     tools, project = tmp_path / "bin", tmp_path / "project" / "sub"
-    tools.mkdir()
-    project.mkdir(parents=True)
-    (tmp_path / ".workbench.toml").write_text('[level]\nversion = "0.1.0"\n')
+    tools.mkdir(exist_ok=True)
+    project.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["git", "init", "-q", str(project.parent)], check=True)
+    for other in (tmp_path, project):
+        (other / ".workbench.toml").write_text('[level]\nversion = "0.1.0"\n')
     (project.parent / ".workbench.toml").write_text(
         '[caliper]\nversion = "2.0.0"\n[level]\nversion = "1.1.0"\n[blueprint]\nversion = "4.0.0"\n'
     )
-    (tools / "uvx").write_text(f'#!/bin/sh\necho "$@" > {tools}/uvx.args\n{uvx}\n')
-    (tools / "git").write_text(f'#!/bin/sh\n[ "$*" = "{TAG}" ] || exit 1\n{git}\n')
+    args = f"printf '%s\\n' \"$@\" > {tools}/uvx.args"
+    (tools / "uvx").write_text(f"#!/bin/sh\n{args}\necho a warning >&2\n{uvx}\n")
+    (tools / "git").write_text(f'#!/bin/sh\n[ "$*" = "{TAG}" ] || exec {shutil.which("git")} "$@"\n{git}\n')
     for tool in ("uvx", "git"):
         (tools / tool).chmod(0o755)
     result = subprocess.run(
         [str(PLUGIN / "bin" / "level"), "rules", "part", "1"],
         cwd=project,
-        env={"PATH": f"{tools}:/usr/bin:/bin", "XDG_CACHE_HOME": str(tmp_path / "cache"), "HOME": str(tmp_path)},
+        env={
+            "PATH": f"{tools}:/usr/bin:/bin",
+            "XDG_CACHE_HOME": str(tmp_path / "cache"),
+            "HOME": str(tmp_path),
+            **variables,
+        },
         capture_output=True,
         text=True,
         check=False,
@@ -180,16 +198,43 @@ def launch(
 
 
 def test_the_launcher_runs_the_pinned_release_by_its_commit(tmp_path: Path) -> None:
-    status, reply, args = launch(tmp_path, """echo '{"ok": true}'""")
-    assert (status, reply) == (0, '{"ok": true}')
-    assert args == "--quiet --from git+https://github.com/workbench-agents/level@abc1234def level rules part 1\n"
+    status, reply, args = launch(tmp_path, r"""printf '%s\n' '{"ok": true, "text": "one\ntwo"}'""")
+    assert (status, reply) == (0, r'{"ok": true, "text": "one\ntwo"}')
+    source = "git+https://github.com/workbench-agents/level@abc1234def"
+    assert args.splitlines() == ["--quiet", "--from", source, "level", "rules", "part", "1"]
     assert (tmp_path / "cache" / "level" / "level--v1.1.0").read_text().strip() == "abc1234def"
 
 
 def test_the_launcher_runs_the_pinned_tag_when_its_commit_cannot_be_looked_up(tmp_path: Path) -> None:
     _, _, args = launch(tmp_path, """echo '{"ok": true}'""", git="exit 1")
-    assert "git+https://github.com/workbench-agents/level@level--v1.1.0 level rules part 1" in args
+    assert "git+https://github.com/workbench-agents/level@level--v1.1.0" in args.splitlines()
     assert not (tmp_path / "cache").exists()
+
+
+@pytest.mark.parametrize("variable", ["GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"])
+def test_git_s_location_variables_do_not_hide_the_pin(tmp_path: Path, variable: str) -> None:
+    _, _, args = launch(tmp_path, """echo '{"ok": true}'""", **{variable: str(tmp_path / "none")})
+    assert "git+https://github.com/workbench-agents/level@abc1234def" in args.splitlines()
+
+
+def test_the_launcher_looks_a_commit_up_once_for_each_version(tmp_path: Path) -> None:
+    kept = tmp_path / "cache" / "level"
+    kept.mkdir(parents=True)
+    (kept / "level--v0.1.0").write_text("fff1234fff\n")
+    for git in ("printf 'abc1234def\\n'", "exit 1"):
+        _, _, args = launch(tmp_path, """echo '{"ok": true}'""", git=git)
+        assert "git+https://github.com/workbench-agents/level@abc1234def" in args.splitlines()
+
+
+def test_the_launcher_refuses_in_a_folder_that_is_gone(tmp_path: Path) -> None:
+    (tmp_path / "uvx").write_text("#!/bin/sh\n")
+    (tmp_path / "uvx").chmod(0o755)
+    (tmp_path / "gone").mkdir()
+    script = f'cd "{tmp_path}/gone" && rmdir "{tmp_path}/gone" && exec "{PLUGIN}/bin/level"'
+    env = {"PATH": f"{tmp_path}:/usr/bin:/bin"}
+    result = subprocess.run(["sh", "-c", script], env=env, capture_output=True, text=True, check=False, timeout=10)
+    assert result.returncode == 1
+    assert json.loads(result.stdout)["error"] == "environment"
 
 
 def test_the_launcher_hands_on_a_refusal_with_its_exit_status(tmp_path: Path) -> None:
@@ -249,7 +294,9 @@ def test_a_session_started_in_a_subfolder_gets_the_rules_too(repo: Path, tools: 
     assert context(run(RULES, ["SessionStart", "1"], repo / "sub", level(tools))) == text
 
 
-@pytest.mark.parametrize(("variable", "folder"), [("GIT_DIR", ".git"), ("GIT_WORK_TREE", "sub")])
+@pytest.mark.parametrize(
+    ("variable", "folder"), [("GIT_DIR", ".git"), ("GIT_WORK_TREE", "sub"), ("GIT_COMMON_DIR", "none")]
+)
 def test_git_s_location_variables_do_not_hide_the_rules(repo: Path, tools: Path, variable: str, folder: str) -> None:
     (repo / ".workbench.toml").write_text(f'[level]\nversion = "{cli.version()}"\n')
     (repo / "sub").mkdir()
@@ -257,11 +304,22 @@ def test_git_s_location_variables_do_not_hide_the_rules(repo: Path, tools: Path,
     assert context(run(RULES, ["SessionStart", "1"], repo / "sub", env)).startswith("level's rules, part 1")
 
 
+def test_the_hook_keeps_nothing_in_the_repo_or_the_home_folder(repo: Path, tools: Path) -> None:
+    (repo / ".workbench.toml").write_text(f'[level]\nversion = "{cli.version()}"\n')
+    before = sorted(repo.rglob("*"))
+    run(RULES, ["SessionStart", "1"], repo, level(tools))
+    run(RULES, ["SessionStart", "1"], repo, level(tools, "#!/bin/sh\nexit 3\n"))
+    assert sorted(repo.rglob("*")) == before
+
+
 @pytest.mark.parametrize(
     ("script", "told"),
     [
         ("""echo '{"ok": false, "error": "usage", "message": "no\\tpart"}'; exit 1""", '"error": "usage"'),
-        (r"""printf '{\n  "message": "a \\"b\\""\n}\n'""", '{\n  "message": "a \\"b\\""\n}'),
+        (
+            r"""printf '{\n  "message": "a \\"b\\"%0500d",\n  "hint": "do this"\n}\n' 0""",
+            f'{{\n  "message": "a \\"b\\"{"0" * 500}",\n  "hint": "do this"\n}}',
+        ),
         ("printf 'bad \\377 byte'", "It printed: bad  byte."),
         ("exit 3", "It printed: nothing."),
         ("""echo '{"ok": true, "text": "on one line"}'""", '"ok": true'),
@@ -289,27 +347,28 @@ def test_with_no_pin_the_first_part_alone_says_so(repo: Path) -> None:
 
 def test_the_hook_runs_the_plugin_s_own_launcher(repo: Path) -> None:
     (repo / ".workbench.toml").write_text('[level]\nversion = "1.1.0"\n')
-    assert "uv is not installed" in context(run(RULES, ["SessionStart", "1"], repo))
+    env = {"LEVEL": "debug"}  # a variable of the user's own
+    assert "uv is not installed" in context(run(RULES, ["SessionStart", "1"], repo, env))
 
 
 def test_a_level_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up(
     repo: Path, tools: Path, tmp_path_factory: pytest.TempPathFactory
 ) -> None:
-    # The hook as shipped, but with a limit of 2 seconds, so the test need not wait it out.
+    # The hook as shipped, but with a limit of 3 seconds, so the test need not wait it out.
     text = RULES.read_text()
     [limit] = re.findall(r"^SECONDS_TO_ANSWER=(\d+)", text, re.MULTILINE)
     assert limit == "45"  # of the 60 that hooks.json gives
     plugin = tmp_path_factory.mktemp("plugin")
     shutil.copytree(PLUGIN, plugin, dirs_exist_ok=True)
     hook = plugin / "hooks" / "rules.sh"
-    hook.write_text(text.replace(f"SECONDS_TO_ANSWER={limit}", "SECONDS_TO_ANSWER=2"))
+    hook.write_text(text.replace(f"SECONDS_TO_ANSWER={limit}", "SECONDS_TO_ANSWER=3"))
     (repo / ".workbench.toml").write_text('[level]\nversion = "1.1.0"\n')
     env = level(tools, "#!/bin/sh\necho fetching >&2\nsleep 30\nsleep 30\n")
 
     started = time.monotonic()
     told = context(run(hook, ["SessionStart", "1"], repo, env))
-    assert time.monotonic() - started < 10
-    assert "within 2 seconds and was stopped, as on a network that hangs. It printed: fetching." in told
+    assert time.monotonic() - started < 6
+    assert "within 3 seconds and was stopped, as on a network that hangs. It printed: fetching." in told
 
 
 # A level that prints the version the repo it runs in pins.

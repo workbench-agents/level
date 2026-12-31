@@ -21,7 +21,7 @@
       "start": 43,
       "end": 48,
       "name": "each puts one part into the context, or nothing past the last",
-      "fingerprint": "b992f520a2b595b3"
+      "fingerprint": "45acc7aff15c4214"
     },
     {
       "file": "src/level/rules.py",
@@ -70,21 +70,21 @@
     {
       "file": "tests/test_cli.py",
       "start": 35,
-      "end": 53,
+      "end": 54,
       "name": "test_an_unknown_command_is_refused_with_the_list: each start of a session or subagent runs four hooks",
-      "fingerprint": "3e1cb57628ed6eda"
+      "fingerprint": "c7866274fac1b8e4"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 68,
-      "end": 78,
+      "start": 69,
+      "end": 79,
       "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: each start of a session or subagent runs four hooks",
       "fingerprint": "76c52723598ffdb0"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 220,
-      "end": 229,
+      "start": 265,
+      "end": 274,
       "name": "test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: each puts one part into the context, or nothing past the last",
       "fingerprint": "2ac6960d834412f1"
     },
