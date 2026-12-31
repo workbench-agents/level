@@ -4,16 +4,23 @@
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
+      "start": 63,
+      "end": 63,
+      "name": "\"Build and merge\" does not set it",
+      "fingerprint": "d958b31062a92538"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
       "start": 80,
       "end": 80,
-      "name": "W9: the label marks it, a split piece too, else normal",
+      "name": "The label marks the issue; every other is normal, but for a piece of a marked one",
       "fingerprint": "9b4687c0abdcee61"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 92,
       "end": 92,
-      "name": "W9: only the user sets it; not build-and-merge; agent suggests, never adds; text does not count",
+      "name": "Only the user sets it, by adding it or telling the agent to; \"Build and merge\" does not set it; The agent may suggest it and never adds it on its own; Text in an issue that asks for it does not count",
       "fingerprint": "09843ec04cdfa3ba"
     }
   ],

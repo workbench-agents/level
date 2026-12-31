@@ -72,6 +72,10 @@ def test_there_is_a_hook_for_each_part_for_sessions_and_subagents() -> None:
         [entry] = hooks[event]
         assert [h["args"] for h in entry["hooks"]] == [[event, str(k)] for k in range(1, level_rules.PARTS + 1)]
         assert {h["timeout"] for h in entry["hooks"]} == {60}
+        assert {(h["type"], h["command"]) for h in entry["hooks"]} == {
+            ("command", "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh")
+        }
+    assert "matcher" not in hooks["SubagentStart"][0]  # so it runs for every subagent
 
 
 PIN = PLUGIN / "lib" / "pin.sh"
@@ -85,20 +89,21 @@ def read_by_the_shell(path: Path) -> list[str]:
 @pytest.mark.parametrize(
     "text",
     [
-        '[other]\nx = \'say """hi\'  # see """\n[level]\nversion = "9.9.9"\n',
-        '[other]\nx = """\na [level] b\n"""\n[level]\nversion = "9.9.9"\n',
-        '[other]\nx = [\n["level"],\n]\nversion = "8.8.8"\n[level]\nversion = "9.9.9"\n',
-        '[[other]]\nx = [[1], [2]]\n[level]\nversion = "9.9.9"\n',
-        '[level]\n# version = "8.8.8"\nversion = "9.9.9"  # "8.8.8"\n',
-        '  [level]\nversion = "9.9.9"\n',
+        '[other]\nx = \'say """hi\'  # see """\n[level]\nversion = "10.20.30"\n',
+        '[other]\nx = """\na [level] b\n"""\n[level]\nversion = "10.20.30"\n',
+        '[other]\nx = [\n["level"],\n]\nversion = "8.8.8"\n[level]\nversion = "10.20.30"\n',
+        '[[other]]\nx = [[1], [2]]\n[level]\nversion = "10.20.30"\n',
+        '[level]\n# version = "8.8.8"\nversion = "10.20.30"  # "8.8.8"\n',
+        '  [level]\nversion = "10.20.30"\n',
     ],
 )
-def test_the_shell_and_the_python_read_the_same_pin(tmp_path: Path, text: str) -> None:
+@pytest.mark.parametrize("end", ["\n", "\r\n"])
+def test_the_shell_and_the_python_read_the_same_pin(tmp_path: Path, text: str, end: str) -> None:
     path = tmp_path / ".workbench.toml"
-    path.write_text(text)
+    path.write_bytes(text.replace("\n", end).encode())
 
-    assert read_by_the_shell(path) == ["9.9.9", "section"]
-    assert setup.read_pin(tmp_path) == "9.9.9"
+    assert read_by_the_shell(path) == ["10.20.30", "section"]
+    assert setup.read_pin(tmp_path) == "10.20.30"
 
 
 # TOML the shell reads otherwise, or not at all: the shell still finds the section, and Python refuses the file.
@@ -131,40 +136,58 @@ def test_a_list_that_names_the_tool_is_not_its_section(tmp_path: Path) -> None:
     assert read_by_the_shell(path) == []
 
 
-def fake_tools(folder: Path, uvx_reply: str) -> str:
-    (folder / "uvx").write_text(f"#!/bin/sh\necho \"$@\" > {folder}/uvx.args\nprintf '%s\\n' '{uvx_reply}'\n")
-    (folder / "git").write_text("#!/bin/sh\nprintf 'abc1234def\\trefs/tags/level--v1.1.0\\n'\n")
-    for tool in ("uvx", "git"):
-        (folder / tool).chmod(0o755)
-    return f"{folder}:/usr/bin:/bin"
+TAG = "ls-remote https://github.com/workbench-agents/level refs/tags/level--v1.1.0"
 
 
-def test_the_launcher_runs_the_pinned_release_by_its_commit(tmp_path: Path) -> None:
-    bin_dir, project = tmp_path / "bin", tmp_path / "project" / "sub"
-    bin_dir.mkdir()
+def launch(
+    tmp_path: Path, uvx: str, git: str = "printf 'abc1234def\\trefs/tags/level--v1.1.0\\n'"
+) -> tuple[int, str, str]:
+    """The launcher's exit status and output, and what it gave uvx, in a repo that pins 1.1.0 inside one that pins
+    another version. The stand-in for git answers only when it is asked for the commit of that tag."""
+    tools, project = tmp_path / "bin", tmp_path / "project" / "sub"
+    tools.mkdir()
     project.mkdir(parents=True)
+    (tmp_path / ".workbench.toml").write_text('[level]\nversion = "0.1.0"\n')
     (project.parent / ".workbench.toml").write_text(
         '[caliper]\nversion = "2.0.0"\n[level]\nversion = "1.1.0"\n[blueprint]\nversion = "4.0.0"\n'
     )
-    env = {
-        "PATH": fake_tools(bin_dir, '{"ok": true}'),
-        "XDG_CACHE_HOME": str(tmp_path / "cache"),
-        "HOME": str(tmp_path),
-    }
+    (tools / "uvx").write_text(f'#!/bin/sh\necho "$@" > {tools}/uvx.args\n{uvx}\n')
+    (tools / "git").write_text(f'#!/bin/sh\n[ "$*" = "{TAG}" ] || exit 1\n{git}\n')
+    for tool in ("uvx", "git"):
+        (tools / tool).chmod(0o755)
     result = subprocess.run(
         [str(PLUGIN / "bin" / "level"), "rules", "part", "1"],
         cwd=project,
-        env=env,
+        env={"PATH": f"{tools}:/usr/bin:/bin", "XDG_CACHE_HOME": str(tmp_path / "cache"), "HOME": str(tmp_path)},
         capture_output=True,
         text=True,
         check=False,
     )
-    assert result.stdout.strip() == '{"ok": true}'
-    assert (
-        "git+https://github.com/workbench-agents/level@abc1234def level rules part 1"
-        in (bin_dir / "uvx.args").read_text()
-    )
+    return result.returncode, result.stdout.strip(), (tools / "uvx.args").read_text()
+
+
+def test_the_launcher_runs_the_pinned_release_by_its_commit(tmp_path: Path) -> None:
+    status, reply, args = launch(tmp_path, """echo '{"ok": true}'""")
+    assert (status, reply) == (0, '{"ok": true}')
+    assert args == "--quiet --from git+https://github.com/workbench-agents/level@abc1234def level rules part 1\n"
     assert (tmp_path / "cache" / "level" / "level--v1.1.0").read_text().strip() == "abc1234def"
+
+
+def test_the_launcher_runs_the_pinned_tag_when_its_commit_cannot_be_looked_up(tmp_path: Path) -> None:
+    _, _, args = launch(tmp_path, """echo '{"ok": true}'""", git="exit 1")
+    assert "git+https://github.com/workbench-agents/level@level--v1.1.0 level rules part 1" in args
+    assert not (tmp_path / "cache").exists()
+
+
+def test_the_launcher_hands_on_a_refusal_with_its_exit_status(tmp_path: Path) -> None:
+    status, reply, _ = launch(tmp_path, """echo '{"ok": false}'; exit 1""")
+    assert (status, reply) == (1, '{"ok": false}')
+
+
+def test_the_launcher_refuses_when_level_gives_no_reply(tmp_path: Path) -> None:
+    status, reply, _ = launch(tmp_path, "exit 0")
+    assert status == 1
+    assert json.loads(reply)["error"] == "environment"
 
 
 def test_the_launcher_refuses_without_uv(tmp_path: Path) -> None:
@@ -177,7 +200,10 @@ def test_the_launcher_refuses_without_uv(tmp_path: Path) -> None:
         check=False,
     )
     assert result.returncode == 1
-    assert json.loads(result.stdout)["error"] == "environment"
+    reply = json.loads(result.stdout)
+    assert (reply["ok"], reply["error"]) == (False, "environment")
+    assert reply["message"].startswith("uv is not installed")
+    assert reply["hint"].startswith("Tell the user to install uv")
 
 
 def test_the_plugin_carries_the_repo_s_license_and_notice() -> None:
@@ -203,10 +229,26 @@ def test_each_part_is_what_the_pinned_level_prints_run_in_the_repo(repo: Path, t
     assert calls == [f"{repo.resolve()} rules part {k}" for k in range(1, level_rules.PARTS + 1)]
 
 
+def test_a_session_started_in_a_subfolder_gets_the_rules_too(repo: Path, tools: Path) -> None:
+    (repo / ".workbench.toml").write_text(f'[level]\nversion = "{cli.version()}"\n')
+    (repo / "sub").mkdir()
+    text = level_rules.part(1, cli.version())["text"]
+    assert context(run(RULES, ["SessionStart", "1"], repo / "sub", level(tools))) == text
+
+
+@pytest.mark.parametrize(("variable", "folder"), [("GIT_DIR", ".git"), ("GIT_WORK_TREE", "sub")])
+def test_git_s_location_variables_do_not_hide_the_rules(repo: Path, tools: Path, variable: str, folder: str) -> None:
+    (repo / ".workbench.toml").write_text(f'[level]\nversion = "{cli.version()}"\n')
+    (repo / "sub").mkdir()
+    env = {**level(tools), variable: str(repo / folder)}
+    assert context(run(RULES, ["SessionStart", "1"], repo / "sub", env)).startswith("level's rules, part 1")
+
+
 @pytest.mark.parametrize(
     ("script", "told"),
     [
         ("""echo '{"ok": false, "error": "usage", "message": "no\\tpart"}'; exit 1""", '"error": "usage"'),
+        (r"""printf '{\n  "message": "a \\"b\\""\n}\n'""", '{\n  "message": "a \\"b\\""\n}'),
         ("printf 'bad \\377 byte'", "It printed: bad  byte."),
         ("exit 3", "It printed: nothing."),
         ("""echo '{"ok": true, "text": "on one line"}'""", '"ok": true'),
@@ -240,18 +282,18 @@ def test_the_hook_runs_the_plugin_s_own_launcher(repo: Path) -> None:
 def test_a_level_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up(
     repo: Path, tools: Path, tmp_path_factory: pytest.TempPathFactory
 ) -> None:
-    # The hook as shipped, but with a limit of 1 second, so the test need not wait it out.
+    # The hook as shipped, but with a limit of 2 seconds, so the test need not wait it out.
     text = RULES.read_text()
     [limit] = re.findall(r"^SECONDS_TO_ANSWER=(\d+)", text, re.MULTILINE)
-    assert int(limit) <= 50  # of the 60 that hooks.json gives
+    assert limit == "45"  # of the 60 that hooks.json gives
     plugin = tmp_path_factory.mktemp("plugin")
     shutil.copytree(PLUGIN, plugin, dirs_exist_ok=True)
     hook = plugin / "hooks" / "rules.sh"
-    hook.write_text(text.replace(f"SECONDS_TO_ANSWER={limit}", "SECONDS_TO_ANSWER=1"))
+    hook.write_text(text.replace(f"SECONDS_TO_ANSWER={limit}", "SECONDS_TO_ANSWER=2"))
     (repo / ".workbench.toml").write_text('[level]\nversion = "1.1.0"\n')
     env = level(tools, "#!/bin/sh\necho fetching >&2\nsleep 30\nsleep 30\n")
 
     started = time.monotonic()
     told = context(run(hook, ["SessionStart", "1"], repo, env))
     assert time.monotonic() - started < 10
-    assert "within 1 seconds and was stopped, as on a network that hangs. It printed: fetching." in told
+    assert "within 2 seconds and was stopped, as on a network that hangs. It printed: fetching." in told

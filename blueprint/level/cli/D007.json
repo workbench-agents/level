@@ -1,7 +1,7 @@
 {
   "id": "D007",
   "title": "level rules part prints one part of the pinned rules",
-  "statement": "level rules part <number> replies with one part of the index and the files it imports, cut where a rule starts, and with an empty text past the last part. Like every command but repo setup, it runs as the pinned version alone. Delegated (U4).",
+  "statement": "level rules part <number> replies with one part of the index and the files it imports, cut where a rule starts, and with an empty text when a hook asks past the last part. Like every command but repo setup, it runs as the pinned version alone. Delegated (U4).",
   "why": "Claude Code caps a hook's text, so each hook asks for its part. The version that has the rules also cuts them, and its tests check that they fit (#101).",
   "topic": "interface"
 }

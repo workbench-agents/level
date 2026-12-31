@@ -6,21 +6,21 @@
       "file": "src/level/files/contracts/agreements.md",
       "start": 53,
       "end": 53,
-      "name": "U7 title: a rule lands with what enforces it",
+      "name": "U7 title: a rule and its check go in one PR",
       "fingerprint": "b52d3eb6c4aee21d"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
       "start": 55,
       "end": 55,
-      "name": "rule and check in one PR; else only what is true, follow-up issue named in Enforced line",
+      "name": "U7, one PR: a rule and its check go in one PR; U7, one PR: else the rule states only what is true once merged; an issue its Enforced line names holds the rest",
       "fingerprint": "a6db17fc4ebdab72"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
       "start": 56,
       "end": 56,
-      "name": "Nothing (judgement) is a complete Enforced line",
+      "name": "U7, no check: \"Nothing (judgement)\" is a complete Enforced line",
       "fingerprint": "3c47ec4a42803374"
     }
   ],

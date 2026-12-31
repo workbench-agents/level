@@ -1,34 +1,34 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "c169903c79c0a5a9",
   "anchors": [
     {
       "file": ".github/workflows/shared-shell.yml",
       "start": 21,
       "end": 31,
-      "name": "Refuse a copy that differs from caliper's: level copies what it needs of caliper's setup machinery",
+      "name": "Refuse a copy that differs from caliper's: it copies what it needs of caliper's setup machinery",
       "fingerprint": "13d209c59bcfb773"
     },
     {
       "file": "plugin/bin/level",
       "start": 14,
       "end": 16,
-      "name": "refuses without uv: it needs git and uv",
+      "name": "refuses without uv: it needs uv",
       "fingerprint": "2d3884a56d6b23dd"
     },
     {
       "file": "plugin/lib/pin.sh",
       "start": 1,
       "end": 3,
-      "name": "the copy's note: level copies what it needs of caliper's setup machinery",
+      "name": "the copy's note: it copies what it needs of caliper's setup machinery",
       "fingerprint": "c8c66420ec408e8c"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 12,
-      "end": 13,
-      "name": "What level needs: it needs git and uv",
-      "fingerprint": "1cbaf5a3490ef920"
+      "end": 12,
+      "name": "What level needs: it needs uv; What level needs: it needs git",
+      "fingerprint": "4dd4d53e83f90970"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
@@ -43,15 +43,50 @@
       "end": 8,
       "name": "dependencies: level depends on no other workbench tool and installs alone",
       "fingerprint": "8bfea17e6b2d7883"
+    },
+    {
+      "file": "src/level/cli.py",
+      "start": 46,
+      "end": 49,
+      "name": "git_root: it needs git",
+      "fingerprint": "abd427656c9d7802"
     }
   ],
   "proofs": [
     {
+      "file": "tests/test_cli.py",
+      "start": 63,
+      "end": 64,
+      "name": "test_outside_a_git_repo_it_refuses: it needs git",
+      "fingerprint": "cf32103cf2b7d771"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 111,
+      "end": 131,
+      "name": "test_setup_changes_only_level_s_pin_in_a_file_other_tools_share: level depends on no other workbench tool and installs alone",
+      "fingerprint": "3a381623398fb913"
+    },
+    {
       "file": "tests/test_plugin_hooks.py",
-      "start": 170,
-      "end": 180,
-      "name": "test_the_launcher_refuses_without_uv: it needs git and uv",
-      "fingerprint": "86c9193b21e252a6"
+      "start": 193,
+      "end": 206,
+      "name": "test_the_launcher_refuses_without_uv: it needs uv",
+      "fingerprint": "312996b7aaeb7c9f"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 220,
+      "end": 229,
+      "name": "test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: level depends on no other workbench tool and installs alone",
+      "fingerprint": "2ac6960d834412f1"
+    },
+    {
+      "file": "tests/test_setup.py",
+      "start": 14,
+      "end": 18,
+      "name": "test_setup_writes_the_pin_and_nothing_else: level depends on no other workbench tool and installs alone",
+      "fingerprint": "5a3e211eb4e7e805"
     }
   ],
   "references": {}

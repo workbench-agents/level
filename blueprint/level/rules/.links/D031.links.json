@@ -6,21 +6,21 @@
       "file": "src/level/files/contracts/agreements.md",
       "start": 40,
       "end": 40,
-      "name": "U5: no options or recommendation before the user's questions and sketch",
+      "name": "U5, no options or recommendation yet: for a critical decision they come after the user's view",
       "fingerprint": "c15fde186be9e142"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
       "start": 42,
       "end": 42,
-      "name": "U5: solution and other options come after, compared with the sketch",
+      "name": "U5, the solution and other options: for a critical decision they come after the user's view",
       "fingerprint": "a42eaea42278e79b"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
       "start": 45,
       "end": 45,
-      "name": "U5 Departs from: opening with options and a recommendation",
+      "name": "U5, Departs from: U5 departs from opening with options and a recommendation",
       "fingerprint": "2b3d66de2c5ccada"
     }
   ],

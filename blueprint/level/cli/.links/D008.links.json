@@ -1,12 +1,12 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "97a2c22e0d846296",
   "anchors": [
     {
       "file": "src/level/cli.py",
       "start": 22,
       "end": 22,
-      "name": "every command: no arguments lists every command, and the version",
+      "name": "COMMANDS: no arguments lists every command, and the version",
       "fingerprint": "1d063fe0c679fd48"
     },
     {
@@ -34,43 +34,43 @@
       "file": "src/level/cli.py",
       "start": 81,
       "end": 82,
-      "name": "a call for help: --help last lists those that start with the noun and the verb before it; a call for help: --help works in any folder and runs nothing",
+      "name": "--help: --help last lists those that start with the noun and the verb before it; --help, before any command: --help works in any folder and runs nothing",
       "fingerprint": "57863c1f3545c3f7"
     },
     {
       "file": "src/level/cli.py",
-      "start": 93,
+      "start": 89,
       "end": 94,
-      "name": "an unknown command: an unknown command is refused with the whole list",
-      "fingerprint": "b8417ca0efc70908"
+      "name": "what matches no command: an unknown command is refused with the whole list",
+      "fingerprint": "9c3626dbce5b83e6"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 11,
-      "end": 13,
+      "start": 13,
+      "end": 15,
       "name": "test_no_arguments_lists_the_commands: no arguments lists every command, and the version",
       "fingerprint": "d78d400ca7520284"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 16,
-      "end": 30,
-      "name": "test_help_lists_the_commands_that_start_with_the_words_before_it: --help last lists those that start with the noun and the verb before it; test_help_lists_the_commands_that_start_with_the_words_before_it: --help works in any folder and runs nothing",
+      "start": 18,
+      "end": 32,
+      "name": "test_help_lists_the_commands_that_start_with_the_words_before_it: no arguments lists every command, and the version; test_help_lists_the_commands_that_start_with_the_words_before_it: --help last lists those that start with the noun and the verb before it; test_help_lists_the_commands_that_start_with_the_words_before_it: --help works in any folder and runs nothing",
       "fingerprint": "9ffb3a7cb6e2aba5"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 33,
-      "end": 51,
+      "start": 35,
+      "end": 53,
       "name": "test_an_unknown_command_is_refused_with_the_list: an unknown command is refused with the whole list",
       "fingerprint": "3e1cb57628ed6eda"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 54,
-      "end": 58,
+      "start": 56,
+      "end": 60,
       "name": "test_help_after_an_unknown_command_is_refused_with_the_list: an unknown command is refused with the whole list",
       "fingerprint": "cdf0d3aa2ab107fc"
     }

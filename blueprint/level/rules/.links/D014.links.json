@@ -6,21 +6,21 @@
       "file": "src/level/files/contracts/agreements.md",
       "start": 59,
       "end": 59,
-      "name": "U8 title: one item per message, queue on the issue",
+      "name": "U8 title: a message raises at most one question or decision; U8 title: the others wait in one checklist comment on the issue, edited as they settle",
       "fingerprint": "5215bb278e6e4f15"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
       "start": 61,
       "end": 61,
-      "name": "at most one question or decision; others not listed again at the end",
+      "name": "U8, one item: a message raises at most one question or decision; U8, one item: it does not list the others again at its end",
       "fingerprint": "812ea040e9d1e904"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
       "start": 62,
       "end": 62,
-      "name": "one checklist comment on the issue; finished work in full; critical findings and summary one item each",
+      "name": "U8, the queue: the others wait in one checklist comment on the issue, edited as they settle; U8, the queue: finished work is still reported in full; U8, the queue: a review's critical findings and the decision summary each count as one item",
       "fingerprint": "915013baea00db53"
     }
   ],

@@ -1,36 +1,78 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "eeca3d70fea666ed",
   "anchors": [
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 4,
+      "end": 88,
+      "name": "each hook runs the pinned level's rules part <number>; stopped after 45 of the hook's 60 seconds",
+      "fingerprint": "232646b58535fbb6"
+    },
     {
       "file": "plugin/hooks/rules.sh",
       "start": 12,
       "end": 12,
-      "name": "stopped after 45 seconds",
+      "name": "stopped after 45 of the hook's 60 seconds",
       "fingerprint": "d91e01b95e6a9d38"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 42,
-      "end": 46,
-      "name": "runs the pinned level through bin/level, and puts the text into the context",
-      "fingerprint": "1a8ccab46ea621a3"
+      "start": 43,
+      "end": 43,
+      "name": "each hook runs the pinned level's rules part <number>; stopped after 45 of the hook's 60 seconds; through bin/level",
+      "fingerprint": "6656ce2b8c967e50"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 46,
+      "end": 47,
+      "name": "it puts the text of the reply into the context",
+      "fingerprint": "a7efe085cc13b3c7"
+    },
+    {
+      "file": "plugin/lib/bounded.sh",
+      "start": 8,
+      "end": 42,
+      "name": "stopped after 45 of the hook's 60 seconds",
+      "fingerprint": "a129206eb089d149"
     }
   ],
   "proofs": [
     {
+      "file": "tests/test_bounded.py",
+      "start": 30,
+      "end": 40,
+      "name": "test_a_hanging_command_is_stopped_with_all_it_started: stopped after 45 of the hook's 60 seconds",
+      "fingerprint": "cb245e4a5ff967f1"
+    },
+    {
       "file": "tests/test_plugin_hooks.py",
-      "start": 194,
-      "end": 203,
-      "name": "each start runs level, and keeps nothing",
+      "start": 68,
+      "end": 78,
+      "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: each hook runs the pinned level's rules part <number>; test_there_is_a_hook_for_each_part_for_sessions_and_subagents: stopped after 45 of the hook's 60 seconds",
+      "fingerprint": "76c52723598ffdb0"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 220,
+      "end": 229,
+      "name": "test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: each hook runs the pinned level's rules part <number>; test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: it puts the text of the reply into the context",
       "fingerprint": "2ac6960d834412f1"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 240,
-      "end": 257,
-      "name": "stopped within the hook's 60 seconds",
-      "fingerprint": "e6ed80eaf1588655"
+      "start": 276,
+      "end": 278,
+      "name": "test_the_hook_runs_the_plugin_s_own_launcher: through bin/level",
+      "fingerprint": "eb312967f28fa3af"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 281,
+      "end": 298,
+      "name": "test_a_level_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: stopped after 45 of the hook's 60 seconds",
+      "fingerprint": "b79b5bc6de1fe49f"
     }
   ],
   "references": {}

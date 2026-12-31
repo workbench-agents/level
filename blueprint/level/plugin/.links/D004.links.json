@@ -1,29 +1,57 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "adeb23d0d7d96722",
   "anchors": [
     {
       "file": "plugin/bin/level",
       "start": 20,
+      "end": 30,
+      "name": "it finds the release .workbench.toml pins",
+      "fingerprint": "06ee399aa5c8322f"
+    },
+    {
+      "file": "plugin/bin/level",
+      "start": 35,
+      "end": 49,
+      "name": "it runs that release through uvx",
+      "fingerprint": "ce2c6ccd31b1ccce"
+    },
+    {
+      "file": "plugin/bin/level",
+      "start": 52,
       "end": 52,
-      "name": "the launcher: bin/level runs, through uvx, the release .workbench.toml pins",
-      "fingerprint": "e720c6f9d54770bd"
+      "name": "it runs that release through uvx",
+      "fingerprint": "8f5e62bf7e145a87"
+    },
+    {
+      "file": "plugin/lib/pin.sh",
+      "start": 11,
+      "end": 15,
+      "name": "it finds the release .workbench.toml pins",
+      "fingerprint": "bfe242a5eeb46dac"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 142,
-      "end": 167,
-      "name": "test_the_launcher_runs_the_pinned_release_by_its_commit: bin/level runs, through uvx, the release .workbench.toml pins",
-      "fingerprint": "970fa8f05c9cf0aa"
+      "start": 89,
+      "end": 106,
+      "name": "test_the_shell_and_the_python_read_the_same_pin: it finds the release .workbench.toml pins",
+      "fingerprint": "e808ce566a4b6094"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 235,
-      "end": 237,
-      "name": "the hook runs the plugin's own launcher",
-      "fingerprint": "eb312967f28fa3af"
+      "start": 169,
+      "end": 173,
+      "name": "test_the_launcher_runs_the_pinned_release_by_its_commit: it finds the release .workbench.toml pins; test_the_launcher_runs_the_pinned_release_by_its_commit: it runs that release through uvx",
+      "fingerprint": "0014bd8b228d71ac"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 176,
+      "end": 179,
+      "name": "test_the_launcher_runs_the_pinned_tag_when_its_commit_cannot_be_looked_up: it runs that release through uvx",
+      "fingerprint": "5971115c50d4d36d"
     }
   ],
   "references": {}

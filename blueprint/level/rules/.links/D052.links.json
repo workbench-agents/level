@@ -4,9 +4,16 @@
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
+      "start": 104,
+      "end": 104,
+      "name": "The user is shown the figures",
+      "fingerprint": "32b89d5e1a27ed9e"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
       "start": 105,
       "end": 105,
-      "name": "nothing unmaintained or with few stars unless nothing better exists; judged case by case, no number, figures shown",
+      "name": "Nothing unmaintained or with few stars is proposed unless nothing better exists, and then it is said; No number decides; the agent judges case by case; The user is shown the figures",
       "fingerprint": "08a5934986bb2c74"
     }
   ],

@@ -4,9 +4,16 @@
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
+      "start": 51,
+      "end": 51,
+      "name": "A finding of the repo's checks is fixed, not silenced",
+      "fingerprint": "45be37afef665ab7"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
       "start": 53,
       "end": 53,
-      "name": "W6: finding fixed; exception marked on its line with rule and reason",
+      "name": "A finding of the repo's checks is fixed, not silenced; A deliberate exception is marked on its line with the rule and a reason",
       "fingerprint": "2ee516ba2f318693"
     }
   ],

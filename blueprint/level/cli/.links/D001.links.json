@@ -1,57 +1,78 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "8b49c5696b5cc54b",
   "anchors": [
+    {
+      "file": "src/level/cli.py",
+      "start": 83,
+      "end": 85,
+      "name": "repo setup: repo setup sets [level] version in .workbench.toml",
+      "fingerprint": "2df6a27847ef6f93"
+    },
+    {
+      "file": "src/level/setup.py",
+      "start": 30,
+      "end": 30,
+      "name": "line endings as they are: it changes no other byte of the file",
+      "fingerprint": "97eb5834c271f3f3"
+    },
     {
       "file": "src/level/setup.py",
       "start": 81,
       "end": 108,
-      "name": "with_pin sets [level] version and keeps every other byte",
+      "name": "with_pin: repo setup sets [level] version in .workbench.toml; with_pin: it changes no other byte of the file",
       "fingerprint": "104192906e443004"
     },
     {
       "file": "src/level/setup.py",
       "start": 112,
       "end": 121,
-      "name": "setup writes only .workbench.toml, and only when the pin differs",
+      "name": "setup: repo setup sets [level] version in .workbench.toml; setup: it writes nothing else in the repo",
       "fingerprint": "8fb4aae7f6658e3d"
+    },
+    {
+      "file": "src/level/setup.py",
+      "start": 117,
+      "end": 117,
+      "name": "written as bytes: it changes no other byte of the file",
+      "fingerprint": "e27e07ff86d9ae15"
     },
     {
       "file": "src/level/setup.py",
       "start": 123,
       "end": 124,
-      "name": "a moved pin's reply links the comparison of the two versions",
+      "name": "changes: when the pin moves, the reply links the comparison of the two versions",
       "fingerprint": "1b7c322f5db34c7c"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 85,
-      "end": 105,
-      "name": "only level's pin changes, byte for byte, CRLF too",
+      "start": 111,
+      "end": 131,
+      "name": "test_setup_changes_only_level_s_pin_in_a_file_other_tools_share: it changes no other byte of the file",
       "fingerprint": "3a381623398fb913"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 185,
-      "end": 191,
-      "name": "a moved pin links the comparison",
+      "start": 152,
+      "end": 157,
+      "name": "test_setup_refuses_to_pin_inside_a_string: it changes no other byte of the file",
+      "fingerprint": "e8f028648dc87309"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 212,
+      "end": 218,
+      "name": "test_setup_moves_a_repo_pinned_to_another_version: repo setup sets [level] version in .workbench.toml; test_setup_moves_a_repo_pinned_to_another_version: when the pin moves, the reply links the comparison of the two versions",
       "fingerprint": "c0d6857726a7071c"
     },
     {
       "file": "tests/test_setup.py",
       "start": 14,
       "end": 18,
-      "name": "setup writes the pin and no other file",
+      "name": "test_setup_writes_the_pin_and_nothing_else: repo setup sets [level] version in .workbench.toml; test_setup_writes_the_pin_and_nothing_else: it writes nothing else in the repo; test_setup_writes_the_pin_and_nothing_else: when the pin moves, the reply links the comparison of the two versions",
       "fingerprint": "5a3e211eb4e7e805"
-    },
-    {
-      "file": "tests/test_setup.py",
-      "start": 21,
-      "end": 24,
-      "name": "a pin already in place is not rewritten",
-      "fingerprint": "28539ee09212bdf6"
     }
   ],
   "references": {}

@@ -1,7 +1,14 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "aff44782c808d6d1",
   "anchors": [
+    {
+      "file": "src/level/cli.py",
+      "start": 61,
+      "end": 74,
+      "name": "pinned_root: they are pinned by version in a repo",
+      "fingerprint": "73da283d5dc4aedf"
+    },
     {
       "file": "src/level/files/CONTRACTS.md",
       "start": 3,
@@ -13,7 +20,7 @@
       "file": "src/level/rules.py",
       "start": 16,
       "end": 27,
-      "name": "level ships the rules, and prints them",
+      "name": "parts: level ships the rules for how an AI coding agent works with its user",
       "fingerprint": "8b9055c4192ef72d"
     },
     {
@@ -26,10 +33,17 @@
   ],
   "proofs": [
     {
+      "file": "tests/test_cli.py",
+      "start": 160,
+      "end": 165,
+      "name": "test_a_command_refuses_to_run_as_another_version_than_the_pin: they are pinned by version in a repo",
+      "fingerprint": "a4561f2b5ad6af6f"
+    },
+    {
       "file": "tests/test_rules.py",
       "start": 20,
       "end": 27,
-      "name": "level ships the rules, and prints them",
+      "name": "test_the_parts_hold_the_index_and_every_file_of_rules_whole: level ships the rules for how an AI coding agent works with its user",
       "fingerprint": "d7a2f14f95ebfd6f"
     },
     {

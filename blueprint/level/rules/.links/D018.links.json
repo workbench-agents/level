@@ -1,26 +1,26 @@
 {
   "state": "implemented",
-  "wording": "992c47ac64a9de3f",
+  "wording": "4cd6b0cf68751841",
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
       "start": 26,
       "end": 26,
-      "name": "W3 title: a changed PR is graded before another review",
+      "name": "W3 title: any other change is graded by what a defect would cost",
       "fingerprint": "9a298742997df9ec"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 28,
       "end": 28,
-      "name": "clean merge or reopen needs none; any other change graded by defect cost",
+      "name": "W3, what is graded: a clean merge of main or an empty reopen needs no review; W3, what is graded: any other change is graded by what a defect would cost",
       "fingerprint": "e043124ab6ae7658"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 29,
       "end": 29,
-      "name": "critical/high reviewed without asking, else judgement; after two such rounds to the user",
+      "name": "W3, another review: for critical or high the agent has what changed reviewed, without asking; below that it judges; W3, another review: two such reviews in a row that still led to a critical or high change take it to the user",
       "fingerprint": "eab218fe1ae03264"
     }
   ],

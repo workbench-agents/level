@@ -1,56 +1,105 @@
 {
-  "state": "implemented",
-  "wording": "30785e854596e125",
+  "state": "verified",
+  "wording": "a0f6fcb62eb0e7ef",
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
       "start": 4,
       "end": 46,
-      "name": "four hooks for a session, one for each part",
+      "name": "each start of a session or subagent runs four hooks",
       "fingerprint": "0afac277bfc3c277"
     },
     {
       "file": "plugin/hooks/hooks.json",
       "start": 47,
       "end": 88,
-      "name": "four hooks for a subagent, one for each part",
+      "name": "each start of a session or subagent runs four hooks",
       "fingerprint": "c1e7f62af8b52ad6"
     },
     {
+      "file": "plugin/hooks/rules.sh",
+      "start": 43,
+      "end": 48,
+      "name": "each puts one part into the context, or nothing past the last",
+      "fingerprint": "b992f520a2b595b3"
+    },
+    {
       "file": "src/level/rules.py",
-      "start": 11,
+      "start": 12,
+      "end": 12,
+      "name": "each start of a session or subagent runs four hooks",
+      "fingerprint": "3576575bb1b9653a"
+    },
+    {
+      "file": "src/level/rules.py",
+      "start": 13,
       "end": 13,
-      "name": "how many parts, and how large",
-      "fingerprint": "0f81686928584ac4"
+      "name": "marked part k of n and under 9,500 characters",
+      "fingerprint": "8b826ab1f3a2583d"
     },
     {
       "file": "src/level/rules.py",
       "start": 16,
       "end": 27,
-      "name": "cut where a rule starts",
+      "name": "level cuts the parts",
       "fingerprint": "8b9055c4192ef72d"
     },
     {
       "file": "src/level/rules.py",
-      "start": 30,
+      "start": 33,
+      "end": 33,
+      "name": "marked part k of n and under 9,500 characters",
+      "fingerprint": "30bee23f0d472626"
+    },
+    {
+      "file": "src/level/rules.py",
+      "start": 33,
       "end": 34,
-      "name": "marked part k of n",
-      "fingerprint": "9ed7f93c4efb9c80"
+      "name": "each puts one part into the context, or nothing past the last",
+      "fingerprint": "7ae8fdfa603cf8d3"
+    },
+    {
+      "file": "tests/test_rules.py",
+      "start": 34,
+      "end": 34,
+      "name": "the tests check that the hooks suffice",
+      "fingerprint": "fa9c83161c800f8e"
     }
   ],
   "proofs": [
     {
+      "file": "tests/test_cli.py",
+      "start": 35,
+      "end": 53,
+      "name": "test_an_unknown_command_is_refused_with_the_list: each start of a session or subagent runs four hooks",
+      "fingerprint": "3e1cb57628ed6eda"
+    },
+    {
       "file": "tests/test_plugin_hooks.py",
       "start": 68,
-      "end": 74,
-      "name": "as many hooks as level cuts parts",
-      "fingerprint": "95e0b600c3628d8e"
+      "end": 78,
+      "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: each start of a session or subagent runs four hooks",
+      "fingerprint": "76c52723598ffdb0"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 220,
+      "end": 229,
+      "name": "test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: each puts one part into the context, or nothing past the last",
+      "fingerprint": "2ac6960d834412f1"
+    },
+    {
+      "file": "tests/test_rules.py",
+      "start": 20,
+      "end": 27,
+      "name": "test_the_parts_hold_the_index_and_every_file_of_rules_whole: level cuts the parts",
+      "fingerprint": "d7a2f14f95ebfd6f"
     },
     {
       "file": "tests/test_rules.py",
       "start": 30,
       "end": 39,
-      "name": "the rules level ships fit the hooks, each part under 9,500 characters",
+      "name": "test_each_part_fits_a_hook_starts_at_a_rule_and_says_which_it_is: marked part k of n and under 9,500 characters; test_each_part_fits_a_hook_starts_at_a_rule_and_says_which_it_is: level cuts the parts",
       "fingerprint": "212d05add7b7153c"
     }
   ],

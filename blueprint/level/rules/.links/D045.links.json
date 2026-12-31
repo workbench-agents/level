@@ -4,23 +4,79 @@
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
+      "start": 14,
+      "end": 14,
+      "name": "Rule changes stop for the user in both modes",
+      "fingerprint": "8ecbb6fa85b5d8b5"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
       "start": 30,
       "end": 30,
-      "name": "normal waits after the summary, hands-off builds",
+      "name": "A normal issue stops at the decision summary; a hands-off one goes on",
       "fingerprint": "2953455dbd05d43e"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 80,
+      "end": 80,
+      "name": "An issue is normal or hands-off",
+      "fingerprint": "9b4687c0abdcee61"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 82,
+      "end": 82,
+      "name": "Critical decisions and critical findings stop for the user in both modes",
+      "fingerprint": "12e680e9387daa00"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 84,
+      "end": 84,
+      "name": "Critical decisions and critical findings stop for the user in both modes",
+      "fingerprint": "abdd21dd511f9120"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 85,
+      "end": 85,
+      "name": "A normal issue stops at the decision summary; a hands-off one goes on",
+      "fingerprint": "c5d333f755c50787"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 87,
+      "end": 87,
+      "name": "Critical decisions and critical findings stop for the user in both modes",
+      "fingerprint": "acc9c03e6eb84b7b"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 88,
+      "end": 88,
+      "name": "A normal issue stops at the finished PR; on a hands-off one the agent merges and reports",
+      "fingerprint": "2334ae06f5dbc5e8"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 89,
+      "end": 89,
+      "name": "Rule changes stop for the user in both modes",
+      "fingerprint": "06f32b5409d6bd09"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 90,
       "end": 90,
-      "name": "two modes and the table of where each stops",
-      "fingerprint": "9d1b5ac47368a7d7"
+      "name": "Releases, anything new from outside and what a revert does not undo stop in both modes",
+      "fingerprint": "ec01e37a98f81006"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 97,
       "end": 97,
-      "name": "an act the tool blocks goes to the user",
+      "name": "Acts the tool blocks go to the user in both modes",
       "fingerprint": "59f8ffb63e500774"
     }
   ],

@@ -6,7 +6,7 @@
       "file": "src/level/files/contracts/agreements.md",
       "start": 32,
       "end": 32,
-      "name": "U4: any entry reopenable, built or not; becomes critical, starts from the user's view; built work follows",
+      "name": "the user can reopen any delegated decision, built or not, and it becomes critical; discussed from the user's view, the listed solution being one option; what was built on it follows the outcome",
       "fingerprint": "2230d17578ff6406"
     }
   ],

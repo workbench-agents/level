@@ -1,29 +1,71 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "88f4c13a2e32a76d",
   "anchors": [
     {
       "file": "plugin/hooks/rules.sh",
       "start": 21,
       "end": 21,
-      "name": "no [level]: with no [level] in .workbench.toml, the hooks print nothing and exit 0",
+      "name": "outside a git repo: it says nothing when there is nothing to load",
+      "fingerprint": "04fe811facd1e825"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 22,
+      "end": 22,
+      "name": "with no [level] in .workbench.toml, the hooks print nothing and exit 0",
       "fingerprint": "f3be2c8b6dbf78f1"
+    },
+    {
+      "file": "plugin/hooks/rules.sh",
+      "start": 48,
+      "end": 48,
+      "name": "past the last part: it says nothing when there is nothing to load",
+      "fingerprint": "53f9dea4fad593bd"
+    },
+    {
+      "file": "plugin/lib/pin.sh",
+      "start": 20,
+      "end": 24,
+      "name": "with no [level] in .workbench.toml, the hooks print nothing and exit 0",
+      "fingerprint": "f57425eaf13932ef"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
+      "start": 60,
+      "end": 61,
+      "name": "outside a git repo: it says nothing when there is nothing to load",
+      "fingerprint": "f3474f0391a58acd"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
       "start": 64,
       "end": 65,
-      "name": "test_in_a_repo_without_level_it_says_nothing: with no [level] in .workbench.toml, the hooks print nothing and exit 0",
+      "name": "a repo without .workbench.toml: with no [level] in .workbench.toml, the hooks print nothing and exit 0",
       "fingerprint": "ef5561c152d2e6ec"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 189,
-      "end": 191,
-      "name": "test_a_repo_that_uses_only_other_tools_hears_nothing: with no [level] in .workbench.toml, the hooks print nothing and exit 0",
+      "start": 132,
+      "end": 136,
+      "name": "a list that names level is not its section: with no [level] in .workbench.toml, the hooks print nothing and exit 0",
+      "fingerprint": "6208f6d76b32dd14"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 215,
+      "end": 217,
+      "name": "a repo that uses only other tools: with no [level] in .workbench.toml, the hooks print nothing and exit 0",
       "fingerprint": "5d2574166ad2bce2"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 220,
+      "end": 229,
+      "name": "each part is what the pinned level prints: it says nothing when there is nothing to load",
+      "fingerprint": "2ac6960d834412f1"
     }
   ],
   "references": {}

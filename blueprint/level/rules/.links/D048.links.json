@@ -4,9 +4,16 @@
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
+      "start": 88,
+      "end": 88,
+      "name": "Then the agent reports the decisions, the findings and their fixes, and what was merged",
+      "fingerprint": "2334ae06f5dbc5e8"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
       "start": 95,
       "end": 95,
-      "name": "W9: merges after checks, settled findings and W3 review; report names decisions, findings, fixes, merge",
+      "name": "A hands-off PR merges once checks pass, findings are settled and any W3 review is done; Then the agent reports the decisions, the findings and their fixes, and what was merged",
       "fingerprint": "0908ac9775fce07b"
     }
   ],
