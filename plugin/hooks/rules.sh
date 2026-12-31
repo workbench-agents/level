@@ -17,6 +17,7 @@ cat >/dev/null  # the hook's input, not needed
 here=$(dirname -- "$0")
 . "$here/../lib/pin.sh"
 . "$here/../lib/bounded.sh"
+unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR  # set by a git hook, they would name another root than the folder's
 root=$(git -C "${CLAUDE_PROJECT_DIR:-$(pwd)}" rev-parse --show-toplevel 2>/dev/null) || exit 0
 [ -f "$root/$SETTINGS" ] && has_section level <"$root/$SETTINGS" || exit 0
 

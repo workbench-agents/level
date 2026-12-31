@@ -5,9 +5,16 @@
     {
       "file": "src/level/files/contracts/agreements.md",
       "start": 7,
+      "end": 7,
+      "name": "in the same turn",
+      "fingerprint": "0b45afb60949bb0e"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 9,
       "end": 9,
-      "name": "U1: decisions to a contract, record or issue in the same turn",
-      "fingerprint": "44cf6c01f590fa24"
+      "name": "a decision goes to a contract, a record or an issue, not left in chat or memory",
+      "fingerprint": "1fcbbd66436e0ba3"
     }
   ],
   "proofs": [],

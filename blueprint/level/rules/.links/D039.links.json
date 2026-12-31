@@ -6,22 +6,36 @@
       "file": "src/level/files/contracts/work.md",
       "start": 58,
       "end": 58,
-      "name": "W7: normal issue, after findings settled, discussion over four layers",
+      "name": "On a normal issue, once the findings are settled, a discussion of the four layers opens",
       "fingerprint": "50e64b4ab7c37de6"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 59,
       "end": 59,
-      "name": "W7: ask first, then show the code and why alternatives lost",
+      "name": "It asks first, then shows the code and why the alternatives lost",
       "fingerprint": "7c62793b600d6991"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 63,
       "end": 63,
-      "name": "W7: PR handed over when the discussion opens; merged only on the user's word",
+      "name": "The PR is handed over when the discussion opens; It merges only when the user says so",
       "fingerprint": "d958b31062a92538"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 64,
+      "end": 64,
+      "name": "On a normal issue, once the findings are settled, a discussion of the four layers opens; It merges only when the user says so",
+      "fingerprint": "537600cedeba3012"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 88,
+      "end": 88,
+      "name": "It merges only when the user says so",
+      "fingerprint": "2334ae06f5dbc5e8"
     }
   ],
   "proofs": [],

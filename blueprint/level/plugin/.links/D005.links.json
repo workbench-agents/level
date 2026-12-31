@@ -4,10 +4,17 @@
   "anchors": [
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 13,
+      "start": 8,
+      "end": 8,
+      "name": "it walks the user through the steps",
+      "fingerprint": "f6a7faf8b11fd887"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 12,
       "end": 13,
       "name": "what level needs, the plugin installed among it",
-      "fingerprint": "bce06e205831ea3b"
+      "fingerprint": "1cbaf5a3490ef920"
     },
     {
       "file": "plugin/skills/init/SKILL.md",

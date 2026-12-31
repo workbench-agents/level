@@ -3,10 +3,31 @@
   "wording": "180a857829d2874e",
   "anchors": [
     {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 14,
+      "end": 14,
+      "name": "A rule change holds the merge",
+      "fingerprint": "8ecbb6fa85b5d8b5"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "start": 33,
+      "end": 33,
+      "name": "A critical decision holds what depends on it",
+      "fingerprint": "0a9d3bc7ee5cad9e"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 23,
+      "end": 23,
+      "name": "A critical finding holds its fix and the merge",
+      "fingerprint": "45132aa3e468902b"
+    },
+    {
       "file": "src/level/files/contracts/work.md",
       "start": 96,
       "end": 96,
-      "name": "W9: question also on the issue; what each stop holds back",
+      "name": "A question that stops the agent is also put on the issue; The agent goes on with what the stop does not hold back; The summary holds all building; A critical decision holds what depends on it; A critical finding holds its fix and the merge; A rule change holds the merge",
       "fingerprint": "c863d69ee804b4d2"
     }
   ],

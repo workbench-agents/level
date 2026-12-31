@@ -6,14 +6,14 @@
       "file": "src/level/files/contracts/agreements.md",
       "start": 43,
       "end": 43,
-      "name": "U5: reopened decision, user's view first, compared with the known solution",
+      "name": "U5, a reopened decision: for a reopened decision the user gives their view first, compared with the known solution",
       "fingerprint": "0546cd3fe708a83d"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
       "start": 44,
       "end": 44,
-      "name": "U5: whole skip, two or three options incl. agent's, user decides; skip for that decision only unless user says otherwise",
+      "name": "U5, skipping: when the whole exercise is skipped, it proposes two or three options, its own among them; U5, skipping: the user still decides after a skip; U5, skipping: the skip holds for that decision only, unless the user says otherwise",
       "fingerprint": "9231b3f05d9ef0a8"
     }
   ],

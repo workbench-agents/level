@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 19,
+      "start": 21,
       "end": 21,
-      "name": "U3: a request covers its issues, labels, commits, pushes; more is asked",
-      "fingerprint": "f9d4979c885a0e4e"
+      "name": "a request authorizes the issues, labels, commits and pushes it needs; anything beyond its scope is asked first",
+      "fingerprint": "1b7375abc7c668d5"
     }
   ],
   "proofs": [],

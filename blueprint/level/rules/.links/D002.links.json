@@ -6,7 +6,7 @@
       "file": "src/level/files/CONTRACTS.md",
       "start": 3,
       "end": 3,
-      "name": "how the agent works with its user, whatever tooling the repo uses",
+      "name": "level holds how the agent works, whatever tooling the repo uses",
       "fingerprint": "b6ae3816354551cd"
     }
   ],

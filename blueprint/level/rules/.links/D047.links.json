@@ -6,7 +6,7 @@
       "file": "src/level/files/contracts/work.md",
       "start": 94,
       "end": 94,
-      "name": "W9: read at start, before build, before merge; removed means normal from next step",
+      "name": "The label is read at the start, before building and before merging; Once it is removed, the issue is normal from the agent's next step",
       "fingerprint": "bb951153f0a17931"
     }
   ],

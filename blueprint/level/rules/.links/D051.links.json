@@ -1,26 +1,33 @@
 {
   "state": "implemented",
-  "wording": "4a2a5f6b2f486882",
+  "wording": "4b0b4686a695736d",
   "anchors": [
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 90,
+      "end": 90,
+      "name": "Anything from outside new to the repo waits for the user's yes before it is used",
+      "fingerprint": "ec01e37a98f81006"
+    },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 103,
       "end": 103,
-      "name": "anything new to the repo from outside waits for the user's yes; what it brings and new versions do not",
+      "name": "Anything from outside new to the repo waits for the user's yes before it is used; What is already installed may be run; What it brings with it and new versions need no new yes",
       "fingerprint": "b31164e1b519b5d7"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 104,
       "end": 104,
-      "name": "the agent shows purpose, stars, last release and commit, license and alternatives",
+      "name": "The agent shows purpose, stars, last release and commit, license and alternatives",
       "fingerprint": "32b89d5e1a27ed9e"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 106,
       "end": 106,
-      "name": "the answer is written down",
+      "name": "The answer is written down",
       "fingerprint": "3f19486c2bef053e"
     }
   ],

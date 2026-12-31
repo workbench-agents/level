@@ -1,7 +1,7 @@
 {
   "id": "D043",
   "title": "A directive to merge skips the PR discussion, and small changes get none",
-  "statement": "\"Merge\", or a request that includes it, skips W7's discussion, and the agent merges on W9's conditions, except a rule change (U2). A list of fixes ends it too: the agent makes them and returns the PR. Held once. Dependabot, release and hands-off PRs, and changes with no design decision, get none.",
+  "statement": "\"Merge\" ends W7's discussion and merges; a request that includes it skips it, and merges on W9's conditions. A rule change still waits (U2). A list of fixes ends it too: they are made and the PR returns. Held once. Dependabot, release and hands-off PRs, and changes with no design decision, get none.",
   "why": "The user decided that a directive to merge skips the discussion (#27), and that at the PR they say merge or what to fix (#20). A change with no decision has nothing to discuss, and holding it again for each fix would loop.",
   "of": "D039"
 }

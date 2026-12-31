@@ -4,10 +4,24 @@
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 103,
-      "end": 105,
-      "name": "C7: ISO-8601 UTC to the second, converted before comparing; LC_ALL=C and TZ=UTC; English only, untested",
-      "fingerprint": "0c4d0e05b268fa89"
+      "start": 112,
+      "end": 112,
+      "name": "A time written, stored or compared is ISO-8601 to the second in UTC, converted before comparison",
+      "fingerprint": "27fbfa8d2594f26d"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 113,
+      "end": 113,
+      "name": "A tool whose output depends on locale or zone runs under LC_ALL=C and TZ=UTC",
+      "fingerprint": "6b79ae938d3c888e"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "start": 114,
+      "end": 114,
+      "name": "English is the only language: an assumption, not tested",
+      "fingerprint": "51bfa5887027e8b3"
     }
   ],
   "proofs": [],

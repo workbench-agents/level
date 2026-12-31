@@ -6,7 +6,7 @@
       "file": "src/level/files/contracts/agreements.md",
       "start": 22,
       "end": 22,
-      "name": "U3's Departs from line: a push within the request's scope needs no further ask",
+      "name": "departs from asking before each push within the request's scope",
       "fingerprint": "64002ae4ed44368a"
     }
   ],
