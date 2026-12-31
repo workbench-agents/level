@@ -1,7 +1,7 @@
 {
   "id": "D007",
   "title": "The pinned level prints its rules for the hooks",
-  "statement": "Each hook runs the pinned level's rules part <number> through bin/level and puts the text of the reply into the context, stopped after 45 of the hook's 60 seconds. Nothing is kept: no copy of the rules, and no note of a failure.",
+  "statement": "Each hook runs the pinned level's rules part <number> through bin/level and puts the text of the reply into the context, stopped after 45 of the hook's 60 seconds. No copy of the rules is kept. A failure is not tried again until the next start.",
   "why": "The rules always match the pin (the user's decision, #101). uv keeps a version it has fetched: nine calls side by side took 0.7 seconds, and worked offline (workbench-agents/caliper#243). A hook Claude Code stops at 60 seconds says nothing, so it gives up before that (#51).",
   "of": "D001"
 }

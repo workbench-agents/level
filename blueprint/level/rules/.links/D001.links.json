@@ -7,7 +7,7 @@
       "start": 3,
       "end": 3,
       "name": "the rules bind an AI coding agent in a repo that installs level: how it works with the user; they add to the repo's own tooling and rules",
-      "fingerprint": "b6ae3816354551cd"
+      "fingerprint": "cbaacd124274b0e0"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
@@ -32,5 +32,35 @@
     }
   ],
   "proofs": [],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The rules bind an AI coding agent in a repo that installs level",
+      "note": "No test reads the words. The line that makes them binding (`win where they disagree`) is src/level/files/CONTRACTS.md:5, which is not linked."
+    },
+    {
+      "claim": "They say how it sorts and discusses decisions with the user",
+      "note": "No test reads what the rules say."
+    },
+    {
+      "claim": "They say how it writes decisions down",
+      "note": "No test reads what the rules say."
+    },
+    {
+      "claim": "They say how it talks to the user",
+      "note": "No test reads what the rules say."
+    },
+    {
+      "claim": "They say how it works an issue through review",
+      "note": "No test reads what the rules say."
+    },
+    {
+      "claim": "They give the conventions of the code it writes",
+      "note": "No test reads what the rules say."
+    },
+    {
+      "claim": "They add to the repo's own tooling and rules",
+      "note": "No test reads what the rules say."
+    }
+  ]
 }

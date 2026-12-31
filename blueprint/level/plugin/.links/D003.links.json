@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "a0f6fcb62eb0e7ef",
   "anchors": [
     {
@@ -14,14 +14,14 @@
       "start": 47,
       "end": 88,
       "name": "each start of a session or subagent runs four hooks",
-      "fingerprint": "c1e7f62af8b52ad6"
+      "fingerprint": "e9a434a7ca5e72bd"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 43,
-      "end": 48,
+      "start": 72,
+      "end": 77,
       "name": "each puts one part into the context, or nothing past the last",
-      "fingerprint": "45acc7aff15c4214"
+      "fingerprint": "abbfaff182918752"
     },
     {
       "file": "src/level/rules.py",
@@ -76,15 +76,15 @@
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 69,
-      "end": 79,
-      "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: each start of a session or subagent runs four hooks",
-      "fingerprint": "76c52723598ffdb0"
+      "start": 81,
+      "end": 92,
+      "name": "test_there_is_a_hook_for_each_part_for_sessions_subagents_and_moves: each start of a session or subagent runs four hooks",
+      "fingerprint": "85f438a29f5c8cb9"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 265,
-      "end": 274,
+      "start": 278,
+      "end": 287,
       "name": "test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: each puts one part into the context, or nothing past the last",
       "fingerprint": "2ac6960d834412f1"
     },
@@ -103,5 +103,15 @@
       "fingerprint": "212d05add7b7153c"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The rules do not depend on the order they arrive in",
+      "note": "The test shows that a part starts at a rule. A rule reworded to lean on the one before it (`as above`) leaves every test green."
+    },
+    {
+      "claim": "level's tests check that the hooks suffice for the parts",
+      "note": "The claim is about the tests: with the assertion at tests/test_rules.py:34 dropped, nothing fails. No test could well guard it."
+    }
+  ]
 }

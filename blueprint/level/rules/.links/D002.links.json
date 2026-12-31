@@ -7,9 +7,15 @@
       "start": 3,
       "end": 3,
       "name": "level holds how the agent works, whatever tooling the repo uses",
-      "fingerprint": "b6ae3816354551cd"
+      "fingerprint": "cbaacd124274b0e0"
     }
   ],
   "proofs": [],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "level's rules say only how the agent works, whatever tooling the repo uses, never what a tool does",
+      "note": "Every rule shipped was read and none is about a tool's own commands, hooks, checks or forms. A rule added about one would leave every test green."
+    }
+  ]
 }

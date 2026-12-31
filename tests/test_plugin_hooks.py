@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -28,14 +29,25 @@ PLUGIN = Path(__file__).resolve().parent.parent / "plugin"
 RULES = PLUGIN / "hooks" / "rules.sh"
 
 
-def run(script: Path, args: list[str], project: Path, env: dict[str, str] | None = None) -> dict[str, Any] | None:
+def run(
+    script: Path,
+    args: list[str],
+    project: Path,
+    env: dict[str, str] | None = None,
+    started: Path | None = None,
+    agent: str | None = None,
+) -> dict[str, Any] | None:
+    """The hook's reply in this folder, in a session that started there or in the folder `started`."""
+    event_input = {"session_id": "abc-1", "cwd": str(project)} | ({"agent_id": agent} if agent else {})
+    start = started or project
     result = subprocess.run(
         [str(script), *args],
-        input="{}",
+        cwd=project,
+        input=json.dumps(event_input),
         capture_output=True,
         text=True,
         check=True,
-        env={"PATH": "/usr/bin:/bin", "HOME": str(project), "CLAUDE_PROJECT_DIR": str(project), **(env or {})},
+        env={"PATH": "/usr/bin:/bin", "HOME": str(start), "CLAUDE_PROJECT_DIR": str(start), **(env or {})},
     )
     assert not result.stderr
     return json.loads(result.stdout) if result.stdout else None
@@ -66,10 +78,11 @@ def test_in_a_repo_without_level_it_says_nothing(repo: Path) -> None:
     assert run(RULES, ["SessionStart", "1"], repo) is None
 
 
-def test_there_is_a_hook_for_each_part_for_sessions_and_subagents() -> None:
+def test_there_is_a_hook_for_each_part_for_sessions_subagents_and_moves() -> None:
     hooks = json.loads((PLUGIN / "hooks" / "hooks.json").read_text())["hooks"]
     assert [e["matcher"] for e in hooks["SessionStart"]] == ["startup|resume|clear|compact|fork"]
-    for event in ("SessionStart", "SubagentStart"):
+    assert [e["matcher"] for e in hooks["PostToolUse"]] == ["Bash|EnterWorktree"]  # the tools that can move a session
+    for event in ("SessionStart", "SubagentStart", "PostToolUse"):
         [entry] = hooks[event]
         assert [h["args"] for h in entry["hooks"]] == [[event, str(k)] for k in range(1, level_rules.PARTS + 1)]
         assert {h["timeout"] for h in entry["hooks"]} == {60}
@@ -291,12 +304,15 @@ def test_git_s_location_variables_do_not_hide_the_rules(repo: Path, tools: Path,
     assert context(run(RULES, ["SessionStart", "1"], repo / "sub", env)).startswith("level's rules, part 1")
 
 
-def test_the_hook_keeps_nothing_in_the_repo_or_the_home_folder(repo: Path, tools: Path) -> None:
+def test_the_hook_keeps_no_copy_of_the_rules(repo: Path, tools: Path) -> None:
     (repo / ".workbench.toml").write_text(f'[level]\nversion = "{cli.version()}"\n')
     before = sorted(repo.rglob("*"))
     run(RULES, ["SessionStart", "1"], repo, level(tools))
     run(RULES, ["SessionStart", "1"], repo, level(tools, "#!/bin/sh\nexit 3\n"))
-    assert sorted(repo.rglob("*")) == before
+    kept = [path for path in repo.rglob("*") if path not in before and path.is_file()]
+    # That the session has the part, in an empty file in the user's cache.
+    assert kept == [repo / f".cache/level/loaded/abc-1.1.{cli.version()}"]
+    assert not kept[0].read_text()
 
 
 @pytest.mark.parametrize(
@@ -356,3 +372,93 @@ def test_a_level_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up(
     told = context(run(hook, ["SessionStart", "1"], repo, env))
     assert time.monotonic() - started < 6
     assert "within 3 seconds and was stopped, as on a network that hangs. It printed: fetching." in told
+
+
+# A level that prints the version the repo it runs in pins.
+PRINTS_ITS_PIN = r"""#!/bin/sh
+printf '{\n  "ok": true,\n  "text": "rules of %s"\n}\n' "$(sed -n 's/^version = "\(.*\)"/\1/p' .workbench.toml)"
+"""
+
+
+def pinned(folder: Path, version: str) -> Path:
+    subprocess.run(["git", "init", "-q", str(folder)], check=True)
+    (folder / ".workbench.toml").write_text(f'[level]\nversion = "{version}"\n')
+    return folder
+
+
+def test_a_session_that_moves_into_a_repo_gets_its_rules_once(tmp_path: Path, tools: Path) -> None:
+    env, repo = level(tools, PRINTS_ITS_PIN), pinned(tmp_path / "repo", "1.2.3")
+    assert run(RULES, ["SessionStart", "1"], tmp_path, env=env) is None
+    assert run(RULES, ["PostToolUse", "1"], tmp_path, env=env) is None
+
+    reply = run(RULES, ["PostToolUse", "1"], repo, env=env, started=tmp_path)
+    assert reply is not None
+    assert reply["hookSpecificOutput"]["hookEventName"] == "PostToolUse"
+    assert context(reply).startswith("This session is now in a repo that pins level 1.2.3. In it, these")
+    assert context(reply).endswith("\n\nrules of 1.2.3")
+    assert run(RULES, ["PostToolUse", "1"], repo, env=env, started=tmp_path) is None
+    assert (
+        run(RULES, ["PostToolUse", "2"], repo, env=env, started=tmp_path) is not None
+    )  # each part is loaded on its own
+
+
+def test_a_move_loads_rules_only_for_a_version_the_session_does_not_have(tmp_path: Path, tools: Path) -> None:
+    env = level(tools, PRINTS_ITS_PIN)
+    first, same, other = (pinned(tmp_path / name, v) for name, v in (("a", "1.2.3"), ("b", "1.2.3"), ("c", "2.0.0")))
+    assert context(run(RULES, ["SessionStart", "1"], first, env=env)) == "rules of 1.2.3"
+    assert run(RULES, ["PostToolUse", "1"], first, env=env) is None
+    assert run(RULES, ["PostToolUse", "1"], same, env=env, started=first) is None
+    assert "rules of 2.0.0" in context(run(RULES, ["PostToolUse", "1"], other, env=env, started=first))
+    assert run(RULES, ["PostToolUse", "1"], first, env=env) is None
+
+
+def test_a_compaction_and_a_subagent_load_the_rules_of_the_repo_the_session_moved_to(
+    tmp_path: Path, tools: Path
+) -> None:
+    env = level(tools, PRINTS_ITS_PIN)
+    first, other = pinned(tmp_path / "a", "1.2.3"), pinned(tmp_path / "b", "2.0.0")
+    run(RULES, ["SessionStart", "1"], first, env=env)
+    assert context(run(RULES, ["SubagentStart", "1"], other, env=env, started=first)) == "rules of 2.0.0"
+    # What the subagent loaded, the session does not have.
+    assert "rules of 2.0.0" in context(run(RULES, ["PostToolUse", "1"], other, env=env, started=first))
+    assert context(run(RULES, ["SessionStart", "1"], other, env=env, started=first)) == "rules of 2.0.0"
+    # The compaction dropped the first repo's.
+    assert "rules of 1.2.3" in context(run(RULES, ["PostToolUse", "1"], first, env=env))
+
+
+def test_outside_a_repo_that_uses_level_the_session_keeps_the_rules_it_started_with(
+    tmp_path: Path, tools: Path
+) -> None:
+    env, repo = level(tools, PRINTS_ITS_PIN), pinned(tmp_path / "repo", "1.2.3")
+    assert context(run(RULES, ["SessionStart", "1"], tmp_path, env=env, started=repo)) == "rules of 1.2.3"
+    assert run(RULES, ["PostToolUse", "1"], tmp_path, env=env, started=repo) is None
+
+
+def test_a_subagent_s_command_loads_nothing(repo: Path, tools: Path) -> None:
+    env = level(tools, PRINTS_ITS_PIN)
+    pinned(repo, "1.2.3")
+    assert run(RULES, ["PostToolUse", "1"], repo, env=env, agent="a1") is None
+
+
+@pytest.mark.parametrize("event", ["SessionStart", "PostToolUse"])
+def test_rules_that_fail_to_load_are_told_once_until_the_next_start(repo: Path, tools: Path, event: str) -> None:
+    pinned(repo, "1.2.3")
+    env = level(tools, "#!/bin/sh\nexit 3\n")
+    assert "not loaded into this session" in context(run(RULES, [event, "1"], repo, env=env))
+    assert run(RULES, ["PostToolUse", "1"], repo, env=env) is None
+    assert "not loaded into this session" in context(run(RULES, ["SessionStart", "1"], repo, env=env))
+
+
+def test_with_no_cache_to_write_a_move_loads_nothing_and_a_start_still_does(repo: Path, tools: Path) -> None:
+    pinned(repo, "1.2.3")
+    env = level(tools, PRINTS_ITS_PIN) | {"XDG_CACHE_HOME": "/dev/null"}
+    assert context(run(RULES, ["SessionStart", "1"], repo, env=env)) == "rules of 1.2.3"
+    assert run(RULES, ["PostToolUse", "1"], repo, env=env) is None
+
+
+def test_of_calls_side_by_side_one_loads_the_rules(tmp_path: Path, tools: Path) -> None:
+    env, repo = level(tools, PRINTS_ITS_PIN), pinned(tmp_path / "repo", "1.2.3")
+    run(RULES, ["SessionStart", "1"], tmp_path, env=env)
+    with ThreadPoolExecutor(8) as pool:
+        replies = list(pool.map(lambda _: run(RULES, ["PostToolUse", "1"], repo, env=env, started=tmp_path), range(8)))
+    assert sum(reply is not None for reply in replies) == 1

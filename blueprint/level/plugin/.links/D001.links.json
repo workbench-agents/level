@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "db926bbfaf3932d0",
   "anchors": [
     {
@@ -21,77 +21,77 @@
       "start": 47,
       "end": 88,
       "name": "a SubagentStart hook",
-      "fingerprint": "c1e7f62af8b52ad6"
+      "fingerprint": "e9a434a7ca5e72bd"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 20,
-      "end": 22,
+      "start": 39,
+      "end": 44,
       "name": "finds the repo: the hooks load the rules into the context",
-      "fingerprint": "a95797d0e5d15382"
+      "fingerprint": "c79f57f19920a742"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 24,
-      "end": 28,
+      "start": 46,
+      "end": 50,
       "name": "the hooks load the rules into the context",
       "fingerprint": "7ea3c564f9bc8b32"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 43,
-      "end": 47,
+      "start": 72,
+      "end": 76,
       "name": "the hooks load the rules into the context",
-      "fingerprint": "65d80af9e98dff26"
+      "fingerprint": "335efceef3a4fa69"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 69,
-      "end": 79,
-      "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: a SessionStart hook on startup, resume, clear, compact and fork; test_there_is_a_hook_for_each_part_for_sessions_and_subagents: a SubagentStart hook",
-      "fingerprint": "76c52723598ffdb0"
+      "start": 81,
+      "end": 92,
+      "name": "test_there_is_a_hook_for_each_part_for_sessions_subagents_and_moves: a SessionStart hook on startup, resume, clear, compact and fork; test_there_is_a_hook_for_each_part_for_sessions_subagents_and_moves: a SubagentStart hook",
+      "fingerprint": "85f438a29f5c8cb9"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 187,
-      "end": 192,
+      "start": 200,
+      "end": 205,
       "name": "test_the_launcher_runs_the_pinned_release_by_its_commit: the rules are those of the version .workbench.toml pins",
       "fingerprint": "e94e4f6d9963f277"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 195,
-      "end": 198,
+      "start": 208,
+      "end": 211,
       "name": "test_the_launcher_runs_the_pinned_tag_when_its_commit_cannot_be_looked_up: the rules are those of the version .workbench.toml pins",
       "fingerprint": "a9fb9481174cd95a"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 265,
-      "end": 274,
+      "start": 278,
+      "end": 287,
       "name": "test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: the hooks load the rules into the context",
       "fingerprint": "2ac6960d834412f1"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 277,
-      "end": 281,
+      "start": 290,
+      "end": 294,
       "name": "test_a_session_started_in_a_subfolder_gets_the_rules_too: the hooks load the rules into the context",
       "fingerprint": "88605eb0739f8fba"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 284,
-      "end": 291,
+      "start": 297,
+      "end": 304,
       "name": "test_git_s_location_variables_do_not_hide_the_rules: the hooks load the rules into the context",
       "fingerprint": "88ee8450beb14f07"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 335,
-      "end": 338,
+      "start": 351,
+      "end": 354,
       "name": "test_the_hook_runs_the_plugin_s_own_launcher: the hooks load the rules into the context",
       "fingerprint": "6f064835645e3014"
     },
@@ -103,5 +103,15 @@
       "fingerprint": "5a3e211eb4e7e805"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The repo holds no copy of the rules",
+      "note": "No linked proof fails when the hook writes a copy into the repo. test_the_hook_keeps_no_copy_of_the_rules (tests/test_plugin_hooks.py:307-315) does, and is not linked here."
+    },
+    {
+      "claim": "The repo's CLAUDE.md gets no line",
+      "note": "The test's repo has no CLAUDE.md, so a setup that adds a line only to one that is already there leaves every test green. A test with a CLAUDE.md in the repo before setup is missing."
+    }
+  ]
 }
