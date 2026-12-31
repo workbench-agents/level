@@ -21,7 +21,7 @@
       "start": 43,
       "end": 43,
       "name": "each hook runs the pinned level's rules part <number>; stopped after 45 of the hook's 60 seconds; through bin/level",
-      "fingerprint": "6656ce2b8c967e50"
+      "fingerprint": "899d27fd374d366a"
     },
     {
       "file": "plugin/hooks/rules.sh",
@@ -48,31 +48,38 @@
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 68,
-      "end": 78,
+      "start": 69,
+      "end": 79,
       "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: each hook runs the pinned level's rules part <number>; test_there_is_a_hook_for_each_part_for_sessions_and_subagents: stopped after 45 of the hook's 60 seconds",
       "fingerprint": "76c52723598ffdb0"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 220,
-      "end": 229,
+      "start": 265,
+      "end": 274,
       "name": "test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: each hook runs the pinned level's rules part <number>; test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: it puts the text of the reply into the context",
       "fingerprint": "2ac6960d834412f1"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 276,
-      "end": 278,
-      "name": "test_the_hook_runs_the_plugin_s_own_launcher: through bin/level",
-      "fingerprint": "eb312967f28fa3af"
+      "start": 294,
+      "end": 299,
+      "name": "test_the_hook_keeps_nothing_in_the_repo_or_the_home_folder: no copy of the rules, and no note of a failure",
+      "fingerprint": "a96f0d5c0a0aa57a"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 281,
-      "end": 298,
+      "start": 335,
+      "end": 338,
+      "name": "test_the_hook_runs_the_plugin_s_own_launcher: through bin/level",
+      "fingerprint": "6f064835645e3014"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "start": 341,
+      "end": 358,
       "name": "test_a_level_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: stopped after 45 of the hook's 60 seconds",
-      "fingerprint": "b79b5bc6de1fe49f"
+      "fingerprint": "b35b2f98fe35567d"
     }
   ],
   "references": {}

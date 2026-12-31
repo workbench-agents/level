@@ -63,14 +63,14 @@
     {
       "file": "tests/test_cli.py",
       "start": 35,
-      "end": 53,
+      "end": 54,
       "name": "test_an_unknown_command_is_refused_with_the_list: an unknown command is refused with the whole list",
-      "fingerprint": "3e1cb57628ed6eda"
+      "fingerprint": "c7866274fac1b8e4"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 56,
-      "end": 60,
+      "start": 57,
+      "end": 61,
       "name": "test_help_after_an_unknown_command_is_refused_with_the_list: an unknown command is refused with the whole list",
       "fingerprint": "cdf0d3aa2ab107fc"
     }

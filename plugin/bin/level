@@ -17,17 +17,11 @@ command -v uvx >/dev/null 2>&1 ||
 
 . "$(dirname -- "$0")/../lib/pin.sh"
 
-# The pin of the first .workbench.toml from here up.
+# The pin of the repo it is run in, at its root, where level itself reads it.
+unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR  # set by a git hook, they would name another root than the folder's
+root=$(git rev-parse --show-toplevel 2>/dev/null)
 pin=
-dir=$(pwd -P)
-while :; do
-  if [ -f "$dir/$SETTINGS" ]; then
-    pin=$(pin_of level <"$dir/$SETTINGS")
-    break
-  fi
-  [ "$dir" = / ] && break
-  dir=$(dirname -- "$dir")
-done
+[ -z "$root" ] || [ ! -f "$root/$SETTINGS" ] || pin=$(pin_of level <"$root/$SETTINGS")
 
 # A pinned release runs by the commit of its tag: uv fetches a tag again on every run, a commit only once, so after
 # the first run level works offline. The commit is looked up once per version and kept in the user's cache.
