@@ -1,7 +1,7 @@
 {
   "id": "D012",
   "title": "An issue is a frozen snapshot of the ask (I1)",
-  "statement": "An issue says what is wanted and how to tell it is done. Intent, constraints, decisions and rejected approaches belong in the design record, which the issue links. The ask is edited only when an addition stays in it, or the user drops part of it, as W5 says.",
+  "statement": "An issue says what is wanted and how to tell it is done. Intent, constraints, decisions and rejected approaches belong in the design record, which the issue links; without one, on the issue, apart from the ask. The ask is edited only when an addition stays in it, or the user drops part of it (W5).",
   "why": "One fact has one home: a design restated in an issue drifts from the record.",
   "topic": "flow",
   "section": "issues-and-prs"

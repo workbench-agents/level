@@ -4,7 +4,7 @@ How the agent works an issue through to a merged PR, and the conventions of the 
 
 ## I1. An issue is a frozen snapshot of the ask
 
-- It says what is wanted and how to tell it is done. Intent, constraints, decisions and rejected approaches belong in the design record; the issue links to it.
+- It says what is wanted and how to tell it is done. Intent, constraints, decisions and rejected approaches belong in the project's design record, which the issue links to; where it keeps none, they are written on the issue, apart from the ask (U4).
 - The ask is edited only when an addition stays in the issue, or the user drops part of it, as W5 says.
 - **Enforced by:** nothing (judgement).
 
@@ -84,6 +84,7 @@ How the agent works an issue through to a merged PR, and the conventions of the 
 | A critical decision (U4, U5) | stops for the user | stops for the user |
 | The summary before building (U4, W8) | stops for the user | shown, not waited for |
 | A split, a grown ask, a review's fixes, another review (W2-W5) | the agent decides | the agent decides |
+| Two reviews in a row under W3 that still led to a critical or high change | stops for the user | stops for the user |
 | A critical finding (W2) | stops for the user | stops for the user |
 | The finished PR (W7) | stops: the user says merge, or what to fix | the agent merges, then reports |
 | A PR that changes a rule (U2) | stops for the user | stops for the user |
@@ -93,7 +94,7 @@ How the agent works an issue through to a merged PR, and the conventions of the 
 - A piece of a split issue (W4) is hands-off when it, or an issue above it that it was split from, carries the label, so labelling the split issue, or removing its label, reaches every piece that has none of its own.
 - The agent reads the label, of the issue and of those above it, when it starts the issue, again before it builds and again before it merges. Once the label is removed, the issue is normal from the agent's next step.
 - A hands-off PR is marked ready and merged once its checks pass, the reviewer's findings are settled (W2) and any review W3 calls for is done. The report names the decisions, the findings and their fixes, and what was merged.
-- While it waits for the user, the agent also puts the question on the issue, and goes on with what the stop does not hold back. The summary holds back all building; a critical decision, what depends on it; a critical finding, that finding's fix and the merge; a rule change, the merge.
+- While it waits for the user, the agent also puts the question on the issue, and goes on with what the stop does not hold back. The summary holds back all building; a critical decision, what depends on it; a critical finding, that finding's fix and the merge; a rule change, or two such reviews under W3, the merge.
 - The label lifts none of the limits of the tool the agent runs in: an act that is blocked there goes to the user.
 - **Departs from:** one level of autonomy for a whole repo or session.
 - **Enforced by:** nothing (judgement).

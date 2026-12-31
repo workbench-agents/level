@@ -1,26 +1,26 @@
 {
   "state": "implemented",
-  "wording": "a6634efcf45a5f64",
+  "wording": "4fc600362b564c67",
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
       "start": 5,
       "end": 5,
-      "name": "I1 title: an issue is a frozen snapshot of the ask",
+      "name": "an issue is a frozen snapshot of the ask",
       "fingerprint": "817b14d35b5ebe62"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 7,
       "end": 7,
-      "name": "I1, what an issue holds: it says what is wanted and how to tell it is done; I1, what an issue holds: intent, constraints, decisions and rejected approaches belong in the record, which the issue links",
-      "fingerprint": "8c4194c201572953"
+      "name": "it says what is wanted and how to tell it is done; decisions and the like belong in the record the issue links; without one, on the issue, apart from the ask",
+      "fingerprint": "60b0a81e99bd4736"
     },
     {
       "file": "src/level/files/contracts/work.md",
       "start": 8,
       "end": 8,
-      "name": "I1, editing the ask: the ask is edited only when an addition stays in it or the user drops part, as W5 says",
+      "name": "the ask is edited only when an addition stays in it or the user drops part, as W5 says",
       "fingerprint": "512538387aebc84e"
     }
   ],
