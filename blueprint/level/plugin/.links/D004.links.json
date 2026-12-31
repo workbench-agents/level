@@ -4,75 +4,65 @@
   "anchors": [
     {
       "file": "plugin/bin/level",
-      "start": 20,
-      "end": 24,
+      "lines": 5,
       "name": "it finds the release .workbench.toml pins",
-      "fingerprint": "463a169b31b85b6f"
+      "fingerprint": "fe65-463a169b31b85b6f"
     },
     {
       "file": "plugin/bin/level",
-      "start": 29,
-      "end": 43,
+      "lines": 1,
       "name": "it runs that release through uvx",
-      "fingerprint": "ce2c6ccd31b1ccce"
+      "fingerprint": "8f5e-8f5e62bf7e145a87"
     },
     {
       "file": "plugin/bin/level",
-      "start": 46,
-      "end": 46,
+      "lines": 15,
       "name": "it runs that release through uvx",
-      "fingerprint": "8f5e62bf7e145a87"
+      "fingerprint": "bf82-ce2c6ccd31b1ccce"
     },
     {
       "file": "plugin/lib/pin.sh",
-      "start": 11,
-      "end": 15,
+      "lines": 5,
       "name": "it finds the release .workbench.toml pins",
-      "fingerprint": "bfe242a5eeb46dac"
+      "fingerprint": "8c41-bfe242a5eeb46dac"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 90,
-      "end": 107,
-      "name": "test_the_shell_and_the_python_read_the_same_pin: it finds the release .workbench.toml pins",
-      "fingerprint": "e808ce566a4b6094"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 133,
-      "end": 146,
-      "name": "test_the_shell_takes_no_other_version_for_the_pin: it finds the release .workbench.toml pins",
-      "fingerprint": "8bf114230e803cc1"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 187,
-      "end": 192,
-      "name": "test_the_launcher_runs_the_pinned_release_by_its_commit: it finds the release .workbench.toml pins; test_the_launcher_runs_the_pinned_release_by_its_commit: it runs that release through uvx",
-      "fingerprint": "e94e4f6d9963f277"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 195,
-      "end": 198,
-      "name": "test_the_launcher_runs_the_pinned_tag_when_its_commit_cannot_be_looked_up: it runs that release through uvx",
-      "fingerprint": "a9fb9481174cd95a"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 201,
-      "end": 204,
+      "lines": 4,
       "name": "test_git_s_location_variables_do_not_hide_the_pin: it finds the release .workbench.toml pins",
-      "fingerprint": "33546c0f5e2ec0f0"
+      "fingerprint": "b1c2-33546c0f5e2ec0f0"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 207,
-      "end": 213,
+      "lines": 7,
       "name": "test_the_launcher_looks_a_commit_up_once_for_each_version: it runs that release through uvx",
-      "fingerprint": "6a30852315344be4"
+      "fingerprint": "9f74-6a30852315344be4"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 6,
+      "name": "test_the_launcher_runs_the_pinned_release_by_its_commit: it finds the release .workbench.toml pins; test_the_launcher_runs_the_pinned_release_by_its_commit: it runs that release through uvx",
+      "fingerprint": "ecc8-e94e4f6d9963f277"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 4,
+      "name": "test_the_launcher_runs_the_pinned_tag_when_its_commit_cannot_be_looked_up: it runs that release through uvx",
+      "fingerprint": "b185-a9fb9481174cd95a"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 18,
+      "name": "test_the_shell_and_the_python_read_the_same_pin: it finds the release .workbench.toml pins",
+      "fingerprint": "af34-e808ce566a4b6094"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 14,
+      "name": "test_the_shell_takes_no_other_version_for_the_pin: it finds the release .workbench.toml pins",
+      "fingerprint": "af34-8bf114230e803cc1"
     }
   ],
   "references": {}

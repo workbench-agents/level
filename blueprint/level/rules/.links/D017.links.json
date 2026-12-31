@@ -1,20 +1,18 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "c400bbe025291018",
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 22,
-      "end": 22,
-      "name": "W2, settling a finding: the agent fixes the confirmed findings without asking; W2, settling a finding: it lists every finding in the PR",
-      "fingerprint": "028c8a9187929ced"
+      "lines": 1,
+      "name": "W2, a critical finding: one it or the reviewer grades critical stops the PR for the user, even if overturned; W2, a critical finding: critical: could lose data, opens a security hole, breaks the main use, contradicts a settled decision",
+      "fingerprint": "4513-45132aa3e468902b"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 23,
-      "end": 23,
-      "name": "W2, a critical finding: one it or the reviewer grades critical stops the PR for the user, even if overturned; W2, a critical finding: critical: could lose data, opens a security hole, breaks the main use, contradicts a settled decision",
-      "fingerprint": "45132aa3e468902b"
+      "lines": 1,
+      "name": "W2, settling a finding: the agent fixes the confirmed findings without asking; W2, settling a finding: it lists every finding in the PR",
+      "fingerprint": "028c-028c8a9187929ced"
     }
   ],
   "proofs": [],

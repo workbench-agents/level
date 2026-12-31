@@ -1,27 +1,24 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "88b8233fdf8ad9d7",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 25,
-      "end": 25,
-      "name": "sorted by what it costs to change later",
-      "fingerprint": "fb7fefb81a7b3fb2"
-    },
-    {
-      "file": "src/level/files/contracts/agreements.md",
-      "start": 27,
-      "end": 27,
+      "lines": 1,
       "name": "critical: other things are built on it, or it decides whether the product works; goes to the user",
-      "fingerprint": "85c5c50bab3efa95"
+      "fingerprint": "85c5-85c5c50bab3efa95"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 28,
-      "end": 28,
+      "lines": 1,
       "name": "delegated: cheap to change, nothing depends on its form, a known best answer; the agent decides",
-      "fingerprint": "c0bbff3142786304"
+      "fingerprint": "c0bb-c0bbff3142786304"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
+      "name": "sorted by what it costs to change later",
+      "fingerprint": "fb7f-fb7fefb81a7b3fb2"
     }
   ],
   "proofs": [],

@@ -1,27 +1,24 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "b0183710b59ebb1d",
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 11,
-      "end": 11,
+      "lines": 1,
       "name": "W1 title: one session holds an issue's design and implementation",
-      "fingerprint": "a838046fb434087d"
+      "fingerprint": "a838-a838046fb434087d"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 13,
-      "end": 13,
+      "lines": 1,
       "name": "W1, one session: one session holds an issue's design and implementation; W1, one session: the implementation is not handed to a subagent or another model; reviews go to a reviewer agent",
-      "fingerprint": "df4de17b81f9791c"
+      "fingerprint": "df4d-df4de17b81f9791c"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 14,
-      "end": 14,
+      "lines": 1,
       "name": "W1, the next issue: a session may go on to a related issue; W1, the next issue: when the next is unrelated or the session long, it suggests /clear or /compact; the user decides",
-      "fingerprint": "0395451ed3e649e9"
+      "fingerprint": "0395-0395451ed3e649e9"
     }
   ],
   "proofs": [],

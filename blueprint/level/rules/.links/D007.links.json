@@ -1,13 +1,12 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "a26b62d0a5ac8830",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 21,
-      "end": 21,
+      "lines": 1,
       "name": "a request authorizes the issues, labels, commits and pushes it needs; anything beyond its scope is asked first",
-      "fingerprint": "1b7375abc7c668d5"
+      "fingerprint": "1b73-1b7375abc7c668d5"
     }
   ],
   "proofs": [],

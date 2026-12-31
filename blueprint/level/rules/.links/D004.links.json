@@ -1,153 +1,132 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "0436669226951c3d",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 9,
-      "end": 10,
+      "lines": 2,
       "name": "U1: no check enforces these rules: the agent follows them by judgement",
-      "fingerprint": "2f1f0a09a53e5b72"
+      "fingerprint": "1fcb-2f1f0a09a53e5b72"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 16,
-      "end": 17,
+      "lines": 2,
       "name": "U2: no check enforces these rules: the agent follows them by judgement",
-      "fingerprint": "cca203f2591bfd58"
+      "fingerprint": "ae7b-cca203f2591bfd58"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 22,
-      "end": 23,
+      "lines": 2,
       "name": "U3: no check enforces these rules: the agent follows them by judgement",
-      "fingerprint": "e12c2831fb6f8219"
+      "fingerprint": "6400-e12c2831fb6f8219"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 34,
-      "end": 35,
+      "lines": 2,
       "name": "U4: no check enforces these rules: the agent follows them by judgement",
-      "fingerprint": "80cb6754d941f5ed"
+      "fingerprint": "980e-80cb6754d941f5ed"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 45,
-      "end": 46,
+      "lines": 2,
       "name": "U5: no check enforces these rules: the agent follows them by judgement",
-      "fingerprint": "3b8f5fd5a5ca0a8d"
+      "fingerprint": "2b3d-3b8f5fd5a5ca0a8d"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 50,
-      "end": 51,
+      "lines": 2,
       "name": "U6: no check enforces these rules: the agent follows them by judgement",
-      "fingerprint": "f4ae985dfa1a2a39"
+      "fingerprint": "7ea4-f4ae985dfa1a2a39"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 56,
-      "end": 57,
+      "lines": 2,
       "name": "U7: no check enforces these rules: the agent follows them by judgement",
-      "fingerprint": "9292d103defe634a"
+      "fingerprint": "3c47-9292d103defe634a"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 62,
-      "end": 63,
+      "lines": 2,
       "name": "U8: no check enforces these rules: the agent follows them by judgement",
-      "fingerprint": "4d9cb747a1864efd"
+      "fingerprint": "9150-4d9cb747a1864efd"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 8,
-      "end": 9,
-      "name": "I1: no check enforces these rules: the agent follows them by judgement",
-      "fingerprint": "15cd54ad55a0efe9"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 15,
-      "end": 16,
-      "name": "W1: no check enforces these rules: the agent follows them by judgement",
-      "fingerprint": "181463aad84b79c5"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 23,
-      "end": 24,
-      "name": "W2: no check enforces these rules: the agent follows them by judgement",
-      "fingerprint": "f8a44aabcea16cd6"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 29,
-      "end": 30,
-      "name": "W3: no check enforces these rules: the agent follows them by judgement",
-      "fingerprint": "29b1f96704781e7b"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 34,
-      "end": 35,
-      "name": "E6: no check enforces these rules: the agent follows them by judgement",
-      "fingerprint": "1681bfe8aaf10333"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 42,
-      "end": 43,
-      "name": "W4: no check enforces these rules: the agent follows them by judgement",
-      "fingerprint": "5db628195ca163ce"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 48,
-      "end": 49,
-      "name": "W5: no check enforces these rules: the agent follows them by judgement",
-      "fingerprint": "be22d4e4c63990af"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 53,
-      "end": 54,
-      "name": "W6: no check enforces these rules: the agent follows them by judgement",
-      "fingerprint": "51c0440338997a14"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 65,
-      "end": 66,
-      "name": "W7: no check enforces these rules: the agent follows them by judgement",
-      "fingerprint": "f6e6d2c6c7e8fb70"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 75,
-      "end": 76,
-      "name": "W8: no check enforces these rules: the agent follows them by judgement",
-      "fingerprint": "866c2f09284f013a"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 98,
-      "end": 99,
-      "name": "W9: no check enforces these rules: the agent follows them by judgement",
-      "fingerprint": "487122cb720a925e"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 107,
-      "end": 108,
-      "name": "W10: no check enforces these rules: the agent follows them by judgement",
-      "fingerprint": "d702bd18ac015289"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 114,
-      "end": 115,
+      "lines": 2,
       "name": "C7: no check enforces these rules: the agent follows them by judgement",
-      "fingerprint": "6c3f09e6ee61ed03"
+      "fingerprint": "51bf-6c3f09e6ee61ed03"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 2,
+      "name": "E6: no check enforces these rules: the agent follows them by judgement",
+      "fingerprint": "13c3-1681bfe8aaf10333"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 2,
+      "name": "I1: no check enforces these rules: the agent follows them by judgement",
+      "fingerprint": "5125-15cd54ad55a0efe9"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 2,
+      "name": "W10: no check enforces these rules: the agent follows them by judgement",
+      "fingerprint": "b60d-d702bd18ac015289"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 2,
+      "name": "W1: no check enforces these rules: the agent follows them by judgement",
+      "fingerprint": "8a52-181463aad84b79c5"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 2,
+      "name": "W2: no check enforces these rules: the agent follows them by judgement",
+      "fingerprint": "4513-f8a44aabcea16cd6"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 2,
+      "name": "W3: no check enforces these rules: the agent follows them by judgement",
+      "fingerprint": "eab2-29b1f96704781e7b"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 2,
+      "name": "W4: no check enforces these rules: the agent follows them by judgement",
+      "fingerprint": "94bd-5db628195ca163ce"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 2,
+      "name": "W5: no check enforces these rules: the agent follows them by judgement",
+      "fingerprint": "804e-be22d4e4c63990af"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 2,
+      "name": "W6: no check enforces these rules: the agent follows them by judgement",
+      "fingerprint": "2ee5-51c0440338997a14"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 2,
+      "name": "W7: no check enforces these rules: the agent follows them by judgement",
+      "fingerprint": "5b6f-f6e6d2c6c7e8fb70"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 2,
+      "name": "W8: no check enforces these rules: the agent follows them by judgement",
+      "fingerprint": "9471-866c2f09284f013a"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 2,
+      "name": "W9: no check enforces these rules: the agent follows them by judgement",
+      "fingerprint": "a301-487122cb720a925e"
     }
   ],
   "proofs": [],

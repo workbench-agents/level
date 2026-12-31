@@ -1,13 +1,12 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "f1b00e1d1cc39774",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 22,
-      "end": 22,
+      "lines": 1,
       "name": "departs from asking before each push within the request's scope",
-      "fingerprint": "64002ae4ed44368a"
+      "fingerprint": "6400-64002ae4ed44368a"
     }
   ],
   "proofs": [],

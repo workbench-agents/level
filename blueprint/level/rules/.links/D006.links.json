@@ -1,27 +1,24 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "49ad350e565b31ce",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 14,
-      "end": 14,
+      "lines": 1,
       "name": "a rule's change is proposed in a PR that quotes the old and new wording, and approved there; none merges without that, in either mode",
-      "fingerprint": "8ecbb6fa85b5d8b5"
+      "fingerprint": "8ecb-8ecbb6fa85b5d8b5"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 15,
-      "end": 15,
+      "lines": 1,
       "name": "until it merges the old text binds; a change to its own permissions or hooks is approved before the edit",
-      "fingerprint": "ccff64db71bc4c9f"
+      "fingerprint": "ccff-ccff64db71bc4c9f"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 89,
-      "end": 89,
+      "lines": 1,
       "name": "none merges without that, in either mode",
-      "fingerprint": "06f32b5409d6bd09"
+      "fingerprint": "06f3-06f32b5409d6bd09"
     }
   ],
   "proofs": [],

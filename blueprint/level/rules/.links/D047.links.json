@@ -1,13 +1,12 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "c6c9d23624a8707a",
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 94,
-      "end": 94,
+      "lines": 1,
       "name": "The label is read at the start, before building and before merging; Once it is removed, the issue is normal from the agent's next step",
-      "fingerprint": "bb951153f0a17931"
+      "fingerprint": "bb95-bb951153f0a17931"
     }
   ],
   "proofs": [],

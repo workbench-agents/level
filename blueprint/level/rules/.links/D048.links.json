@@ -1,20 +1,18 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "2f96ad58699177a8",
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 88,
-      "end": 88,
-      "name": "Then the agent reports the decisions, the findings and their fixes, and what was merged",
-      "fingerprint": "2334ae06f5dbc5e8"
+      "lines": 1,
+      "name": "A hands-off PR merges once checks pass, findings are settled and any W3 review is done; Then the agent reports the decisions, the findings and their fixes, and what was merged",
+      "fingerprint": "0908-0908ac9775fce07b"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 95,
-      "end": 95,
-      "name": "A hands-off PR merges once checks pass, findings are settled and any W3 review is done; Then the agent reports the decisions, the findings and their fixes, and what was merged",
-      "fingerprint": "0908ac9775fce07b"
+      "lines": 1,
+      "name": "Then the agent reports the decisions, the findings and their fixes, and what was merged",
+      "fingerprint": "2334-2334ae06f5dbc5e8"
     }
   ],
   "proofs": [],

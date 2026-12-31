@@ -4,96 +4,83 @@
   "anchors": [
     {
       "file": "src/level/cli.py",
-      "start": 61,
-      "end": 74,
+      "lines": 14,
       "name": "pinned_root: it runs as the pinned version alone",
-      "fingerprint": "73da283d5dc4aedf"
+      "fingerprint": "f328-73da283d5dc4aedf"
     },
     {
       "file": "src/level/cli.py",
-      "start": 86,
-      "end": 86,
-      "name": "the numbers the hooks ask for: the text is empty when a hook asks past the last part",
-      "fingerprint": "8339cec3220d40aa"
-    },
-    {
-      "file": "src/level/cli.py",
-      "start": 86,
-      "end": 88,
+      "lines": 3,
       "name": "rules part: it runs as the pinned version alone; rules part: rules part <number> replies with one part of the index and the files it imports",
-      "fingerprint": "f3a84a8820bb24b3"
+      "fingerprint": "8339-f3a84a8820bb24b3"
+    },
+    {
+      "file": "src/level/cli.py",
+      "lines": 1,
+      "name": "the numbers the hooks ask for: the text is empty when a hook asks past the last part",
+      "fingerprint": "8339-8339cec3220d40aa"
     },
     {
       "file": "src/level/rules.py",
-      "start": 16,
-      "end": 27,
-      "name": "parts: rules part <number> replies with one part of the index and the files it imports",
-      "fingerprint": "8b9055c4192ef72d"
-    },
-    {
-      "file": "src/level/rules.py",
-      "start": 22,
-      "end": 27,
-      "name": "the cut: the parts are cut where a rule starts",
-      "fingerprint": "69b013337aa994c6"
-    },
-    {
-      "file": "src/level/rules.py",
-      "start": 30,
-      "end": 34,
-      "name": "part: rules part <number> replies with one part of the index and the files it imports",
-      "fingerprint": "9ed7f93c4efb9c80"
-    },
-    {
-      "file": "src/level/rules.py",
-      "start": 33,
-      "end": 33,
+      "lines": 1,
       "name": "empty past the last: the text is empty when a hook asks past the last part",
-      "fingerprint": "30bee23f0d472626"
+      "fingerprint": "30be-30bee23f0d472626"
+    },
+    {
+      "file": "src/level/rules.py",
+      "lines": 5,
+      "name": "part: rules part <number> replies with one part of the index and the files it imports",
+      "fingerprint": "6d35-9ed7f93c4efb9c80"
+    },
+    {
+      "file": "src/level/rules.py",
+      "lines": 12,
+      "name": "parts: rules part <number> replies with one part of the index and the files it imports",
+      "fingerprint": "e706-8b9055c4192ef72d"
+    },
+    {
+      "file": "src/level/rules.py",
+      "lines": 6,
+      "name": "the cut: the parts are cut where a rule starts",
+      "fingerprint": "ebdc-69b013337aa994c6"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 35,
-      "end": 54,
-      "name": "test_an_unknown_command_is_refused_with_the_list: rules part <number> replies with one part of the index and the files it imports",
-      "fingerprint": "c7866274fac1b8e4"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 161,
-      "end": 167,
+      "lines": 7,
       "name": "test_a_command_refuses_to_run_as_another_version_than_the_pin: it runs as the pinned version alone",
-      "fingerprint": "f738ae105ee14c75"
+      "fingerprint": "2373-f738ae105ee14c75"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 170,
-      "end": 174,
+      "lines": 5,
       "name": "test_a_repo_with_no_pin_is_refused: it runs as the pinned version alone",
-      "fingerprint": "6367e5783325ab87"
+      "fingerprint": "2442-6367e5783325ab87"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 20,
+      "name": "test_an_unknown_command_is_refused_with_the_list: rules part <number> replies with one part of the index and the files it imports",
+      "fingerprint": "af34-c7866274fac1b8e4"
     },
     {
       "file": "tests/test_rules.py",
-      "start": 20,
-      "end": 27,
-      "name": "test_the_parts_hold_the_index_and_every_file_of_rules_whole: rules part <number> replies with one part of the index and the files it imports",
-      "fingerprint": "d7a2f14f95ebfd6f"
-    },
-    {
-      "file": "tests/test_rules.py",
-      "start": 30,
-      "end": 39,
-      "name": "test_each_part_fits_a_hook_starts_at_a_rule_and_says_which_it_is: rules part <number> replies with one part of the index and the files it imports; test_each_part_fits_a_hook_starts_at_a_rule_and_says_which_it_is: the parts are cut where a rule starts",
-      "fingerprint": "212d05add7b7153c"
-    },
-    {
-      "file": "tests/test_rules.py",
-      "start": 42,
-      "end": 45,
+      "lines": 4,
       "name": "test_a_part_past_the_last_is_empty: the text is empty when a hook asks past the last part",
-      "fingerprint": "0386a6f84c79dde2"
+      "fingerprint": "1dfb-0386a6f84c79dde2"
+    },
+    {
+      "file": "tests/test_rules.py",
+      "lines": 10,
+      "name": "test_each_part_fits_a_hook_starts_at_a_rule_and_says_which_it_is: rules part <number> replies with one part of the index and the files it imports; test_each_part_fits_a_hook_starts_at_a_rule_and_says_which_it_is: the parts are cut where a rule starts",
+      "fingerprint": "c0a2-212d05add7b7153c"
+    },
+    {
+      "file": "tests/test_rules.py",
+      "lines": 8,
+      "name": "test_the_parts_hold_the_index_and_every_file_of_rules_whole: rules part <number> replies with one part of the index and the files it imports",
+      "fingerprint": "705f-d7a2f14f95ebfd6f"
     }
   ],
   "references": {}

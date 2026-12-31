@@ -4,31 +4,27 @@
   "anchors": [
     {
       "file": "src/level/files/CONTRACTS.md",
-      "start": 3,
-      "end": 3,
+      "lines": 1,
       "name": "the rules bind an AI coding agent in a repo that installs level: how it works with the user; they add to the repo's own tooling and rules",
-      "fingerprint": "cbaacd124274b0e0"
+      "fingerprint": "cbaa-cbaacd124274b0e0"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 3,
-      "end": 3,
+      "lines": 1,
       "name": "how it discusses decisions with the user, writes them down and talks to the user",
-      "fingerprint": "b67bda7f3532c331"
+      "fingerprint": "b67b-b67bda7f3532c331"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 25,
-      "end": 25,
+      "lines": 1,
       "name": "how it sorts decisions",
-      "fingerprint": "fb7fefb81a7b3fb2"
+      "fingerprint": "fb7f-fb7fefb81a7b3fb2"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 3,
-      "end": 3,
+      "lines": 1,
       "name": "how it works an issue through review, and the conventions of the code it writes",
-      "fingerprint": "a1ad510a6f5640ed"
+      "fingerprint": "a1ad-a1ad510a6f5640ed"
     }
   ],
   "proofs": [],

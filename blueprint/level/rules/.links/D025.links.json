@@ -1,13 +1,12 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "fae07837574e3820",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 29,
-      "end": 29,
+      "lines": 1,
       "name": "a decision the agent cannot sort is critical",
-      "fingerprint": "db95cf4c0e7e08fe"
+      "fingerprint": "db95-db95cf4c0e7e08fe"
     }
   ],
   "proofs": [],

@@ -1,41 +1,36 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "59e9eb522df4d50f",
   "anchors": [
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 8,
-      "end": 8,
-      "name": "it walks the user through the steps",
-      "fingerprint": "f6a7faf8b11fd887"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "start": 12,
-      "end": 13,
-      "name": "what level needs, the plugin installed among it",
-      "fingerprint": "1cbaf5a3490ef920"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "start": 17,
-      "end": 17,
-      "name": "running level repo setup, and reading the rules it pins",
-      "fingerprint": "b6531125f147ca94"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "start": 23,
-      "end": 23,
-      "name": "committing what it wrote",
-      "fingerprint": "93f7aaa0b483c043"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "start": 27,
-      "end": 27,
+      "lines": 1,
       "name": "checking that a new session loads the rules",
-      "fingerprint": "72df00a0a46a5e61"
+      "fingerprint": "72df-72df00a0a46a5e61"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "committing what it wrote",
+      "fingerprint": "93f7-93f7aaa0b483c043"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "it walks the user through the steps",
+      "fingerprint": "f6a7-f6a7faf8b11fd887"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "running level repo setup, and reading the rules it pins",
+      "fingerprint": "b653-b6531125f147ca94"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 2,
+      "name": "what level needs, the plugin installed among it",
+      "fingerprint": "4dd4-1cbaf5a3490ef920"
     }
   ],
   "proofs": [],

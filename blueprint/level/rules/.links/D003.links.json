@@ -4,110 +4,95 @@
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
-      "start": 4,
-      "end": 46,
-      "name": "the rules are loaded at the start of each session",
-      "fingerprint": "0afac277bfc3c277"
-    },
-    {
-      "file": "plugin/hooks/hooks.json",
-      "start": 6,
-      "end": 6,
-      "name": "matcher: again after /compact",
-      "fingerprint": "06b4d251d8c053c9"
-    },
-    {
-      "file": "plugin/hooks/hooks.json",
-      "start": 47,
-      "end": 88,
+      "lines": 42,
       "name": "at the start of each subagent",
-      "fingerprint": "e9a434a7ca5e72bd"
+      "fingerprint": "4620-e9a434a7ca5e72bd"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "lines": 1,
+      "name": "matcher: again after /compact",
+      "fingerprint": "06b4-06b4d251d8c053c9"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "lines": 43,
+      "name": "the rules are loaded at the start of each session",
+      "fingerprint": "9ba9-0afac277bfc3c277"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 39,
-      "end": 44,
+      "lines": 6,
       "name": "finds the repo: the rules are loaded at the start of each session; the rules are loaded at the start of each session",
-      "fingerprint": "c79f57f19920a742"
+      "fingerprint": "5f90-c79f57f19920a742"
     },
     {
       "file": "plugin/hooks/rules.sh",
-      "start": 72,
-      "end": 76,
+      "lines": 5,
       "name": "the hook puts the part the pinned level prints into the context: the rules are loaded at the start of each session",
-      "fingerprint": "335efceef3a4fa69"
+      "fingerprint": "899d-335efceef3a4fa69"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 13,
-      "end": 13,
+      "lines": 1,
       "name": "without the plugin, .workbench.toml is just a file and nothing binds the agent",
-      "fingerprint": "bce06e205831ea3b"
+      "fingerprint": "bce0-bce06e205831ea3b"
     },
     {
       "file": "src/level/rules.py",
-      "start": 19,
-      "end": 27,
+      "lines": 9,
       "name": "the parts hold every file of rules: the rules are loaded at the start of each session",
-      "fingerprint": "5c922b359aae5f39"
+      "fingerprint": "2f7b-5c922b359aae5f39"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 81,
-      "end": 92,
-      "name": "test_there_is_a_hook_for_each_part_for_sessions_subagents_and_moves: the rules are loaded at the start of each session; test_there_is_a_hook_for_each_part_for_sessions_subagents_and_moves: again after /compact; test_there_is_a_hook_for_each_part_for_sessions_subagents_and_moves: at the start of each subagent",
-      "fingerprint": "85f438a29f5c8cb9"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 278,
-      "end": 287,
-      "name": "test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: the rules are loaded at the start of each session; test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: at the start of each subagent",
-      "fingerprint": "2ac6960d834412f1"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 290,
-      "end": 294,
+      "lines": 5,
       "name": "test_a_session_started_in_a_subfolder_gets_the_rules_too: the rules are loaded at the start of each session",
-      "fingerprint": "88605eb0739f8fba"
+      "fingerprint": "0658-88605eb0739f8fba"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 297,
-      "end": 304,
+      "lines": 10,
+      "name": "test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: the rules are loaded at the start of each session; test_each_part_is_what_the_pinned_level_prints_run_in_the_repo: at the start of each subagent",
+      "fingerprint": "b6fe-2ac6960d834412f1"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 8,
       "name": "test_git_s_location_variables_do_not_hide_the_rules: the rules are loaded at the start of each session",
-      "fingerprint": "88ee8450beb14f07"
+      "fingerprint": "af34-88ee8450beb14f07"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 351,
-      "end": 354,
+      "lines": 4,
       "name": "test_the_hook_runs_the_plugin_s_own_launcher: the rules are loaded at the start of each session",
-      "fingerprint": "6f064835645e3014"
+      "fingerprint": "cb65-6f064835645e3014"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 12,
+      "name": "test_there_is_a_hook_for_each_part_for_sessions_subagents_and_moves: the rules are loaded at the start of each session; test_there_is_a_hook_for_each_part_for_sessions_subagents_and_moves: again after /compact; test_there_is_a_hook_for_each_part_for_sessions_subagents_and_moves: at the start of each subagent",
+      "fingerprint": "5b22-85f438a29f5c8cb9"
     },
     {
       "file": "tests/test_rules.py",
-      "start": 20,
-      "end": 27,
-      "name": "test_the_parts_hold_the_index_and_every_file_of_rules_whole: the rules are loaded at the start of each session",
-      "fingerprint": "d7a2f14f95ebfd6f"
-    },
-    {
-      "file": "tests/test_rules.py",
-      "start": 30,
-      "end": 39,
+      "lines": 10,
       "name": "test_each_part_fits_a_hook_starts_at_a_rule_and_says_which_it_is: the rules are loaded at the start of each session",
-      "fingerprint": "212d05add7b7153c"
+      "fingerprint": "c0a2-212d05add7b7153c"
+    },
+    {
+      "file": "tests/test_rules.py",
+      "lines": 8,
+      "name": "test_the_parts_hold_the_index_and_every_file_of_rules_whole: the rules are loaded at the start of each session",
+      "fingerprint": "705f-d7a2f14f95ebfd6f"
     },
     {
       "file": "tests/test_setup.py",
-      "start": 14,
-      "end": 18,
+      "lines": 5,
       "name": "test_setup_writes_the_pin_and_nothing_else: without the plugin, .workbench.toml is just a file and nothing binds the agent",
-      "fingerprint": "5a3e211eb4e7e805"
+      "fingerprint": "3c55-5a3e211eb4e7e805"
     }
   ],
   "references": {},

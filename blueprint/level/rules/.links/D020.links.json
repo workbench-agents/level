@@ -1,27 +1,24 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "6bf6b30fccbf5948",
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 37,
-      "end": 37,
+      "lines": 1,
       "name": "W4 title: work that outgrows its issue is split",
-      "fingerprint": "c9ff0afbb5db119f"
+      "fingerprint": "c9ff-c9ff0afbb5db119f"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 39,
-      "end": 39,
-      "name": "W4, parent and pieces: the parent stays open; each piece is a sub-issue, in build order, with its own PR and review; W4, parent and pieces: all sub-issues are filed at the split, before the first starts",
-      "fingerprint": "b92d45b242b4a653"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 40,
-      "end": 40,
+      "lines": 1,
       "name": "W4, at the plan: split at the plan past three topics or about 500 added lines, tests included, lock files not; W4, at the plan: it splits without asking, and says so",
-      "fingerprint": "4dcfbf6cc99025dc"
+      "fingerprint": "4dcf-4dcfbf6cc99025dc"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "W4, parent and pieces: the parent stays open; each piece is a sub-issue, in build order, with its own PR and review; W4, parent and pieces: all sub-issues are filed at the split, before the first starts",
+      "fingerprint": "b92d-b92d45b242b4a653"
     }
   ],
   "proofs": [],

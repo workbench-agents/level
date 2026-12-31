@@ -1,41 +1,36 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "d267baac2a1d32a8",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 37,
-      "end": 37,
+      "lines": 1,
       "name": "U5 title: for a critical decision the user works it out before seeing the solution",
-      "fingerprint": "8bff80ddd24d1c16"
+      "fingerprint": "8bff-8bff80ddd24d1c16"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 40,
-      "end": 40,
-      "name": "U5, what it explains and asks: the agent explains the problem with no options or hints; U5, what it explains and asks: the user writes three questions and a sketch; \"I don't know\" is a good answer",
-      "fingerprint": "c15fde186be9e142"
-    },
-    {
-      "file": "src/level/files/contracts/agreements.md",
-      "start": 41,
-      "end": 41,
-      "name": "U5, the framing questions: then the agent gives its framing questions and what was missed",
-      "fingerprint": "4881009e24cdc3b3"
-    },
-    {
-      "file": "src/level/files/contracts/agreements.md",
-      "start": 42,
-      "end": 42,
-      "name": "U5, the solution shown: last comes its solution, compared with the sketch, and the user decides",
-      "fingerprint": "a42eaea42278e79b"
-    },
-    {
-      "file": "src/level/files/contracts/agreements.md",
-      "start": 44,
-      "end": 44,
+      "lines": 1,
       "name": "U5, skipping: the user can skip any of it",
-      "fingerprint": "9231b3f05d9ef0a8"
+      "fingerprint": "9231-9231b3f05d9ef0a8"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
+      "name": "U5, the framing questions: then the agent gives its framing questions and what was missed",
+      "fingerprint": "4881-4881009e24cdc3b3"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
+      "name": "U5, the solution shown: last comes its solution, compared with the sketch, and the user decides",
+      "fingerprint": "a42e-a42eaea42278e79b"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
+      "name": "U5, what it explains and asks: the agent explains the problem with no options or hints; U5, what it explains and asks: the user writes three questions and a sketch; \"I don't know\" is a good answer",
+      "fingerprint": "c15f-c15fde186be9e142"
     }
   ],
   "proofs": [],

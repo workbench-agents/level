@@ -4,166 +4,143 @@
   "anchors": [
     {
       "file": "plugin/bin/level",
-      "start": 9,
-      "end": 12,
+      "lines": 4,
       "name": "refuse: a refusal has ok false, error, message and hint; refuse: the exit status is 0 or 1",
-      "fingerprint": "a6367eb8d0601570"
+      "fingerprint": "9a0a-a6367eb8d0601570"
     },
     {
       "file": "plugin/bin/level",
-      "start": 45,
-      "end": 52,
+      "lines": 8,
       "name": "the launcher hands on the reply: a command returns one JSON object",
-      "fingerprint": "33ccb9693fb32857"
+      "fingerprint": "0a50-33ccb9693fb32857"
     },
     {
       "file": "plugin/bin/level",
-      "start": 52,
-      "end": 52,
+      "lines": 1,
       "name": "the launcher keeps it: the exit status is 0 or 1",
-      "fingerprint": "5dd7819eb462499d"
+      "fingerprint": "5dd7-5dd7819eb462499d"
     },
     {
       "file": "src/level/cli.py",
-      "start": 34,
-      "end": 38,
-      "name": "usage: a refusal has ok false, error, message and hint",
-      "fingerprint": "73923414c7c4d503"
-    },
-    {
-      "file": "src/level/cli.py",
-      "start": 80,
-      "end": 82,
-      "name": "a reply that is ok: a command returns one JSON object",
-      "fingerprint": "6317e83cb0e4c143"
-    },
-    {
-      "file": "src/level/cli.py",
-      "start": 97,
-      "end": 103,
-      "name": "main: a command returns one JSON object",
-      "fingerprint": "bc4cb9f3831b5e00"
-    },
-    {
-      "file": "src/level/cli.py",
-      "start": 98,
-      "end": 101,
+      "lines": 4,
       "name": "a crash is internal: never a traceback",
-      "fingerprint": "642a7966056f875b"
+      "fingerprint": "ada5-642a7966056f875b"
     },
     {
       "file": "src/level/cli.py",
-      "start": 103,
-      "end": 103,
+      "lines": 3,
+      "name": "a reply that is ok: a command returns one JSON object",
+      "fingerprint": "a6de-6317e83cb0e4c143"
+    },
+    {
+      "file": "src/level/cli.py",
+      "lines": 1,
       "name": "by ok: the exit status is 0 or 1",
-      "fingerprint": "5a017cb68466c750"
+      "fingerprint": "5a01-5a017cb68466c750"
+    },
+    {
+      "file": "src/level/cli.py",
+      "lines": 7,
+      "name": "main: a command returns one JSON object",
+      "fingerprint": "ab39-bc4cb9f3831b5e00"
+    },
+    {
+      "file": "src/level/cli.py",
+      "lines": 5,
+      "name": "usage: a refusal has ok false, error, message and hint",
+      "fingerprint": "bd35-73923414c7c4d503"
     },
     {
       "file": "src/level/rules.py",
-      "start": 34,
-      "end": 34,
+      "lines": 1,
       "name": "a reply that is ok: a command returns one JSON object",
-      "fingerprint": "648e89a53946ca00"
+      "fingerprint": "648e-648e89a53946ca00"
     },
     {
       "file": "src/level/setup.py",
-      "start": 16,
-      "end": 17,
+      "lines": 1,
+      "name": "a reply that is ok: a command returns one JSON object",
+      "fingerprint": "5ab1-5ab19a97c4474e77"
+    },
+    {
+      "file": "src/level/setup.py",
+      "lines": 2,
       "name": "refusal: a refusal has ok false, error, message and hint",
-      "fingerprint": "3775a1a44564e6f6"
-    },
-    {
-      "file": "src/level/setup.py",
-      "start": 122,
-      "end": 122,
-      "name": "a reply that is ok: a command returns one JSON object",
-      "fingerprint": "5ab19a97c4474e77"
+      "fingerprint": "c20d-3775a1a44564e6f6"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 18,
-      "end": 32,
-      "name": "test_help_lists_the_commands_that_start_with_the_words_before_it: a command returns one JSON object",
-      "fingerprint": "9ffb3a7cb6e2aba5"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 35,
-      "end": 54,
-      "name": "test_an_unknown_command_is_refused_with_the_list: a refusal has ok false, error, message and hint",
-      "fingerprint": "c7866274fac1b8e4"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 161,
-      "end": 167,
+      "lines": 7,
       "name": "test_a_command_refuses_to_run_as_another_version_than_the_pin: a refusal has ok false, error, message and hint",
-      "fingerprint": "f738ae105ee14c75"
+      "fingerprint": "2373-f738ae105ee14c75"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 194,
-      "end": 199,
-      "name": "test_main_prints_one_json_object_and_exits_by_ok: the exit status is 0 or 1; test_main_prints_one_json_object_and_exits_by_ok: a command returns one JSON object",
-      "fingerprint": "d8fcc53fc12644bc"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 202,
-      "end": 212,
+      "lines": 11,
       "name": "test_a_crash_is_answered_as_internal: never a traceback",
-      "fingerprint": "cd0e1686eb0aefa9"
+      "fingerprint": "ee66-cd0e1686eb0aefa9"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 20,
+      "name": "test_an_unknown_command_is_refused_with_the_list: a refusal has ok false, error, message and hint",
+      "fingerprint": "af34-c7866274fac1b8e4"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 15,
+      "name": "test_help_lists_the_commands_that_start_with_the_words_before_it: a command returns one JSON object",
+      "fingerprint": "af34-9ffb3a7cb6e2aba5"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 6,
+      "name": "test_main_prints_one_json_object_and_exits_by_ok: the exit status is 0 or 1; test_main_prints_one_json_object_and_exits_by_ok: a command returns one JSON object",
+      "fingerprint": "164f-d8fcc53fc12644bc"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 187,
-      "end": 192,
-      "name": "test_the_launcher_runs_the_pinned_release_by_its_commit: a command returns one JSON object",
-      "fingerprint": "e94e4f6d9963f277"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 216,
-      "end": 224,
-      "name": "test_the_launcher_refuses_in_a_folder_that_is_gone: a command returns one JSON object",
-      "fingerprint": "d32040956d12ac37"
-    },
-    {
-      "file": "tests/test_plugin_hooks.py",
-      "start": 227,
-      "end": 229,
+      "lines": 3,
       "name": "test_the_launcher_hands_on_a_refusal_with_its_exit_status: the exit status is 0 or 1",
-      "fingerprint": "880e7bcc8bc04dd2"
+      "fingerprint": "baf4-880e7bcc8bc04dd2"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 232,
-      "end": 235,
+      "lines": 9,
+      "name": "test_the_launcher_refuses_in_a_folder_that_is_gone: a command returns one JSON object",
+      "fingerprint": "0098-d32040956d12ac37"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 4,
       "name": "test_the_launcher_refuses_when_level_gives_no_reply: a command returns one JSON object",
-      "fingerprint": "7c300d31ce8e5866"
+      "fingerprint": "2dfb-7c300d31ce8e5866"
     },
     {
       "file": "tests/test_plugin_hooks.py",
-      "start": 238,
-      "end": 251,
+      "lines": 14,
       "name": "test_the_launcher_refuses_without_uv: a refusal has ok false, error, message and hint; test_the_launcher_refuses_without_uv: the exit status is 0 or 1",
-      "fingerprint": "312996b7aaeb7c9f"
+      "fingerprint": "c8cd-312996b7aaeb7c9f"
+    },
+    {
+      "file": "tests/test_plugin_hooks.py",
+      "lines": 6,
+      "name": "test_the_launcher_runs_the_pinned_release_by_its_commit: a command returns one JSON object",
+      "fingerprint": "ecc8-e94e4f6d9963f277"
     },
     {
       "file": "tests/test_rules.py",
-      "start": 30,
-      "end": 39,
+      "lines": 10,
       "name": "test_each_part_fits_a_hook_starts_at_a_rule_and_says_which_it_is: a command returns one JSON object",
-      "fingerprint": "212d05add7b7153c"
+      "fingerprint": "c0a2-212d05add7b7153c"
     },
     {
       "file": "tests/test_setup.py",
-      "start": 14,
-      "end": 18,
+      "lines": 5,
       "name": "test_setup_writes_the_pin_and_nothing_else: a command returns one JSON object",
-      "fingerprint": "5a3e211eb4e7e805"
+      "fingerprint": "3c55-5a3e211eb4e7e805"
     }
   ],
   "references": {}

@@ -4,24 +4,21 @@
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 5,
-      "end": 5,
+      "lines": 1,
       "name": "an issue is a frozen snapshot of the ask",
-      "fingerprint": "817b14d35b5ebe62"
+      "fingerprint": "817b-817b14d35b5ebe62"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 7,
-      "end": 7,
+      "lines": 1,
       "name": "it says what is wanted and how to tell it is done; decisions and the like belong in the record the issue links; without one, on the issue, apart from the ask",
-      "fingerprint": "60b0a81e99bd4736"
+      "fingerprint": "60b0-60b0a81e99bd4736"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 8,
-      "end": 8,
+      "lines": 1,
       "name": "the ask is edited only when an addition stays in it or the user drops part, as W5 says",
-      "fingerprint": "512538387aebc84e"
+      "fingerprint": "5125-512538387aebc84e"
     }
   ],
   "proofs": [],

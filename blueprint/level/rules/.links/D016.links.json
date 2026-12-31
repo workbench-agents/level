@@ -1,34 +1,30 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "814b55786bff9dc5",
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 18,
-      "end": 18,
+      "lines": 1,
       "name": "W2 title: every PR is reviewed by a fresh-context reviewer agent before the user sees it or it merges",
-      "fingerprint": "507b2ab664390ad8"
+      "fingerprint": "507b-507b2ab664390ad8"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 20,
-      "end": 20,
-      "name": "W2, the review: every PR is reviewed by a fresh-context reviewer agent before the user sees it or it merges; W2, the review: its findings are settled before that, and until then it cannot merge",
-      "fingerprint": "2ebd9eca4a2e67ea"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 21,
-      "end": 21,
+      "lines": 1,
       "name": "W2, Dependabot: Dependabot's PRs are reviewed by their checks alone",
-      "fingerprint": "da6d4701cf8610ac"
+      "fingerprint": "da6d-da6d4701cf8610ac"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 22,
-      "end": 22,
+      "lines": 1,
       "name": "W2, settling a finding: settled: fixed, overturned with a reason, filed when unverified; a critical one only by the user",
-      "fingerprint": "028c8a9187929ced"
+      "fingerprint": "028c-028c8a9187929ced"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "W2, the review: every PR is reviewed by a fresh-context reviewer agent before the user sees it or it merges; W2, the review: its findings are settled before that, and until then it cannot merge",
+      "fingerprint": "2ebd-2ebd9eca4a2e67ea"
     }
   ],
   "proofs": [],

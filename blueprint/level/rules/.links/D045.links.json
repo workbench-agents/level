@@ -4,87 +4,75 @@
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 14,
-      "end": 14,
-      "name": "Rule changes stop for the user in both modes",
-      "fingerprint": "8ecbb6fa85b5d8b5"
+      "lines": 1,
+      "name": "A normal issue stops at the decision summary; a hands-off one goes on",
+      "fingerprint": "2953-2953455dbd05d43e"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 30,
-      "end": 30,
-      "name": "A normal issue stops at the decision summary; a hands-off one goes on",
-      "fingerprint": "2953455dbd05d43e"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 80,
-      "end": 80,
-      "name": "An issue is normal or hands-off",
-      "fingerprint": "9b4687c0abdcee61"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 82,
-      "end": 82,
-      "name": "Critical decisions and critical findings stop for the user in both modes",
-      "fingerprint": "12e680e9387daa00"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 84,
-      "end": 84,
-      "name": "Critical decisions and critical findings stop for the user in both modes",
-      "fingerprint": "abdd21dd511f9120"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 85,
-      "end": 85,
-      "name": "A normal issue stops at the decision summary; a hands-off one goes on",
-      "fingerprint": "c5d333f755c50787"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 86,
-      "end": 87,
-      "name": "Reviews that do not settle stop for the user in both modes",
-      "fingerprint": "7038f421e0f1b94a"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 88,
-      "end": 88,
-      "name": "Critical decisions and critical findings stop for the user in both modes",
-      "fingerprint": "acc9c03e6eb84b7b"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 89,
-      "end": 89,
-      "name": "A normal issue stops at the finished PR; on a hands-off one the agent merges and reports",
-      "fingerprint": "2334ae06f5dbc5e8"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 90,
-      "end": 90,
+      "lines": 1,
       "name": "Rule changes stop for the user in both modes",
-      "fingerprint": "06f32b5409d6bd09"
+      "fingerprint": "8ecb-8ecbb6fa85b5d8b5"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 91,
-      "end": 91,
-      "name": "Releases, anything new from outside and what a revert does not undo stop in both modes",
-      "fingerprint": "ec01e37a98f81006"
+      "lines": 1,
+      "name": "A normal issue stops at the decision summary; a hands-off one goes on",
+      "fingerprint": "c5d3-c5d333f755c50787"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 98,
-      "end": 98,
+      "lines": 1,
+      "name": "A normal issue stops at the finished PR; on a hands-off one the agent merges and reports",
+      "fingerprint": "2334-2334ae06f5dbc5e8"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
       "name": "Acts the tool blocks go to the user in both modes",
-      "fingerprint": "59f8ffb63e500774"
+      "fingerprint": "59f8-59f8ffb63e500774"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "An issue is normal or hands-off",
+      "fingerprint": "9b46-9b4687c0abdcee61"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "Critical decisions and critical findings stop for the user in both modes",
+      "fingerprint": "12e6-12e680e9387daa00"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "Critical decisions and critical findings stop for the user in both modes",
+      "fingerprint": "abdd-abdd21dd511f9120"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "Critical decisions and critical findings stop for the user in both modes",
+      "fingerprint": "acc9-acc9c03e6eb84b7b"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "Releases, anything new from outside and what a revert does not undo stop in both modes",
+      "fingerprint": "ec01-ec01e37a98f81006"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 2,
+      "name": "Reviews that do not settle stop for the user in both modes",
+      "fingerprint": "09f9-7038f421e0f1b94a"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "Rule changes stop for the user in both modes",
+      "fingerprint": "06f3-06f32b5409d6bd09"
     }
   ],
   "proofs": [],

@@ -1,27 +1,24 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "cef110ae20ef3245",
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 112,
-      "end": 112,
+      "lines": 1,
       "name": "A time written, stored or compared is ISO-8601 to the second in UTC, converted before comparison",
-      "fingerprint": "27fbfa8d2594f26d"
+      "fingerprint": "27fb-27fbfa8d2594f26d"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 113,
-      "end": 113,
+      "lines": 1,
       "name": "A tool whose output depends on locale or zone runs under LC_ALL=C and TZ=UTC",
-      "fingerprint": "6b79ae938d3c888e"
+      "fingerprint": "6b79-6b79ae938d3c888e"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 114,
-      "end": 114,
+      "lines": 1,
       "name": "English is the only language: an assumption, not tested",
-      "fingerprint": "51bfa5887027e8b3"
+      "fingerprint": "51bf-51bfa5887027e8b3"
     }
   ],
   "proofs": [],

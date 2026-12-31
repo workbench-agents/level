@@ -1,27 +1,24 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "02ace503ba3da13d",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 14,
-      "end": 14,
+      "lines": 1,
       "name": "A rule change still waits",
-      "fingerprint": "8ecbb6fa85b5d8b5"
+      "fingerprint": "8ecb-8ecbb6fa85b5d8b5"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 63,
-      "end": 63,
+      "lines": 1,
       "name": "\"Merge\" ends the discussion and merges; A request that includes the merge skips the discussion, and merges on W9's conditions; A rule change still waits; A list of fixes ends it: they are made and the PR returns",
-      "fingerprint": "d958b31062a92538"
+      "fingerprint": "d958-d958b31062a92538"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 64,
-      "end": 64,
+      "lines": 1,
       "name": "Held once; Dependabot, release and hands-off PRs, and changes with no design decision, get none",
-      "fingerprint": "537600cedeba3012"
+      "fingerprint": "5376-537600cedeba3012"
     }
   ],
   "proofs": [],

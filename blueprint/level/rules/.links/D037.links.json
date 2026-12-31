@@ -1,181 +1,156 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "0de47b331a958e4e",
   "anchors": [
     {
       "file": "src/level/files/CONTRACTS.md",
-      "start": 5,
-      "end": 5,
+      "lines": 1,
       "name": "any Departs from line; its reason lives in its unit here",
-      "fingerprint": "08a3b4bd9e6b72ff"
+      "fingerprint": "08a3-08a3b4bd9e6b72ff"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 3,
-      "end": 3,
-      "name": "each rule has its claim and its Enforced line",
-      "fingerprint": "b67bda7f3532c331"
-    },
-    {
-      "file": "src/level/files/contracts/agreements.md",
-      "start": 5,
-      "end": 5,
-      "name": "the opening line on messages has no id and no Enforced line",
-      "fingerprint": "14e064b495c07a68"
-    },
-    {
-      "file": "src/level/files/contracts/agreements.md",
-      "start": 7,
-      "end": 7,
+      "lines": 1,
       "name": "U1: a rule moved whole from caliper keeps its id",
-      "fingerprint": "0b45afb60949bb0e"
+      "fingerprint": "0b45-0b45afb60949bb0e"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 12,
-      "end": 12,
+      "lines": 1,
       "name": "U2: a rule moved whole from caliper keeps its id",
-      "fingerprint": "56cc5042b4867786"
+      "fingerprint": "56cc-56cc5042b4867786"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 19,
-      "end": 19,
+      "lines": 1,
       "name": "U3: a rule moved whole from caliper keeps its id",
-      "fingerprint": "c060bd64b5aea179"
+      "fingerprint": "c060-c060bd64b5aea179"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 25,
-      "end": 25,
+      "lines": 1,
       "name": "U4: a rule moved whole from caliper keeps its id",
-      "fingerprint": "fb7fefb81a7b3fb2"
+      "fingerprint": "fb7f-fb7fefb81a7b3fb2"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 37,
-      "end": 37,
+      "lines": 1,
       "name": "U5: a rule moved whole from caliper keeps its id",
-      "fingerprint": "8bff80ddd24d1c16"
+      "fingerprint": "8bff-8bff80ddd24d1c16"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 48,
-      "end": 48,
+      "lines": 1,
       "name": "U6: a rule moved whole from caliper keeps its id",
-      "fingerprint": "cd4d4aed5d8496c5"
+      "fingerprint": "cd4d-cd4d4aed5d8496c5"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 53,
-      "end": 53,
+      "lines": 1,
       "name": "U7: a rule moved whole from caliper keeps its id",
-      "fingerprint": "b52d3eb6c4aee21d"
+      "fingerprint": "b52d-b52d3eb6c4aee21d"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 59,
-      "end": 59,
+      "lines": 1,
       "name": "U8: a rule moved whole from caliper keeps its id",
-      "fingerprint": "5215bb278e6e4f15"
+      "fingerprint": "5215-5215bb278e6e4f15"
     },
     {
-      "file": "src/level/files/contracts/work.md",
-      "start": 3,
-      "end": 3,
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
       "name": "each rule has its claim and its Enforced line",
-      "fingerprint": "a1ad510a6f5640ed"
+      "fingerprint": "b67b-b67bda7f3532c331"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
+      "name": "the opening line on messages has no id and no Enforced line",
+      "fingerprint": "14e0-14e064b495c07a68"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 5,
-      "end": 5,
-      "name": "I1: a rule moved whole from caliper keeps its id",
-      "fingerprint": "817b14d35b5ebe62"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 11,
-      "end": 11,
-      "name": "W1: a part of one, or a new rule on working an issue, gets a W id",
-      "fingerprint": "a838046fb434087d"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 18,
-      "end": 18,
-      "name": "W2: a part of one, or a new rule on working an issue, gets a W id",
-      "fingerprint": "507b2ab664390ad8"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 26,
-      "end": 26,
-      "name": "W3: a part of one, or a new rule on working an issue, gets a W id",
-      "fingerprint": "9a298742997df9ec"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 32,
-      "end": 32,
-      "name": "E6: a rule moved whole from caliper keeps its id",
-      "fingerprint": "bab16162d1f0c892"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 37,
-      "end": 37,
-      "name": "W4: a part of one, or a new rule on working an issue, gets a W id",
-      "fingerprint": "c9ff0afbb5db119f"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 45,
-      "end": 45,
-      "name": "W5: a part of one, or a new rule on working an issue, gets a W id",
-      "fingerprint": "e95933277a5512e4"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 51,
-      "end": 51,
-      "name": "W6: a part of one, or a new rule on working an issue, gets a W id",
-      "fingerprint": "45be37afef665ab7"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 56,
-      "end": 56,
-      "name": "W7: a part of one, or a new rule on working an issue, gets a W id",
-      "fingerprint": "6f5c6a22b3625e71"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 68,
-      "end": 68,
-      "name": "W8: a part of one, or a new rule on working an issue, gets a W id",
-      "fingerprint": "e309cb808a16c0d6"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 78,
-      "end": 78,
-      "name": "W9: a part of one, or a new rule on working an issue, gets a W id",
-      "fingerprint": "16d140e9f5b013b0"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 101,
-      "end": 101,
-      "name": "W10: a part of one, or a new rule on working an issue, gets a W id",
-      "fingerprint": "7e8a823fdd4a1797"
-    },
-    {
-      "file": "src/level/files/contracts/work.md",
-      "start": 110,
-      "end": 110,
+      "lines": 1,
       "name": "C7: a rule moved whole from caliper keeps its id",
-      "fingerprint": "3e026b209a53aedf"
+      "fingerprint": "3e02-3e026b209a53aedf"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "E6: a rule moved whole from caliper keeps its id",
+      "fingerprint": "bab1-bab16162d1f0c892"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "I1: a rule moved whole from caliper keeps its id",
+      "fingerprint": "817b-817b14d35b5ebe62"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "W10: a part of one, or a new rule on working an issue, gets a W id",
+      "fingerprint": "7e8a-7e8a823fdd4a1797"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "W1: a part of one, or a new rule on working an issue, gets a W id",
+      "fingerprint": "a838-a838046fb434087d"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "W2: a part of one, or a new rule on working an issue, gets a W id",
+      "fingerprint": "507b-507b2ab664390ad8"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "W3: a part of one, or a new rule on working an issue, gets a W id",
+      "fingerprint": "9a29-9a298742997df9ec"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "W4: a part of one, or a new rule on working an issue, gets a W id",
+      "fingerprint": "c9ff-c9ff0afbb5db119f"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "W5: a part of one, or a new rule on working an issue, gets a W id",
+      "fingerprint": "e959-e95933277a5512e4"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "W6: a part of one, or a new rule on working an issue, gets a W id",
+      "fingerprint": "45be-45be37afef665ab7"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "W7: a part of one, or a new rule on working an issue, gets a W id",
+      "fingerprint": "6f5c-6f5c6a22b3625e71"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "W8: a part of one, or a new rule on working an issue, gets a W id",
+      "fingerprint": "e309-e309cb808a16c0d6"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "W9: a part of one, or a new rule on working an issue, gets a W id",
+      "fingerprint": "16d1-16d140e9f5b013b0"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "each rule has its claim and its Enforced line",
+      "fingerprint": "a1ad-a1ad510a6f5640ed"
     }
   ],
   "proofs": [],

@@ -1,20 +1,18 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "1e9e04472a34f51b",
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 70,
-      "end": 70,
+      "lines": 1,
       "name": "\"Just build\" skips the design discussion, at the start or midway, and the agent builds without asking again",
-      "fingerprint": "603c96a0df9ff75d"
+      "fingerprint": "603c-603c96a0df9ff75d"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 74,
-      "end": 74,
+      "lines": 1,
       "name": "The review of the PR is still offered, and is skipped on its own",
-      "fingerprint": "bb38189fcea84385"
+      "fingerprint": "bb38-bb38189fcea84385"
     }
   ],
   "proofs": [],

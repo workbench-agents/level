@@ -1,20 +1,18 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "5e4142f13728a488",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 43,
-      "end": 43,
+      "lines": 1,
       "name": "U5, a reopened decision: for a reopened decision the user gives their view first, compared with the known solution",
-      "fingerprint": "0546cd3fe708a83d"
+      "fingerprint": "0546-0546cd3fe708a83d"
     },
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 44,
-      "end": 44,
+      "lines": 1,
       "name": "U5, skipping: when the whole exercise is skipped, it proposes two or three options, its own among them; U5, skipping: the user still decides after a skip; U5, skipping: the skip holds for that decision only, unless the user says otherwise",
-      "fingerprint": "9231b3f05d9ef0a8"
+      "fingerprint": "9231-9231b3f05d9ef0a8"
     }
   ],
   "proofs": [],

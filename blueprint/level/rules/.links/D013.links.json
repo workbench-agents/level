@@ -1,13 +1,12 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "3b5b5659f0389598",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 5,
-      "end": 5,
+      "lines": 1,
       "name": "the opening of a message: a message that explains, weighs options or asks for a decision opens with a short plain summary",
-      "fingerprint": "14e064b495c07a68"
+      "fingerprint": "14e0-14e064b495c07a68"
     }
   ],
   "proofs": [],

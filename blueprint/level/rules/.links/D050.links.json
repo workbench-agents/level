@@ -1,34 +1,30 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "ec76dd2b2b04c610",
   "anchors": [
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 80,
-      "end": 80,
+      "lines": 1,
       "name": "A piece is hands-off when it, or an issue above it that it was split from, carries the label",
-      "fingerprint": "9b4687c0abdcee61"
+      "fingerprint": "9b46-9b4687c0abdcee61"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 92,
-      "end": 92,
-      "name": "The agent copies no label",
-      "fingerprint": "09843ec04cdfa3ba"
+      "lines": 1,
+      "name": "A piece is hands-off when it, or an issue above it that it was split from, carries the label",
+      "fingerprint": "bb95-bb951153f0a17931"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 93,
-      "end": 93,
+      "lines": 1,
       "name": "A piece is hands-off when it, or an issue above it that it was split from, carries the label; Labelling the split issue, or removing its label, reaches every piece with none of its own",
-      "fingerprint": "b9e54b578cd1aae8"
+      "fingerprint": "b9e5-b9e54b578cd1aae8"
     },
     {
       "file": "src/level/files/contracts/work.md",
-      "start": 94,
-      "end": 94,
-      "name": "A piece is hands-off when it, or an issue above it that it was split from, carries the label",
-      "fingerprint": "bb951153f0a17931"
+      "lines": 1,
+      "name": "The agent copies no label",
+      "fingerprint": "0984-09843ec04cdfa3ba"
     }
   ],
   "proofs": [],

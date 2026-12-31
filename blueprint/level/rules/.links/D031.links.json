@@ -1,27 +1,24 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "23d1a79cfd2fab91",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
-      "start": 40,
-      "end": 40,
-      "name": "U5, no options or recommendation yet: for a critical decision they come after the user's view",
-      "fingerprint": "c15fde186be9e142"
-    },
-    {
-      "file": "src/level/files/contracts/agreements.md",
-      "start": 42,
-      "end": 42,
-      "name": "U5, the solution and other options: for a critical decision they come after the user's view",
-      "fingerprint": "a42eaea42278e79b"
-    },
-    {
-      "file": "src/level/files/contracts/agreements.md",
-      "start": 45,
-      "end": 45,
+      "lines": 1,
       "name": "U5, Departs from: U5 departs from opening with options and a recommendation",
-      "fingerprint": "2b3d66de2c5ccada"
+      "fingerprint": "2b3d-2b3d66de2c5ccada"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
+      "name": "U5, no options or recommendation yet: for a critical decision they come after the user's view",
+      "fingerprint": "c15f-c15fde186be9e142"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
+      "name": "U5, the solution and other options: for a critical decision they come after the user's view",
+      "fingerprint": "a42e-a42eaea42278e79b"
     }
   ],
   "proofs": [],
