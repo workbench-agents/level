@@ -1,5 +1,5 @@
 {
-  "description": "Loads level's rules, at the version the repo pins in .workbench.toml, into every session (on startup, resume, clear, compact and fork) and every subagent, in four parts under Claude Code's cap on a hook's text. Says nothing outside a repo set up with level.",
+  "description": "Loads level's rules, at the version the repo pins in .workbench.toml, into every session (on startup, resume, clear, compact and fork) and every subagent, and into a session that moves to a repo on another version, in four parts under Claude Code's cap on a hook's text. Says nothing outside a repo set up with level.",
   "hooks": {
     "SessionStart": [
       {
@@ -79,6 +79,49 @@
             "command": "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh",
             "args": [
               "SubagentStart",
+              "4"
+            ],
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|EnterWorktree",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh",
+            "args": [
+              "PostToolUse",
+              "1"
+            ],
+            "timeout": 60
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh",
+            "args": [
+              "PostToolUse",
+              "2"
+            ],
+            "timeout": 60
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh",
+            "args": [
+              "PostToolUse",
+              "3"
+            ],
+            "timeout": 60
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/rules.sh",
+            "args": [
+              "PostToolUse",
               "4"
             ],
             "timeout": 60
