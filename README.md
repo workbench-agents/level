@@ -24,6 +24,7 @@ level is a Claude Code plugin that loads one set of working rules into every ses
 
 Your agent now:
 
+- **Shows you the whole design first**, as pictures of two or three ways to build it, before any single decision.
 - **Works out the big decisions with you**, and asks for your idea before it shows its own.
 - **Decides the small things itself**, and lists them.
 - **Has every PR reviewed** by a fresh agent before you see it.

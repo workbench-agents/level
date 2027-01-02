@@ -1,6 +1,6 @@
 {
-  "state": "verified",
-  "wording": "0de47b331a958e4e",
+  "state": "implemented",
+  "wording": "8c140834ff0c3075",
   "anchors": [
     {
       "file": "src/level/files/CONTRACTS.md",
@@ -55,6 +55,18 @@
       "lines": 1,
       "name": "U8: a rule moved whole from caliper keeps its id",
       "fingerprint": "5215-5215bb278e6e4f15"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
+      "name": "a new rule on deciding gets the next U id",
+      "fingerprint": "afd3-afd3d13d2f2a9748"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
+      "name": "a new rule on deciding gets the next U id",
+      "fingerprint": "fc19-fc19a319912c43b9"
     },
     {
       "file": "src/level/files/contracts/agreements.md",

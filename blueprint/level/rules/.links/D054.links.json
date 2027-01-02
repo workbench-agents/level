@@ -1,0 +1,40 @@
+{
+  "state": "implemented",
+  "wording": "dee525ce56ec3325",
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
+      "name": "a working copy on the issue as text the host draws; the written decisions win",
+      "fingerprint": "3eca-3eca05f66a7ccff6"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
+      "name": "critical decisions are shown on it",
+      "fingerprint": "3fb3-3fb3a957cb56bd14"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
+      "name": "one picture where the shape was shown, redrawn as decisions settle, and beside one drawn from the code in the review",
+      "fingerprint": "6404-640407ccd531aed2"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
+      "name": "the summary is shown on it",
+      "fingerprint": "b2a7-b2a748dfa4405276"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "the review sets it beside one drawn from the code",
+      "fingerprint": "47f2-47f2283195f86d7c"
+    }
+  ],
+  "proofs": [],
+  "references": {
+    "rules:D053": "5cfdeb47c878a4e8"
+  }
+}

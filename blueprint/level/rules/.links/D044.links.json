@@ -1,6 +1,6 @@
 {
-  "state": "verified",
-  "wording": "5e4142f13728a488",
+  "state": "implemented",
+  "wording": "1d6bde43a99fdf02",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
@@ -13,6 +13,12 @@
       "lines": 1,
       "name": "U5, skipping: when the whole exercise is skipped, it proposes two or three options, its own among them; U5, skipping: the user still decides after a skip; U5, skipping: the skip holds for that decision only, unless the user says otherwise",
       "fingerprint": "9231-9231b3f05d9ef0a8"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
+      "name": "the shape is no such reopened decision",
+      "fingerprint": "053e-053ef403690e3d60"
     }
   ],
   "proofs": [],

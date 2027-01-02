@@ -1,12 +1,12 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "c6536d042aa21d4c",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
       "lines": 1,
       "name": "the user can reopen any delegated decision, built or not, and it becomes critical; discussed from the user's view, the listed solution being one option; what was built on it follows the outcome",
-      "fingerprint": "2230-2230d17578ff6406"
+      "fingerprint": "8f73-8f7369642f75adeb"
     }
   ],
   "proofs": [],
