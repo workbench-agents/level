@@ -1,12 +1,12 @@
 {
-  "state": "verified",
-  "wording": "27f33eb189f1ba3d",
+  "state": "implemented",
+  "wording": "0c7ab20a3bc732eb",
   "anchors": [
     {
       "file": "src/level/files/contracts/agreements.md",
       "lines": 1,
       "name": "before building, the agent shows the critical decisions, a line each, and the delegated ones, high first; each delegated one has its problem, solution, why and impact, but the solution of one to practise; waits for the user on a normal issue, not on a hands-off one; with no decision, it says so and builds",
-      "fingerprint": "2953-2953455dbd05d43e"
+      "fingerprint": "b2a7-b2a748dfa4405276"
     },
     {
       "file": "src/level/files/contracts/work.md",

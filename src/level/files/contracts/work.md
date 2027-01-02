@@ -55,8 +55,8 @@ How the agent works an issue through to a merged PR, and the conventions of the 
 
 ## W7. The user's review of a PR is a discussion of the whole change
 
-- On a normal issue (W9), once the reviewer agent's findings are settled (W2), the agent opens the user's review as a discussion, not a summary to approve. It covers four layers, from the outside in: the design (the problem and the decisions), the architecture (the parts and how they meet), the data structures and algorithms, and the code. A layer the change does not touch is named and passed over.
-- In each layer the agent asks first, one question per message (U8), without hinting at the answer: why it is built this way, what else could have been done, what breaks if it changes. After the user answers, it shows how it is implemented, pointing at the code, explains the alternatives and why they lost, and stays on it until the user moves on.
+- On a normal issue (W9), once the reviewer agent's findings are settled (W2), the agent opens the user's review as a discussion, not a summary to approve. It covers four layers, from the outside in: the design (the problem, the shape and the decisions, on the picture of the design where there is one, U10), the architecture (the parts and how they meet), the data structures and algorithms, and the code. A layer the change does not touch is named and passed over.
+- In each layer the agent asks first, one question per message (U8), without hinting at the answer: why it is built this way, what else could have been done, what breaks if it changes. After the user answers, it shows how it is implemented, pointing at the code, explains the alternatives and why they lost, and stays on it until the user moves on. In the architecture layer, where the design has a picture, the agent shows a picture of what was built beside it (U10) only after the user's answer, and explains each difference.
 - It asks at least three questions over the whole review, on what matters most in the change. What the user skips or leaves open is not kept.
 - The discussion runs in the session that built the change (W1). When that session is long, the agent offers a fresh one, which starts from the PR, the issue and the design records; the user decides.
 - A change the user asks for in the discussion is made after it, and graded as W3 says.
@@ -68,7 +68,7 @@ How the agent works an issue through to a merged PR, and the conventions of the 
 ## W8. Before anything is built, the settled design is discussed until the user can explain it
 
 - On a normal issue (W9), once the critical decisions are settled and the delegated ones listed (U4), the agent offers a discussion of the design before it builds. "Just build", or any words to that effect, skips it, at the start or midway, and the agent builds without asking again.
-- The discussion takes the decisions one at a time, critical first, then the delegated ones the user picks. For each, the agent asks the user to explain it: what it solves, what else could have been done, what it costs, and when it would be wrong. Then it fills in what was missed, and stays on it until the user moves on.
+- The discussion takes the decisions one at a time, critical first, the shape (U9) before the others, then the delegated ones the user picks. For each, the agent asks the user to explain it: what it solves, what else could have been done, what it costs, and when it would be wrong. Then it fills in what was missed, and stays on it until the user moves on.
 - When a delegated decision is worth practising, the agent suggests it to the user with the list, at most one, a data structure or an algorithm as readily as architecture, and shows it without its solution. When none is, it suggests none. When the user declines or says "just build", the agent gives the solution and goes on. A picked one follows U5's steps and stays delegated. U4's summary, the suggestion and the offer to discuss are one item (U8).
 - A decision that does not hold up in the discussion is reopened (U4). What the user skips or leaves open is not kept.
 - It runs in the session that will build the change (W1). Skipping it does not skip the user's review (W7), which is skipped on its own. A hands-off issue, and a change that settled no critical decision and listed no delegated one, get none, and no suggestion.
@@ -81,7 +81,7 @@ How the agent works an issue through to a merged PR, and the conventions of the 
 
 | Step | Normal | Hands-off |
 |---|---|---|
-| A critical decision (U4, U5) | stops for the user | stops for the user |
+| A critical decision, the shape among them where it is open (U4, U5, U9) | stops for the user | stops for the user |
 | The summary before building (U4, W8) | stops for the user | shown, not waited for |
 | A split, a grown ask, a review's fixes, another review (W2-W5) | the agent decides | the agent decides |
 | Two reviews in a row under W3 that still led to a critical or high change | stops for the user | stops for the user |

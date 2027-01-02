@@ -1,0 +1,7 @@
+{
+  "id": "R005",
+  "title": "The user sketches the whole design before seeing any",
+  "statement": "Asking the user for a sketch of the whole change before the agent shows its designs, as U5 does for a single decision.",
+  "why": "The user chose to see the agent's designs first (#140). The practice stays where the shape leaves a decision open ([[D009]]).",
+  "of": "D053"
+}

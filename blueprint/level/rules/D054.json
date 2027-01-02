@@ -1,0 +1,8 @@
+{
+  "id": "D054",
+  "title": "One picture of the design is carried from the shape to the review (U10)",
+  "statement": "Where the shape was shown ([[D053]]), one picture of the design is redrawn as decisions settle. Critical decisions and the summary are shown on it; the user's review sets it beside one drawn from the code. It is a working copy on the issue, as text the host draws: the written decisions win.",
+  "why": "The user wants to see the design throughout the process (#140). One picture that changes shows how each decision fits; drawn from the code at the end, it shows where the build left the design. Text on the issue outlives the session, and its changes can be read.",
+  "topic": "flow",
+  "section": "deciding"
+}

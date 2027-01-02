@@ -1,0 +1,52 @@
+{
+  "state": "implemented",
+  "wording": "5cfdeb47c878a4e8",
+  "anchors": [
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
+      "name": "else one design is shown, listed as delegated",
+      "fingerprint": "bc6b-bc6bd5d1abc9cce1"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
+      "name": "open when parts move, several sensible designs exist and the choice is costly; stops in both modes",
+      "fingerprint": "51ea-51ea318dcab08598"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
+      "name": "the agent shows what exists today, two or three whole designs and its pick",
+      "fingerprint": "be6e-be6e9c0524e7d268"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
+      "name": "the shape is settled before single decisions",
+      "fingerprint": "afd3-afd3d13d2f2a9748"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
+      "name": "the shape is settled before single decisions",
+      "fingerprint": "cbef-cbeffd106d6f76b7"
+    },
+    {
+      "file": "src/level/files/contracts/agreements.md",
+      "lines": 1,
+      "name": "the user settles one",
+      "fingerprint": "534b-534bf8a4f098a429"
+    },
+    {
+      "file": "src/level/files/contracts/work.md",
+      "lines": 1,
+      "name": "open when parts move, several sensible designs exist and the choice is costly; stops in both modes",
+      "fingerprint": "1b92-1b92fce9ddaeabee"
+    }
+  ],
+  "proofs": [],
+  "references": {
+    "rules:D045": "9effa2d92d799ec5"
+  }
+}
